@@ -199,7 +199,7 @@
       ],
       "details": [
         "Check allocation results for nullptr before use.",
-        "memcpy requires separate ranges. Use memmove when source and destination can overlap."
+        "memcpy requires separate byte ranges. Use memmove when the source and destination can touch the same bytes."
       ],
       "examples": [
         "import std::ffi::c::mem as c;\n\n// Wrap raw allocation so callers have one place to check for nullptr.\nfn allocateScratch(size: usize) ptr @public {\n    var block: ptr = c::calloc(1, size);\n\n    if block == nullptr {\n        return nullptr;\n    }\n\n    return block;\n}\n\nfn releaseScratch(block: ptr) void @public {\n    if block != nullptr {\n        c::free(block);\n    }\n}",

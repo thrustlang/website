@@ -192,7 +192,7 @@ fn clearBuffer(buffer: ptr, length: usize) ptr @public {
     <section class="container section panel docs-content">
       <h2>Behavior and Use</h2>
       <p>Check allocation results for nullptr before use.</p>
-      <p>memcpy requires separate ranges. Use memmove when source and destination can overlap.</p>
+      <p>memcpy requires separate byte ranges. Use memmove when the source and destination can touch the same bytes.</p>
     </section>
 
     <section class="container section panel docs-content">
