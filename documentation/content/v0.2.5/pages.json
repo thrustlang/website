@@ -545,10 +545,7 @@
         "import std::ffi::c::random as c;\n\n// Keep modulo-based rand usage local so it can be replaced later if needed.\nfn smallTicketNumber() s32 @public {\n    var value: s32 = c::rand();\n\n    if value < 0 {\n        value = 0 - value;\n    }\n\n    return value % 100;\n}",
         "import std::ffi::c::random as c;\n\n// getentropy is available on Linux and Darwin in this raw C layer.\n@if(isLinux() || isDarwin()) fn fillRandomBytes(buffer: ptr, length: usize) bool @public {\n    if length > 256 {\n        return false;\n    }\n\n    return c::getentropy(buffer, length) == 0;\n}\n@else fn fillRandomBytes(buffer: ptr, length: usize) bool @public {\n    return false;\n}"
       ],
-      "notes": [
-        "This is the raw C layer; std::random offers a higher-level interface.",
-        "rand is not cryptographic and follows the C library behavior."
-      ]
+      "notes": []
     }
   },
   "language-reference": {
