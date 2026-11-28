@@ -90,9 +90,7 @@
         "import std::collections::vector;\nimport std::io;\n\ndirective \"--disable-warnings=W0020\";\n\n// Apply a calibration curve (value * gain + bias) to every reading, using the\n// extra arguments forwarded through forEach.\nstatic mut calibrated: s32 = 0;\n\nfn calibrate(value: ptr[s32], args: ptr, count: usize) void {\n    var gain: s32 = arbitraryArgFrom(args, s32);\n    var bias: s32 = arbitraryArgFrom(args, s32);\n\n    calibrated = calibrated + value->[0] * gain + bias;\n}\n\nfn main() s32 @public {\n    var readings := vector::newVector[s32]();\n\n    vector::push[s32](ref readings, 21);\n    vector::push[s32](ref readings, 19);\n    vector::push[s32](ref readings, 23);\n\n    vector::forEach(ref readings, calibrate, 2 as s32, 5 as s32);\n\n    io::print(\"calibrated total: %d\\n\", calibrated);\n\n    vector::dropVector[s32](ref readings);\n\n    return 0;\n}"
       ],
       "notes": [
-        "Index-based helpers do not check bounds for you.",
-        "Pushing many values can grow the allocation. Reserve capacity first if you already know the size.",
-        "Write the element type at the call site when the compiler cannot infer it clearly."
+        "Index-based helpers do not check bounds for you."
       ]
     },
     "tstring": {

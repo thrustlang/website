@@ -85,9 +85,7 @@
         "import std::collections::vector;\n\nfn main() s32 @public {\n    var v := vector::withCapacity[s32](4);\n\n    vector::insertAt[s32](ref v, 0, 5);\n    vector::insertAt[s32](ref v, 1, 8);\n    vector::removeAt[s32](ref v, 0);\n\n    var value: s32 = vector::front[s32](ref v);\n\n    vector::destroyVector[s32](ref v);\n\n    if value == 8 {\n        return 0;\n    }\n\n    return 1;\n}"
       ],
       "notes": [
-        "Index-based helpers do not check bounds for you.",
-        "Pushing many values can grow the allocation. Reserve capacity first if you already know the size.",
-        "Write the element type at the call site when the compiler cannot infer it clearly."
+        "Index-based helpers do not check bounds for you."
       ]
     },
     "ffi/c": {
