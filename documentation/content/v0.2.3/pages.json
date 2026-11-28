@@ -270,8 +270,7 @@
         "hasArgument and argument inspect positional arguments. getVariable returns an environment variable, while argumentAsS32 and getVariableAsTString return converted or owned values."
       ],
       "details": [
-        "Use hasArgument before indexing the command line. getVariableAsTString returns an owned TString; getVariable returns the raw value.",
-        "The typed accessors save callers from parsing the same text again."
+        "Use hasArgument before indexing the command line. getVariableAsTString returns an owned TString; getVariable returns the raw value."
       ],
       "examples": [
         "import std::env;\nimport std::io;\n\n// Check whether a required environment variable is set.\nfn main() s32 @public {\n    if env::hasVariable(\"PATH\") {\n        io::print(\"PATH is configured\\n\");\n    }\n\n    return 0;\n}",
