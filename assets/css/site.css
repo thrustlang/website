@@ -534,6 +534,10 @@ code {
   margin-top: 0.45rem;
 }
 
+.docs-content .docs-back-link {
+  margin-top: 1.25rem;
+}
+
 .docs-content h3 {
   margin: 1rem 0 0.5rem;
   font-size: 1rem;
