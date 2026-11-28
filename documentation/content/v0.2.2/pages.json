@@ -243,10 +243,7 @@
         "std::random produces pseudo-random unsigned integers and fills buffers with random bytes.",
         "randomU64 and randomUsize return a random value, fillRandomBytes fills a buffer, and seedRandom seeds the generator."
       ],
-      "details": [
-        "randomU64 and randomUsize return unsigned pseudo-random values; fillRandomBytes fills a buffer in place.",
-        "Call seedRandom before generating values if reproducible output is required."
-      ],
+      "details": [],
       "examples": [
         "import std::random;\nimport std::io;\n\n// Roll a six-sided die using the low bits of a random number.\nfn main() s32 @public {\n    var roll: u64 = random::randomU64();\n\n    io::print(\"die face: %d\\n\", ((roll % 6) as s32) + 1);\n\n    return 0;\n}",
         "import std::random;\nimport std::io;\n\n// Fill a buffer with random bytes, for example to build a token.\nfn main() s32 @public {\n    var token: array[u8; 4];\n\n    random::seedRandom(123456);\n    random::fillRandomBytes((ref token) as ptr, 4);\n\n    io::print(\"token ready\\n\");\n\n    return 0;\n}",
