@@ -218,16 +218,12 @@
         "std::ffi::c::math declares the C math functions. It includes fabs, floor, ceil, sqrt, pow, exp, log, trigonometry, and the f32 and f80 variants.",
         "Application code normally uses std::math. Use this module when the exact C symbol is required."
       ],
-      "details": [
-        "Domain and range errors follow the platform C library; check errno, NaN, and infinities where they matter.",
-        "The f-suffixed variants select f32 precision and the l-suffixed variants select f80 precision."
-      ],
+      "details": [],
       "examples": [
         "import std::ffi::c::math as c;\n\nfn absolute(value: f64) f64 @public {\n    return c::fabs(value);\n}",
         "import std::ffi::c::math as c;\n\n// Keep a raw hypotenuse at the boundary; use std::math elsewhere.\nfn diagonal(a: f64, b: f64) f64 @public {\n    return c::hypot(a, b);\n}"
       ],
       "notes": [
-        "These bindings follow the target C library.",
         "Check errno or the return value for domain and range errors."
       ]
     },
