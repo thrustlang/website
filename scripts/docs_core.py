@@ -462,10 +462,10 @@ def render_cli_flag_section(flag: dict):
     details = flag.get("details", [])
     notes = flag.get("notes", [])
     examples = flag.get("examples", [])
-    details_block: Literal['      <p class="muted">No additional details for this flag.</p>'] | Any = (
-        render_paragraphs(details)
+    details_section: str = (
+        f"      <h3>Details</h3>\n{render_paragraphs(details)}\n"
         if details
-        else "      <p class=\"muted\">No additional details for this flag.</p>"
+        else ""
     )
     notes_block: str = (
         f"      <ul>\n{render_items(notes)}\n      </ul>"
@@ -478,7 +478,7 @@ def render_cli_flag_section(flag: dict):
         else "      <p class=\"muted\">No examples for this flag yet.</p>"
     )
 
-    return f"""    <section class=\"container section panel docs-content\">\n      <h2><code>{html.escape(flag['name'])}</code></h2>\n      <p>{html.escape(polish_prose(flag['description']))}</p>\n{render_cli_meta('Aliases', flag.get('aliases'))}\n{render_cli_meta('Accepts value', flag.get('takes_value'))}\n{render_cli_meta('Value syntax', flag.get('value_syntax'))}\n{render_cli_meta('Allowed values', flag.get('allowed_values'))}\n      <h3>Details</h3>\n{details_block}\n      <h3>Examples</h3>\n{examples_block}\n      <h3>Notes</h3>\n{notes_block}\n    </section>"""
+    return f"""    <section class=\"container section panel docs-content\">\n      <h2><code>{html.escape(flag['name'])}</code></h2>\n      <p>{html.escape(polish_prose(flag['description']))}</p>\n{render_cli_meta('Aliases', flag.get('aliases'))}\n{render_cli_meta('Accepts value', flag.get('takes_value'))}\n{render_cli_meta('Value syntax', flag.get('value_syntax'))}\n{render_cli_meta('Allowed values', flag.get('allowed_values'))}\n{details_section}      <h3>Examples</h3>\n{examples_block}\n      <h3>Notes</h3>\n{notes_block}\n    </section>"""
 
 
 def render_cli_category_page(version: str, badge: str, cli_reference: dict, category: dict):
@@ -645,6 +645,67 @@ def write_search_index(version: str, pages: dict, cli_reference: dict):
         DOCS_ROOT / version / "search-index.json",
         {"version": version, "entries": entries},
     )
+
+def cli_search_entries(version: str, cli_reference: dict):
+    entries: list[Any] = [
+        {
+            "title": cli_reference["title"],
+            "section": "Compiler Command Line Reference",
+            "url": doc_href(f"/documentation/{version}/compiler-command-line-reference/"),
+            "summary": cli_reference["summary"],
+            "text": page_search_text(cli_reference),
+        }
+    ]
+
+    for category in cli_reference.get("categories", []):
+        slug = category["slug"]
+
+        entries.append(
+            {
+                "title": category["title"],
+                "section": "Compiler Command Line Reference",
+                "url": doc_href(
+                    f"/documentation/{version}/compiler-command-line-reference/{slug}/"
+                ),
+                "summary": category["summary"],
+                "text": cli_category_search_text(cli_reference, category),
+            }
+        )
+
+    return entries
+
+def update_cli_search_index(version: str, cli_reference: dict) -> None:
+    path: Path = DOCS_ROOT / version / "search-index.json"
+    data = read_json(path)
+    entries = [
+        entry
+        for entry in data.get("entries", [])
+        if entry.get("section") != "Compiler Command Line Reference"
+    ]
+    entries.extend(cli_search_entries(version, cli_reference))
+    data["entries"] = entries
+    write_json(path, data)
+
+def build_cli_reference(version: str, versions_data=None) -> None:
+    if versions_data is None:
+        versions_data = load_versions()
+
+    cli_reference = load_cli_reference(version)
+    badge: Literal["Archived", "Latest"] = (
+        "Latest" if version == latest_version(versions_data) else "Archived"
+    )
+    base: Path = DOCS_ROOT / version / "compiler-command-line-reference"
+    base.mkdir(parents=True, exist_ok=True)
+    (base / "index.html").write_text(render_cli_index(version, badge, cli_reference))
+
+    for category in cli_reference.get("categories", []):
+        page: Path = base / category["slug"] / "index.html"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(
+            render_cli_category_page(version, badge, cli_reference, category)
+        )
+
+    update_cli_search_index(version, cli_reference)
 
 def render_docs_hub(versions_data):
     versions = versions_data.get("versions", [])

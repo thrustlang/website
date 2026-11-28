@@ -55,8 +55,7 @@
       <p><strong>Value syntax:</strong> <code>optional help topic</code></p>
       <p><strong>Allowed values:</strong> <code>opt, emit, print, code-model, reloc-model, sanitizer, symbol-linkage-strategy, denormal-floating-point-behavior, denormal-floating-point-32-bits-behavior</code></p>
       <h3>Details</h3>
-      <p>Without an extra topic, this prints the full top-level command line help.</p>
-      <p>With a supported topic, it prints the focused help for that flag family instead of the generic overview.</p>
+      <p>Without a topic, it prints the full command line help. With a supported topic, it prints the focused help for that flag family.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc --help</code></pre>
       <pre class="code-thrust"><code class="language-thrust">thrustc --help emit</code></pre>
@@ -74,7 +73,7 @@
 
 
       <h3>Details</h3>
-      <p>This does not start a compilation pipeline. It only prints the current compiler version string.</p>
+      <p>Prints the compiler version string and exits without starting a compilation.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc --version</code></pre>
       <h3>Notes</h3>
@@ -88,8 +87,7 @@
       <p><strong>Value syntax:</strong> <code>diagnostic code</code></p>
       <p><strong>Allowed values:</strong> <code>E0001, W0001</code></p>
       <h3>Details</h3>
-      <p>Use this when you already have a diagnostic code and want the longer explanation text.</p>
-      <p>The accepted value is a compiler issue code such as an error or warning identifier.</p>
+      <p>Prints the longer explanation for a compiler error or warning code.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc --explain E0001</code></pre>
       <h3>Notes</h3>

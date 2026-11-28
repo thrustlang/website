@@ -55,8 +55,7 @@
       <p><strong>Value syntax:</strong> <code>path/to/clang</code></p>
 
       <h3>Details</h3>
-      <p>This forces the linker driver to use a specific Clang executable instead of automatic detection.</p>
-      <p>It is useful when more than one LLVM or Clang toolchain is installed on the machine.</p>
+      <p>Forces the linker driver to use the given Clang binary instead of detecting one automatically.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -link-with-clang /usr/bin/clang</code></pre>
       <h3>Notes</h3>
@@ -72,8 +71,7 @@
       <p><strong>Value syntax:</strong> <code>path/to/gcc</code></p>
 
       <h3>Details</h3>
-      <p>This selects GCC as the external linking compiler.</p>
-      <p>Use it when you want GCC-specific linking behavior or when GCC is the available host linker toolchain.</p>
+      <p>Forces the linker driver to use the given GCC binary.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -link-with-gcc /usr/bin/gcc</code></pre>
       <h3>Notes</h3>
@@ -89,8 +87,7 @@
       <p><strong>Value syntax:</strong> <code>&quot;-lm;-lz&quot;</code></p>
 
       <h3>Details</h3>
-      <p>This is the escape hatch for linker or C compiler options that do not have a first-class Thrust flag.</p>
-      <p>Arguments can be separated by spaces or semicolons inside the raw string.</p>
+      <p>Passes raw arguments to the external C or C++ linker. Separate multiple arguments with spaces or semicolons.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -cc-args &quot;-lm;-lz&quot;</code></pre>
       <h3>Notes</h3>

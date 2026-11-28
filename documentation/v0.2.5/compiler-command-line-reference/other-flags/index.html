@@ -54,8 +54,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This helps inspect or debug the external command the compiler is about to run.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --debug-clang-command</code></pre>
       <h3>Notes</h3>
@@ -68,8 +66,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This is the GCC counterpart of `--debug-clang-command`.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --debug-gcc-command</code></pre>
       <h3>Notes</h3>
@@ -82,8 +78,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>Use this when you want diagnostics persisted instead of only printed to the terminal.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --export-compiler-errors</code></pre>
       <h3>Notes</h3>
@@ -96,8 +90,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This is useful for build automation or post-processing warning results.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --export-compiler-warnings</code></pre>
       <h3>Notes</h3>
@@ -110,8 +102,6 @@
       <p><strong>Accepts value:</strong> <code>yes</code></p>
       <p><strong>Value syntax:</strong> <code>diagnostics/</code></p>
 
-      <h3>Details</h3>
-      <p>Use this with diagnostic export flags to control where the compiler writes its files.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --export-compiler-errors --export-diagnostics-path diagnostics/</code></pre>
       <h3>Notes</h3>
@@ -126,8 +116,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This removes or resets previously exported diagnostic files before or after a compilation workflow.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --clean-exported-diagnostics</code></pre>
       <h3>Notes</h3>
@@ -140,8 +128,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>Use this to remove accumulated compilation artifacts.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --clean-build</code></pre>
       <h3>Notes</h3>
@@ -154,8 +140,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This is mostly useful when using token emission or token printing workflows.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --clean-tokens</code></pre>
       <h3>Notes</h3>
@@ -168,8 +152,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This helps keep emitted assembler output tidy between builds.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --clean-assembler</code></pre>
       <h3>Notes</h3>
@@ -182,8 +164,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>Use this when repeatedly emitting IR and you want a clean output directory.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --clean-llvm-ir</code></pre>
       <h3>Notes</h3>
@@ -196,8 +176,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This is the bitcode-specific cleanup flag.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --clean-llvm-bitcode</code></pre>
       <h3>Notes</h3>
@@ -210,8 +188,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>Use this when object file output should be reset before a new build.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --clean-objects</code></pre>
       <h3>Notes</h3>
@@ -225,7 +201,7 @@
 
 
       <h3>Details</h3>
-      <p>This exports the version string to a flat text file in the working directory.</p>
+      <p>Writes the version string to COMPILER_VERSION.txt in the working directory.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc --dump-compiler-version</code></pre>
       <h3>Notes</h3>
@@ -238,8 +214,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>Use this to silence routine progress and informational messages during automated builds.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --quiet</code></pre>
       <h3>Notes</h3>
@@ -253,7 +227,7 @@
 
 
       <h3>Details</h3>
-      <p>The original help text notes that this does not apply to the final build output.</p>
+      <p>Keeps archive names readable. The final build output still uses its normal naming.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --no-obfuscate-archive-names</code></pre>
       <h3>Notes</h3>
@@ -267,7 +241,7 @@
 
 
       <h3>Details</h3>
-      <p>This is useful when emitted IR should stay easier to read or diff.</p>
+      <p>Keeps symbol names readable in emitted IR.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -emit llvm-ir --no-obfuscate-ir</code></pre>
       <h3>Notes</h3>
@@ -280,8 +254,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>Use this to inspect which targets are currently known by the compiler build.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc --print-targets</code></pre>
       <h3>Notes</h3>
@@ -294,8 +266,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This helps choose a valid value for `-cpu`.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc --print-supported-cpus</code></pre>
       <h3>Notes</h3>
@@ -308,8 +278,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This reports the native triple of the machine running the compiler.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc --print-host-target-triple</code></pre>
       <h3>Notes</h3>
@@ -322,8 +290,6 @@
       <p><strong>Accepts value:</strong> <code>no</code></p>
 
 
-      <h3>Details</h3>
-      <p>This is a discovery flag for users who want to build a custom pass list.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc --print-opt-passes</code></pre>
       <h3>Notes</h3>

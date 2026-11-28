@@ -55,7 +55,7 @@
 
 
       <h3>Details</h3>
-      <p>This can reduce overhead or follow platform-specific conventions, but it can also make debugging and stack walking harder.</p>
+      <p>Omits frame pointer emission. This can reduce overhead but makes debugging and stack walking harder.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-frame-pointer</code></pre>
       <h3>Notes</h3>
@@ -69,7 +69,7 @@
 
 
       <h3>Details</h3>
-      <p>This can reduce output size, but it may hurt exception handling support or stack tracing quality.</p>
+      <p>Omits unwind tables. This reduces output size but can hurt exception handling and stack traces.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-uwtable</code></pre>
       <h3>Notes</h3>
@@ -83,7 +83,7 @@
 
 
       <h3>Details</h3>
-      <p>This changes how the backend reaches external data symbols and can matter for relocation or platform constraints.</p>
+      <p>Forces external data references through an indirect access path.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-direct-access-external-data</code></pre>
       <h3>Notes</h3>
@@ -97,7 +97,7 @@
 
 
       <h3>Details</h3>
-      <p>The original help text describes this as useful for some ARM non-PIC situations.</p>
+      <p>Makes runtime library references avoid the Global Offset Table, as needed by some ARM non-PIC configurations.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-rtlib-got</code></pre>
       <h3>Notes</h3>
@@ -111,7 +111,7 @@
 
 
       <h3>Details</h3>
-      <p>This mainly affects floating-point code paths where the backend would otherwise avoid trap-prone behavior.</p>
+      <p>Allows trapping floating-point operations instead of avoiding them.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-safe-trapping-math</code></pre>
       <h3>Notes</h3>
@@ -125,7 +125,7 @@
 
 
       <h3>Details</h3>
-      <p>This allows overflow-oriented or less constrained math behavior at the cost of stronger guarantees.</p>
+      <p>Relaxes integer math safety checks and allows overflow-oriented behavior.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-safe-math</code></pre>
       <h3>Notes</h3>
@@ -139,7 +139,7 @@
 
 
       <h3>Details</h3>
-      <p>This is the spelling shown in the local v0.2.0 release snapshot.</p>
+      <p>Disables baseline optimization work that runs even without an explicit -opt level.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-default-optimization</code></pre>
       <h3>Notes</h3>
@@ -153,7 +153,7 @@
 
 
       <h3>Details</h3>
-      <p>Use this to clear sanitizer instrumentation globally for the current compilation.</p>
+      <p>Disables all sanitizer instrumentation for the current compilation.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-all-sanitizers</code></pre>
       <h3>Notes</h3>
@@ -167,7 +167,7 @@
 
 
       <h3>Details</h3>
-      <p>This clears CPU feature assumptions back toward a minimal baseline.</p>
+      <p>Resets the CPU feature set to a minimal baseline.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-all-cpu-features</code></pre>
       <h3>Notes</h3>

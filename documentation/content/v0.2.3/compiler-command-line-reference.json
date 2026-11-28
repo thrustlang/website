@@ -39,8 +39,7 @@
           ],
           "description": "Show the compiler help message.",
           "details": [
-            "Without an extra topic, this prints the full top-level command line help.",
-            "With a supported topic, it prints the focused help for that flag family instead of the generic overview."
+            "Without a topic, it prints the full command line help. With a supported topic, it prints the focused help for that flag family."
           ],
           "examples": [
             "thrustc --help",
@@ -61,7 +60,7 @@
           "allowed_values": [],
           "description": "Print the compiler version and exit.",
           "details": [
-            "This does not start a compilation pipeline. It only prints the current compiler version string."
+            "Prints the compiler version string and exits without starting a compilation."
           ],
           "examples": [
             "thrustc --version"
@@ -79,8 +78,7 @@
           ],
           "description": "Show the explanation for a compiler error or warning code.",
           "details": [
-            "Use this when you already have a diagnostic code and want the longer explanation text.",
-            "The accepted value is a compiler issue code such as an error or warning identifier."
+            "Prints the longer explanation for a compiler error or warning code."
           ],
           "examples": [
             "thrustc --explain E0001"
@@ -106,8 +104,7 @@
           "allowed_values": [],
           "description": "Specify the external Clang binary used for the linking stage.",
           "details": [
-            "This forces the linker driver to use a specific Clang executable instead of automatic detection.",
-            "It is useful when more than one LLVM or Clang toolchain is installed on the machine."
+            "Forces the linker driver to use the given Clang binary instead of detecting one automatically."
           ],
           "examples": [
             "thrustc main.thrust -link-with-clang /usr/bin/clang"
@@ -124,8 +121,7 @@
           "allowed_values": [],
           "description": "Specify the external GCC binary used for the linking stage.",
           "details": [
-            "This selects GCC as the external linking compiler.",
-            "Use it when you want GCC-specific linking behavior or when GCC is the available host linker toolchain."
+            "Forces the linker driver to use the given GCC binary."
           ],
           "examples": [
             "thrustc main.thrust -link-with-gcc /usr/bin/gcc"
@@ -142,8 +138,7 @@
           "allowed_values": [],
           "description": "Forward raw arguments to the active external C or C++ linking compiler.",
           "details": [
-            "This is the escape hatch for linker or C compiler options that do not have a first-class Thrust flag.",
-            "Arguments can be separated by spaces or semicolons inside the raw string."
+            "Passes raw arguments to the external C or C++ linker. Separate multiple arguments with spaces or semicolons."
           ],
           "examples": [
             "thrustc main.thrust -cc-args \"-lm;-lz\""
@@ -169,7 +164,7 @@
           "allowed_values": [],
           "description": "Set the directory used for generated compiler artifacts.",
           "details": [
-            "Use this when you want emitted files, intermediates, and temporary build outputs to live outside the default location."
+            "Sets the directory where the compiler writes emitted files, intermediates, and temporary build outputs."
           ],
           "examples": [
             "thrustc main.thrust -build-dir build/"
@@ -186,7 +181,7 @@
           "allowed_values": [],
           "description": "Set the compiler tools directory used to find external helper tools.",
           "details": [
-            "This points the compiler at a tools root that expands what it can discover automatically during the pipeline."
+            "Sets the root directory where the compiler looks for external helper tools."
           ],
           "examples": [
             "thrustc main.thrust -tools-dir ./tools"
@@ -204,9 +199,7 @@
             "x86_64"
           ],
           "description": "Set the target architecture.",
-          "details": [
-            "Use this when the desired architecture is enough and you do not need to spell a full target triple."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust -target x86_64"
           ],
@@ -225,8 +218,7 @@
           ],
           "description": "Set the full target triple used for code generation and linking decisions.",
           "details": [
-            "The target triple controls operating system, architecture, vendor, and ABI assumptions in one place.",
-            "Prefer this over `-target` when cross-compiling or when the platform details matter."
+            "Sets the operating system, architecture, vendor, and ABI assumptions used for code generation and linking."
           ],
           "examples": [
             "thrustc main.thrust -target-triple x86_64-pc-linux-gnu"
@@ -249,7 +241,7 @@
           ],
           "description": "Select the CPU model used for optimization and code generation tuning.",
           "details": [
-            "This helps the backend emit code for a specific processor family rather than a generic architecture."
+            "Selects the CPU model used for instruction selection and optimization tuning."
           ],
           "examples": [
             "thrustc main.thrust -cpu haswell"
@@ -271,7 +263,7 @@
           ],
           "description": "Enable specific CPU features in addition to the CPU baseline.",
           "details": [
-            "Use this when you want to turn on a small set of backend features without replacing the whole feature list."
+            "Adds the listed CPU features to the active CPU baseline."
           ],
           "examples": [
             "thrustc main.thrust -cpu-enable-features sse2;cx16"
@@ -293,7 +285,7 @@
           ],
           "description": "Disable specific CPU features from the active configuration.",
           "details": [
-            "This is useful when the selected CPU baseline is too aggressive for the actual deployment environment."
+            "Removes the listed CPU features from the active CPU configuration."
           ],
           "examples": [
             "thrustc main.thrust -cpu-disable-features tbm"
@@ -315,8 +307,7 @@
           ],
           "description": "Replace the CPU feature set with an explicit signed list.",
           "details": [
-            "This gives direct low-level control over the backend feature string.",
-            "Use it when you want an explicit allow and deny list rather than incremental enable or disable flags."
+            "Replaces the active CPU feature set with an explicit signed list."
           ],
           "examples": [
             "thrustc main.thrust -cpu-features +sse2,+cx16,-tbm"
@@ -347,7 +338,7 @@
           ],
           "description": "Emit one selected compilation artifact instead of performing only the default end-to-end flow.",
           "details": [
-            "Use emission when you want a file output such as LLVM IR, assembler, object code, tokens, or AST snapshots."
+            "Writes the selected compilation artifact to a file instead of running only the default end-to-end flow."
           ],
           "examples": [
             "thrustc main.thrust -emit llvm-ir"
@@ -375,8 +366,7 @@
           ],
           "description": "Print one selected compilation representation to standard output.",
           "details": [
-            "This is the text-output twin of `-emit`.",
-            "Use it for inspection, debugging, or piping compiler output into another tool."
+            "Writes the selected compilation representation to standard output."
           ],
           "examples": [
             "thrustc main.thrust -print tokens"
@@ -400,8 +390,7 @@
           ],
           "description": "Choose the optimization level.",
           "details": [
-            "Higher levels generally trade compilation time for more aggressive optimization.",
-            "Use size-oriented levels when output size matters more than raw performance."
+            "Sets the optimization level: O0 disables optimization, O1 to O3 increase it, and Os or Oz favor smaller output."
           ],
           "examples": [
             "thrustc main.thrust -opt O2"
@@ -429,9 +418,7 @@
             "codegen"
           ],
           "description": "Stop the pipeline after a selected compiler stage.",
-          "details": [
-            "This is useful for debugging the compiler pipeline and inspecting partial outputs."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust -stop-at parsing"
           ],
@@ -451,8 +438,7 @@
           ],
           "description": "Select how the backend handles relocations and external symbol references.",
           "details": [
-            "This affects generated machine code and the way addresses are represented.",
-            "Use PIC-related modes when the output must be position independent."
+            "Selects the relocation model used for addresses and external symbol references."
           ],
           "examples": [
             "thrustc main.thrust -reloc-model pic"
@@ -474,7 +460,7 @@
           ],
           "description": "Choose the backend code model.",
           "details": [
-            "The code model influences assumptions about code and data placement in the address space."
+            "Selects the code model, which sets assumptions about code and data placement in the address space."
           ],
           "examples": [
             "thrustc main.thrust -code-model small"
@@ -493,7 +479,7 @@
           ],
           "description": "Set the macOS SDK or deployment version used for Apple targets.",
           "details": [
-            "Use this when you need the generated output to match a specific macOS deployment baseline."
+            "Sets the macOS deployment version used for Apple targets."
           ],
           "examples": [
             "thrustc main.thrust -macos-version 15.0.0"
@@ -512,7 +498,7 @@
           ],
           "description": "Set the iOS SDK or deployment version used for Apple mobile targets.",
           "details": [
-            "This matters when targeting Apple mobile environments and their deployment constraints."
+            "Sets the iOS deployment version used for Apple mobile targets."
           ],
           "examples": [
             "thrustc main.thrust -ios-version 17.4.0"
@@ -531,7 +517,7 @@
           ],
           "description": "Set the NVIDIA CUDA version used for CUDA-oriented compilation flows.",
           "details": [
-            "This lets the compiler adapt CUDA-related ABI or backend expectations for a particular CUDA release."
+            "Sets the CUDA version used for CUDA-specific ABI and backend decisions."
           ],
           "examples": [
             "thrustc kernel.thrust -cuda-version 2.0"
@@ -548,7 +534,7 @@
           "allowed_values": [],
           "description": "Enable the JIT execution mode.",
           "details": [
-            "With JIT enabled, the compiler prepares the program for in-process execution instead of only generating files."
+            "Prepares the program for in-process execution through the JIT instead of only writing output files."
           ],
           "examples": [
             "thrustc main.thrust -jit"
@@ -565,7 +551,7 @@
           "allowed_values": [],
           "description": "Set the C runtime used by the JIT execution flow.",
           "details": [
-            "Use this when the JIT runtime must link against a specific C runtime library."
+            "Selects the C runtime library used by the JIT execution flow."
           ],
           "examples": [
             "thrustc main.thrust -jit -jit-libc /usr/lib/libc.so"
@@ -582,7 +568,7 @@
           "allowed_values": [],
           "description": "Add an extra shared library for JIT execution.",
           "details": [
-            "This lets the JIT loader resolve external symbols from additional libraries."
+            "Adds a shared library that the JIT loader uses to resolve external symbols."
           ],
           "examples": [
             "thrustc main.thrust -jit -jit-link /usr/lib/libraylib.so"
@@ -599,7 +585,7 @@
           "allowed_values": [],
           "description": "Set the entry point symbol used by JIT execution.",
           "details": [
-            "Use this when the executed function is not the default `main`."
+            "Sets the function that the JIT runtime calls as the entry point."
           ],
           "examples": [
             "thrustc main.thrust -jit -jit-entry run"
@@ -616,7 +602,7 @@
           "allowed_values": [],
           "description": "Pass arguments to the program executed through the JIT runtime.",
           "details": [
-            "Arguments are passed through the JIT configuration rather than through the host shell after compilation."
+            "Passes arguments to the program executed by the JIT runtime."
           ],
           "examples": [
             "thrustc main.thrust -jit -jit-args \"--name;demo\""
@@ -637,8 +623,7 @@
           ],
           "description": "Select the ABI used for code generation.",
           "details": [
-            "The ABI affects calling conventions, data passing rules, and interoperability with external code.",
-            "The public help lists `webassembly` as an available ABI option."
+            "Selects the ABI used for calling conventions, data passing, and interoperability with external code."
           ],
           "examples": [
             "thrustc main.thrust -abi system-v",
@@ -659,8 +644,7 @@
           ],
           "description": "Select the compiler features mode.",
           "details": [
-            "Stable mode limits the language surface to stable features.",
-            "Unstable mode enables experimental or incomplete features."
+            "Stable mode limits the language to stable features. Unstable mode enables experimental features."
           ],
           "examples": [
             "thrustc main.thrust -mode stable"
@@ -677,7 +661,7 @@
           "allowed_values": [],
           "description": "Set the standard library root path.",
           "details": [
-            "Use this when the compiler should resolve the standard library from a non-default location."
+            "Sets the standard library root path used for module resolution."
           ],
           "examples": [
             "thrustc main.thrust -std ./std"
@@ -694,7 +678,7 @@
           "allowed_values": [],
           "description": "Set the standard library version to use.",
           "details": [
-            "This helps the compiler resolve the expected versioned standard library snapshot."
+            "Selects the versioned standard library snapshot used for resolution."
           ],
           "examples": [
             "thrustc main.thrust -std-version 0.2.0"
@@ -711,7 +695,7 @@
           "allowed_values": [],
           "description": "Enable generation of debug information.",
           "details": [
-            "This turns on backend debug info emission such as DWARF data where supported."
+            "Enables backend debug information such as DWARF where the target supports it."
           ],
           "examples": [
             "thrustc main.thrust -dbg"
@@ -726,7 +710,7 @@
           "allowed_values": [],
           "description": "Emit debug information optimized for inlined functions.",
           "details": [
-            "Use this when debugging optimized builds where inlining would otherwise hide useful location information."
+            "Emits location data that remains useful when functions are inlined."
           ],
           "examples": [
             "thrustc main.thrust -dbg -dbg-for-inlining"
@@ -741,7 +725,7 @@
           "allowed_values": [],
           "description": "Emit extra debug information for source-level profiling tools.",
           "details": [
-            "This helps profilers map optimized machine code back to the original source more accurately."
+            "Emits source mapping data for profiling tools."
           ],
           "examples": [
             "thrustc main.thrust -dbg-for-profiling"
@@ -759,7 +743,7 @@
           ],
           "description": "Set the DWARF version used for debug information.",
           "details": [
-            "Use this when your debugger or platform requires a specific DWARF generation."
+            "Selects the DWARF version used for debug information."
           ],
           "examples": [
             "thrustc main.thrust -dbg-dwarf-version v5"
@@ -776,7 +760,7 @@
           "allowed_values": [],
           "description": "Disable ABI detection and ABI-specific code generation behavior.",
           "details": [
-            "This can be useful for debugging or for niche targets where automatic ABI handling gets in the way."
+            "Turns off automatic ABI detection and ABI-specific code generation."
           ],
           "examples": [
             "thrustc main.thrust --disable-abi"
@@ -796,7 +780,7 @@
           ],
           "description": "Control how denormal floating-point values are handled for general floating-point operations.",
           "details": [
-            "This affects how the backend treats denormal values and therefore can change numerical edge-case behavior."
+            "Sets how the backend handles denormal values in general floating-point operations."
           ],
           "examples": [
             "thrustc main.thrust --denormal-floating-point-behavior IEEE"
@@ -818,7 +802,7 @@
           ],
           "description": "Control how denormal 32-bit floating-point values are handled.",
           "details": [
-            "This is the 32-bit specific counterpart of the general denormal floating-point behavior flag."
+            "Sets denormal handling for 32-bit floating-point operations."
           ],
           "examples": [
             "thrustc main.thrust --denormal-floating-point-32-bits-behavior IEEE"
@@ -841,7 +825,7 @@
           ],
           "description": "Choose the strategy used when symbol linkages need to be merged or reconciled.",
           "details": [
-            "This matters when the backend has to reason about multiple declarations of the same symbol."
+            "Selects how the backend reconciles multiple declarations of the same symbol."
           ],
           "examples": [
             "thrustc main.thrust --symbol-linkage-strategy exact"
@@ -858,7 +842,7 @@
           "allowed_values": [],
           "description": "Enable stack protection instrumentation.",
           "details": [
-            "This inserts stack state protection intended to make some classes of memory corruption harder to exploit."
+            "Adds stack protection instrumentation to functions."
           ],
           "examples": [
             "thrustc main.thrust --stack-protector"
@@ -879,7 +863,7 @@
           ],
           "description": "Enable one selected sanitizer runtime and its instrumentation.",
           "details": [
-            "Sanitizers add runtime checks and diagnostics for memory issues, threading bugs, or related classes of problems."
+            "Enables the selected sanitizer runtime and its instrumentation."
           ],
           "examples": [
             "thrustc main.thrust --sanitizer address"
@@ -899,7 +883,7 @@
           ],
           "description": "Disable specific sanitizer subfeatures or code emission details.",
           "details": [
-            "Use this to narrow or tune the effect of an active sanitizer configuration."
+            "Disables selected sanitizer subfeatures or instrumentation."
           ],
           "examples": [
             "thrustc main.thrust --sanitizer address --no-sanitize bounds"
@@ -916,7 +900,7 @@
           "allowed_values": [],
           "description": "Pass a custom LLVM optimization pass list.",
           "details": [
-            "Use this when the default optimization pipeline is not enough and you want to control LLVM pass selection directly."
+            "Replaces the default LLVM optimization pass list with the supplied list."
           ],
           "examples": [
             "thrustc main.thrust --opt-passes -p{instcombine,sroa}"
@@ -943,9 +927,7 @@
           ],
           "description": "Pass a custom modificator optimization pass list.",
           "details": [
-            "This lets you tune the pass set used by the compiler-specific modificator stage.",
-            "Entries are semicolon-separated and case-insensitive; unknown pass names produce a warning instead of a hard error.",
-            "licmmssaaccpromcap and licmmssaoptcap accept a u32 value after '='."
+            "Accepts a semicolon-separated, case-insensitive pass list. Unknown names produce a warning, and licmmssaaccpromcap or licmmssaoptcap accept a u32 after '='."
           ],
           "examples": [
             "thrustc main.thrust --modificator-opt-passes loopvectorization;loopunroll",
@@ -966,7 +948,7 @@
           ],
           "description": "Set the Darwin target variant triple.",
           "details": [
-            "Use this when a Darwin target needs its variant triple spelled out separately from the main target triple."
+            "Sets the Darwin variant triple separately from the main target triple."
           ],
           "examples": [
             "thrustc main.thrust --target-triple-darwin-variant arm64-apple-ios15.0-macabi"
@@ -983,7 +965,7 @@
           "allowed_values": [],
           "description": "Enable ANSI color formatting in diagnostics output.",
           "details": [
-            "This is useful when the compiler runs in terminals or logs that preserve ANSI escape sequences."
+            "Emits ANSI escape sequences in diagnostics output."
           ],
           "examples": [
             "thrustc main.thrust --enable-ansi-color"
@@ -1006,7 +988,7 @@
           "allowed_values": [],
           "description": "Omit frame pointer emission regardless of optimization level.",
           "details": [
-            "This can reduce overhead or follow platform-specific conventions, but it can also make debugging and stack walking harder."
+            "Omits frame pointer emission. This can reduce overhead but makes debugging and stack walking harder."
           ],
           "examples": [
             "thrustc main.thrust --disable-frame-pointer"
@@ -1021,7 +1003,7 @@
           "allowed_values": [],
           "description": "Omit unwind table emission.",
           "details": [
-            "This can reduce output size, but it may hurt exception handling support or stack tracing quality."
+            "Omits unwind tables. This reduces output size but can hurt exception handling and stack traces."
           ],
           "examples": [
             "thrustc main.thrust --disable-uwtable"
@@ -1036,7 +1018,7 @@
           "allowed_values": [],
           "description": "Force external data references to be accessed indirectly instead of directly.",
           "details": [
-            "This changes how the backend reaches external data symbols and can matter for relocation or platform constraints."
+            "Forces external data references through an indirect access path."
           ],
           "examples": [
             "thrustc main.thrust --disable-direct-access-external-data"
@@ -1051,7 +1033,7 @@
           "allowed_values": [],
           "description": "Disable the runtime library dependency on the Global Offset Table.",
           "details": [
-            "The original help text describes this as useful for some ARM non-PIC situations."
+            "Makes runtime library references avoid the Global Offset Table, as needed by some ARM non-PIC configurations."
           ],
           "examples": [
             "thrustc main.thrust --disable-rtlib-got"
@@ -1066,7 +1048,7 @@
           "allowed_values": [],
           "description": "Allow trapping math operations instead of forcing safer behavior.",
           "details": [
-            "This mainly affects floating-point code paths where the backend would otherwise avoid trap-prone behavior."
+            "Allows trapping floating-point operations instead of avoiding them."
           ],
           "examples": [
             "thrustc main.thrust --disable-safe-trapping-math"
@@ -1081,7 +1063,7 @@
           "allowed_values": [],
           "description": "Disable safe integer math behavior.",
           "details": [
-            "This allows overflow-oriented or less constrained math behavior at the cost of stronger guarantees."
+            "Relaxes integer math safety checks and allows overflow-oriented behavior."
           ],
           "examples": [
             "thrustc main.thrust --disable-safe-math"
@@ -1096,8 +1078,7 @@
           "allowed_values": [],
           "description": "Disable the default optimization work that would otherwise happen even without an explicit optimization flag.",
           "details": [
-            "This is the spelling used in the compiler help.",
-            "It disables baseline optimization behavior even when no explicit `-opt` flag is selected."
+            "Disables baseline optimization work that runs even without an explicit -opt level."
           ],
           "examples": [
             "thrustc main.thrust --disable-default-optimizations"
@@ -1112,7 +1093,7 @@
           "allowed_values": [],
           "description": "Disable all sanitizers.",
           "details": [
-            "Use this to clear sanitizer instrumentation globally for the current compilation."
+            "Disables all sanitizer instrumentation for the current compilation."
           ],
           "examples": [
             "thrustc main.thrust --disable-all-sanitizers"
@@ -1127,7 +1108,7 @@
           "allowed_values": [],
           "description": "Disable all CPU feature toggles.",
           "details": [
-            "This clears CPU feature assumptions back toward a minimal baseline."
+            "Resets the CPU feature set to a minimal baseline."
           ],
           "examples": [
             "thrustc main.thrust --disable-all-cpu-features"
@@ -1149,9 +1130,7 @@
           "value_syntax": "W0001;W0005;W0010",
           "allowed_values": [],
           "description": "Disable selected warning codes.",
-          "details": [
-            "Use this when a known warning is intentionally triggered and you want to silence it locally for the current build."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --disable-warnings W0001;W0005"
           ],
@@ -1166,9 +1145,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Disable all general and specific warnings.",
-          "details": [
-            "This suppresses warning diagnostics broadly and should be used carefully."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --disable-all-warnings"
           ],
@@ -1190,7 +1167,7 @@
           "allowed_values": [],
           "description": "Copy the printable compiler output to the system clipboard.",
           "details": [
-            "This only makes sense when a `-print` flag is also active and the platform clipboard integration is available."
+            "Copies the printable compiler output to the system clipboard when a -print flag is active."
           ],
           "examples": [
             "thrustc main.thrust -print ast --copy-output-to-clipboard"
@@ -1204,9 +1181,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Display the generated Clang command used during linking.",
-          "details": [
-            "This helps inspect or debug the external command the compiler is about to run."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --debug-clang-command"
           ],
@@ -1219,9 +1194,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Display the generated GCC command used during linking.",
-          "details": [
-            "This is the GCC counterpart of `--debug-clang-command`."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --debug-gcc-command"
           ],
@@ -1234,9 +1207,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Export compiler error diagnostics to files.",
-          "details": [
-            "Use this when you want diagnostics persisted instead of only printed to the terminal."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --export-compiler-errors"
           ],
@@ -1249,9 +1220,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Export compiler warning diagnostics to files.",
-          "details": [
-            "This is useful for build automation or post-processing warning results."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --export-compiler-warnings"
           ],
@@ -1264,9 +1233,7 @@
           "value_syntax": "diagnostics/",
           "allowed_values": [],
           "description": "Set the directory used for exported diagnostics.",
-          "details": [
-            "Use this with diagnostic export flags to control where the compiler writes its files."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --export-compiler-errors --export-diagnostics-path diagnostics/"
           ],
@@ -1281,9 +1248,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Clean the exported diagnostics directory.",
-          "details": [
-            "This removes or resets previously exported diagnostic files before or after a compilation workflow."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --clean-exported-diagnostics"
           ],
@@ -1296,9 +1261,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Clean the compiler build directory.",
-          "details": [
-            "Use this to remove accumulated compilation artifacts."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --clean-build"
           ],
@@ -1311,9 +1274,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Clean the directory that stores lexical token outputs.",
-          "details": [
-            "This is mostly useful when using token emission or token printing workflows."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --clean-tokens"
           ],
@@ -1326,9 +1287,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Clean the directory that stores emitted assembler files.",
-          "details": [
-            "This helps keep emitted assembler output tidy between builds."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --clean-assembler"
           ],
@@ -1341,9 +1300,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Clean the directory that stores emitted LLVM IR files.",
-          "details": [
-            "Use this when repeatedly emitting IR and you want a clean output directory."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --clean-llvm-ir"
           ],
@@ -1356,9 +1313,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Clean the directory that stores emitted LLVM bitcode files.",
-          "details": [
-            "This is the bitcode-specific cleanup flag."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --clean-llvm-bitcode"
           ],
@@ -1371,9 +1326,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Clean the directory that stores emitted object files.",
-          "details": [
-            "Use this when object file output should be reset before a new build."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --clean-objects"
           ],
@@ -1387,7 +1340,7 @@
           "allowed_values": [],
           "description": "Write the compiler version into `COMPILER_VERSION.txt`.",
           "details": [
-            "This exports the version string to a flat text file in the working directory."
+            "Writes the version string to COMPILER_VERSION.txt in the working directory."
           ],
           "examples": [
             "thrustc --dump-compiler-version"
@@ -1401,9 +1354,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Suppress compiler progress and timing output while preserving diagnostics.",
-          "details": [
-            "Use this to silence routine progress and informational messages during automated builds."
-          ],
+          "details": [],
           "examples": [
             "thrustc main.thrust --quiet"
           ],
@@ -1417,7 +1368,7 @@
           "allowed_values": [],
           "description": "Disable file-name obfuscation for archive names.",
           "details": [
-            "The original help text notes that this does not apply to the final build output."
+            "Keeps archive names readable. The final build output still uses its normal naming."
           ],
           "examples": [
             "thrustc main.thrust --no-obfuscate-archive-names"
@@ -1432,7 +1383,7 @@
           "allowed_values": [],
           "description": "Disable name obfuscation in emitted IR output.",
           "details": [
-            "This is useful when emitted IR should stay easier to read or diff."
+            "Keeps symbol names readable in emitted IR."
           ],
           "examples": [
             "thrustc main.thrust -emit llvm-ir --no-obfuscate-ir"
@@ -1446,9 +1397,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Print the supported targets.",
-          "details": [
-            "Use this to inspect which targets are currently known by the compiler build."
-          ],
+          "details": [],
           "examples": [
             "thrustc --print-targets"
           ],
@@ -1461,9 +1410,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Print the supported CPUs for the current target.",
-          "details": [
-            "This helps choose a valid value for `-cpu`."
-          ],
+          "details": [],
           "examples": [
             "thrustc --print-supported-cpus"
           ],
@@ -1476,9 +1423,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Print the host target triple.",
-          "details": [
-            "This reports the native triple of the machine running the compiler."
-          ],
+          "details": [],
           "examples": [
             "thrustc --print-host-target-triple"
           ],
@@ -1491,9 +1436,7 @@
           "value_syntax": null,
           "allowed_values": [],
           "description": "Print the optimization passes available through `--opt-passes`.",
-          "details": [
-            "This is a discovery flag for users who want to build a custom pass list."
-          ],
+          "details": [],
           "examples": [
             "thrustc --print-opt-passes"
           ],

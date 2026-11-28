@@ -55,7 +55,7 @@
       <p><strong>Value syntax:</strong> <code>path/to/build</code></p>
 
       <h3>Details</h3>
-      <p>Use this when you want emitted files, intermediates, and temporary build outputs to live outside the default location.</p>
+      <p>Sets the directory where the compiler writes emitted files, intermediates, and temporary build outputs.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -build-dir build/</code></pre>
       <h3>Notes</h3>
@@ -71,7 +71,7 @@
       <p><strong>Value syntax:</strong> <code>path/to/tools</code></p>
 
       <h3>Details</h3>
-      <p>This points the compiler at a tools root that expands what it can discover automatically during the pipeline.</p>
+      <p>Sets the root directory where the compiler looks for external helper tools.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -tools-dir ./tools</code></pre>
       <h3>Notes</h3>
@@ -86,8 +86,6 @@
       <p><strong>Accepts value:</strong> <code>yes</code></p>
       <p><strong>Value syntax:</strong> <code>architecture name</code></p>
       <p><strong>Allowed values:</strong> <code>x86_64</code></p>
-      <h3>Details</h3>
-      <p>Use this when the desired architecture is enough and you do not need to spell a full target triple.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -target x86_64</code></pre>
       <h3>Notes</h3>
@@ -103,8 +101,7 @@
       <p><strong>Value syntax:</strong> <code>target triple</code></p>
       <p><strong>Allowed values:</strong> <code>x86_64-pc-linux-gnu, x86_64-pc-windows-msvc</code></p>
       <h3>Details</h3>
-      <p>The target triple controls operating system, architecture, vendor, and ABI assumptions in one place.</p>
-      <p>Prefer this over `-target` when cross-compiling or when the platform details matter.</p>
+      <p>Sets the operating system, architecture, vendor, and ABI assumptions used for code generation and linking.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -target-triple x86_64-pc-linux-gnu</code></pre>
       <h3>Notes</h3>
@@ -120,7 +117,7 @@
       <p><strong>Value syntax:</strong> <code>cpu name</code></p>
       <p><strong>Allowed values:</strong> <code>haswell, alderlake, ivybridge, pentium, pantherlake</code></p>
       <h3>Details</h3>
-      <p>This helps the backend emit code for a specific processor family rather than a generic architecture.</p>
+      <p>Selects the CPU model used for instruction selection and optimization tuning.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -cpu haswell</code></pre>
       <h3>Notes</h3>
@@ -136,7 +133,7 @@
       <p><strong>Value syntax:</strong> <code>feature;feature</code></p>
       <p><strong>Allowed values:</strong> <code>sse2, cx16, sahf, tbm</code></p>
       <h3>Details</h3>
-      <p>Use this when you want to turn on a small set of backend features without replacing the whole feature list.</p>
+      <p>Adds the listed CPU features to the active CPU baseline.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -cpu-enable-features sse2;cx16</code></pre>
       <h3>Notes</h3>
@@ -152,7 +149,7 @@
       <p><strong>Value syntax:</strong> <code>feature;feature</code></p>
       <p><strong>Allowed values:</strong> <code>sse2, cx16, sahf, tbm</code></p>
       <h3>Details</h3>
-      <p>This is useful when the selected CPU baseline is too aggressive for the actual deployment environment.</p>
+      <p>Removes the listed CPU features from the active CPU configuration.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -cpu-disable-features tbm</code></pre>
       <h3>Notes</h3>
@@ -168,8 +165,7 @@
       <p><strong>Value syntax:</strong> <code>+feature,-feature</code></p>
       <p><strong>Allowed values:</strong> <code>+sse2, +cx16, +sahf, -tbm</code></p>
       <h3>Details</h3>
-      <p>This gives direct low-level control over the backend feature string.</p>
-      <p>Use it when you want an explicit allow and deny list rather than incremental enable or disable flags.</p>
+      <p>Replaces the active CPU feature set with an explicit signed list.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -cpu-features +sse2,+cx16,-tbm</code></pre>
       <h3>Notes</h3>
@@ -185,7 +181,7 @@
       <p><strong>Value syntax:</strong> <code>artifact kind</code></p>
       <p><strong>Allowed values:</strong> <code>llvm-bc, llvm-ir, asm, unopt-llvm-ir, unopt-llvm-bc, unopt-asm, obj, unchecked-pretty-ast, unchecked-ast, pretty-ast, ast, pretty-tokens, tokens</code></p>
       <h3>Details</h3>
-      <p>Use emission when you want a file output such as LLVM IR, assembler, object code, tokens, or AST snapshots.</p>
+      <p>Writes the selected compilation artifact to a file instead of running only the default end-to-end flow.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -emit llvm-ir</code></pre>
       <h3>Notes</h3>
@@ -201,8 +197,7 @@
       <p><strong>Value syntax:</strong> <code>printable unit</code></p>
       <p><strong>Allowed values:</strong> <code>llvm-ir, unopt-llvm-ir, asm, unopt-asm, unchecked-pretty-ast, unchecked-ast, pretty-ast, ast, pretty-tokens, tokens</code></p>
       <h3>Details</h3>
-      <p>This is the text-output twin of `-emit`.</p>
-      <p>Use it for inspection, debugging, or piping compiler output into another tool.</p>
+      <p>Writes the selected compilation representation to standard output.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -print tokens</code></pre>
       <h3>Notes</h3>
@@ -218,8 +213,7 @@
       <p><strong>Value syntax:</strong> <code>optimization level</code></p>
       <p><strong>Allowed values:</strong> <code>O0, O1, O2, O3, Os, Oz</code></p>
       <h3>Details</h3>
-      <p>Higher levels generally trade compilation time for more aggressive optimization.</p>
-      <p>Use size-oriented levels when output size matters more than raw performance.</p>
+      <p>Sets the optimization level: O0 disables optimization, O1 to O3 increase it, and Os or Oz favor smaller output.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -opt O2</code></pre>
       <h3>Notes</h3>
@@ -234,8 +228,6 @@
       <p><strong>Accepts value:</strong> <code>yes</code></p>
       <p><strong>Value syntax:</strong> <code>pipeline stage</code></p>
       <p><strong>Allowed values:</strong> <code>lexing, parsing, scope-analysis, ast-verification, type-checking, general-analysis, attribute-checking, linter, compiler-intrinsic-checking, compiler-callconventions-checking, codegen</code></p>
-      <h3>Details</h3>
-      <p>This is useful for debugging the compiler pipeline and inspecting partial outputs.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -stop-at parsing</code></pre>
       <h3>Notes</h3>
@@ -251,8 +243,7 @@
       <p><strong>Value syntax:</strong> <code>relocation model</code></p>
       <p><strong>Allowed values:</strong> <code>static, pic, dynamic</code></p>
       <h3>Details</h3>
-      <p>This affects generated machine code and the way addresses are represented.</p>
-      <p>Use PIC-related modes when the output must be position independent.</p>
+      <p>Selects the relocation model used for addresses and external symbol references.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -reloc-model pic</code></pre>
       <h3>Notes</h3>
@@ -268,7 +259,7 @@
       <p><strong>Value syntax:</strong> <code>code model</code></p>
       <p><strong>Allowed values:</strong> <code>small, medium, large, kernel</code></p>
       <h3>Details</h3>
-      <p>The code model influences assumptions about code and data placement in the address space.</p>
+      <p>Selects the code model, which sets assumptions about code and data placement in the address space.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -code-model small</code></pre>
       <h3>Notes</h3>
@@ -284,7 +275,7 @@
       <p><strong>Value syntax:</strong> <code>version</code></p>
       <p><strong>Allowed values:</strong> <code>15.0.0</code></p>
       <h3>Details</h3>
-      <p>Use this when you need the generated output to match a specific macOS deployment baseline.</p>
+      <p>Sets the macOS deployment version used for Apple targets.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -macos-version 15.0.0</code></pre>
       <h3>Notes</h3>
@@ -300,7 +291,7 @@
       <p><strong>Value syntax:</strong> <code>version</code></p>
       <p><strong>Allowed values:</strong> <code>17.4.0</code></p>
       <h3>Details</h3>
-      <p>This matters when targeting Apple mobile environments and their deployment constraints.</p>
+      <p>Sets the iOS deployment version used for Apple mobile targets.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -ios-version 17.4.0</code></pre>
       <h3>Notes</h3>
@@ -316,7 +307,7 @@
       <p><strong>Value syntax:</strong> <code>version</code></p>
       <p><strong>Allowed values:</strong> <code>2.0</code></p>
       <h3>Details</h3>
-      <p>This lets the compiler adapt CUDA-related ABI or backend expectations for a particular CUDA release.</p>
+      <p>Sets the CUDA version used for CUDA-specific ABI and backend decisions.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc kernel.thrust -cuda-version 2.0</code></pre>
       <h3>Notes</h3>
@@ -332,7 +323,7 @@
 
 
       <h3>Details</h3>
-      <p>With JIT enabled, the compiler prepares the program for in-process execution instead of only generating files.</p>
+      <p>Prepares the program for in-process execution through the JIT instead of only writing output files.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -jit</code></pre>
       <h3>Notes</h3>
@@ -348,7 +339,7 @@
       <p><strong>Value syntax:</strong> <code>path/to/libc.so</code></p>
 
       <h3>Details</h3>
-      <p>Use this when the JIT runtime must link against a specific C runtime library.</p>
+      <p>Selects the C runtime library used by the JIT execution flow.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -jit -jit-libc /usr/lib/libc.so</code></pre>
       <h3>Notes</h3>
@@ -364,7 +355,7 @@
       <p><strong>Value syntax:</strong> <code>path/to/library.so</code></p>
 
       <h3>Details</h3>
-      <p>This lets the JIT loader resolve external symbols from additional libraries.</p>
+      <p>Adds a shared library that the JIT loader uses to resolve external symbols.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -jit -jit-link /usr/lib/libraylib.so</code></pre>
       <h3>Notes</h3>
@@ -380,7 +371,7 @@
       <p><strong>Value syntax:</strong> <code>symbol name</code></p>
 
       <h3>Details</h3>
-      <p>Use this when the executed function is not the default `main`.</p>
+      <p>Sets the function that the JIT runtime calls as the entry point.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -jit -jit-entry run</code></pre>
       <h3>Notes</h3>
@@ -396,7 +387,7 @@
       <p><strong>Value syntax:</strong> <code>&quot;--foo;bar&quot;</code></p>
 
       <h3>Details</h3>
-      <p>Arguments are passed through the JIT configuration rather than through the host shell after compilation.</p>
+      <p>Passes arguments to the program executed by the JIT runtime.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -jit -jit-args &quot;--name;demo&quot;</code></pre>
       <h3>Notes</h3>
@@ -412,7 +403,7 @@
       <p><strong>Value syntax:</strong> <code>ABI name</code></p>
       <p><strong>Allowed values:</strong> <code>system-v, nvidia-cuda</code></p>
       <h3>Details</h3>
-      <p>The ABI affects calling conventions, data passing rules, and interoperability with external code.</p>
+      <p>Selects the ABI used for calling conventions, data passing, and interoperability with external code.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -abi system-v</code></pre>
       <h3>Notes</h3>
@@ -428,8 +419,7 @@
       <p><strong>Value syntax:</strong> <code>feature mode</code></p>
       <p><strong>Allowed values:</strong> <code>stable, unstable</code></p>
       <h3>Details</h3>
-      <p>Stable mode limits the language surface to stable features.</p>
-      <p>Unstable mode enables experimental or incomplete features.</p>
+      <p>Stable mode limits the language to stable features. Unstable mode enables experimental features.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -mode stable</code></pre>
       <h3>Notes</h3>
@@ -445,7 +435,7 @@
       <p><strong>Value syntax:</strong> <code>path/to/std</code></p>
 
       <h3>Details</h3>
-      <p>Use this when the compiler should resolve the standard library from a non-default location.</p>
+      <p>Sets the standard library root path used for module resolution.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -std ./std</code></pre>
       <h3>Notes</h3>
@@ -461,7 +451,7 @@
       <p><strong>Value syntax:</strong> <code>x.x.x</code></p>
 
       <h3>Details</h3>
-      <p>This helps the compiler resolve the expected versioned standard library snapshot.</p>
+      <p>Selects the versioned standard library snapshot used for resolution.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -std-version 0.2.0</code></pre>
       <h3>Notes</h3>
@@ -477,7 +467,7 @@
 
 
       <h3>Details</h3>
-      <p>This turns on backend debug info emission such as DWARF data where supported.</p>
+      <p>Enables backend debug information such as DWARF where the target supports it.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -dbg</code></pre>
       <h3>Notes</h3>
@@ -491,7 +481,7 @@
 
 
       <h3>Details</h3>
-      <p>Use this when debugging optimized builds where inlining would otherwise hide useful location information.</p>
+      <p>Emits location data that remains useful when functions are inlined.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -dbg -dbg-for-inlining</code></pre>
       <h3>Notes</h3>
@@ -505,7 +495,7 @@
 
 
       <h3>Details</h3>
-      <p>This helps profilers map optimized machine code back to the original source more accurately.</p>
+      <p>Emits source mapping data for profiling tools.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -dbg-for-profiling</code></pre>
       <h3>Notes</h3>
@@ -519,7 +509,7 @@
       <p><strong>Value syntax:</strong> <code>DWARF version</code></p>
       <p><strong>Allowed values:</strong> <code>v4, v5</code></p>
       <h3>Details</h3>
-      <p>Use this when your debugger or platform requires a specific DWARF generation.</p>
+      <p>Selects the DWARF version used for debug information.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -dbg-dwarf-version v5</code></pre>
       <h3>Notes</h3>
@@ -535,7 +525,7 @@
 
 
       <h3>Details</h3>
-      <p>This can be useful for debugging or for niche targets where automatic ABI handling gets in the way.</p>
+      <p>Turns off automatic ABI detection and ABI-specific code generation.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-abi</code></pre>
       <h3>Notes</h3>
@@ -549,7 +539,7 @@
       <p><strong>Value syntax:</strong> <code>mode list</code></p>
       <p><strong>Allowed values:</strong> <code>IEEE, preserve-sign-signature, transform-to-positive-zero, dynamic</code></p>
       <h3>Details</h3>
-      <p>This affects how the backend treats denormal values and therefore can change numerical edge-case behavior.</p>
+      <p>Sets how the backend handles denormal values in general floating-point operations.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --denormal-floating-point-behavior IEEE</code></pre>
       <h3>Notes</h3>
@@ -565,7 +555,7 @@
       <p><strong>Value syntax:</strong> <code>mode list</code></p>
       <p><strong>Allowed values:</strong> <code>IEEE, preserve-sign-signature, transform-to-positive-zero, dynamic</code></p>
       <h3>Details</h3>
-      <p>This is the 32-bit specific counterpart of the general denormal floating-point behavior flag.</p>
+      <p>Sets denormal handling for 32-bit floating-point operations.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --denormal-floating-point-32-bits-behavior IEEE</code></pre>
       <h3>Notes</h3>
@@ -581,7 +571,7 @@
       <p><strong>Value syntax:</strong> <code>strategy</code></p>
       <p><strong>Allowed values:</strong> <code>any, exact, large, samesize, noduplicates</code></p>
       <h3>Details</h3>
-      <p>This matters when the backend has to reason about multiple declarations of the same symbol.</p>
+      <p>Selects how the backend reconciles multiple declarations of the same symbol.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --symbol-linkage-strategy exact</code></pre>
       <h3>Notes</h3>
@@ -597,7 +587,7 @@
 
 
       <h3>Details</h3>
-      <p>This inserts stack state protection intended to make some classes of memory corruption harder to exploit.</p>
+      <p>Adds stack protection instrumentation to functions.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --stack-protector</code></pre>
       <h3>Notes</h3>
@@ -611,7 +601,7 @@
       <p><strong>Value syntax:</strong> <code>sanitizer</code></p>
       <p><strong>Allowed values:</strong> <code>address, hwaddress, memory, thread, memtag</code></p>
       <h3>Details</h3>
-      <p>Sanitizers add runtime checks and diagnostics for memory issues, threading bugs, or related classes of problems.</p>
+      <p>Enables the selected sanitizer runtime and its instrumentation.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --sanitizer address</code></pre>
       <h3>Notes</h3>
@@ -627,7 +617,7 @@
       <p><strong>Value syntax:</strong> <code>setting;setting</code></p>
       <p><strong>Allowed values:</strong> <code>bounds, coverage</code></p>
       <h3>Details</h3>
-      <p>Use this to narrow or tune the effect of an active sanitizer configuration.</p>
+      <p>Disables selected sanitizer subfeatures or instrumentation.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --sanitizer address --no-sanitize bounds</code></pre>
       <h3>Notes</h3>
@@ -643,7 +633,7 @@
       <p><strong>Value syntax:</strong> <code>-p{passname,passname}</code></p>
 
       <h3>Details</h3>
-      <p>Use this when the default optimization pipeline is not enough and you want to control LLVM pass selection directly.</p>
+      <p>Replaces the default LLVM optimization pass list with the supplied list.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --opt-passes -p{instcombine,sroa}</code></pre>
       <h3>Notes</h3>
@@ -659,7 +649,7 @@
       <p><strong>Value syntax:</strong> <code>pass;pass</code></p>
       <p><strong>Allowed values:</strong> <code>loopvectorization, loopunroll, loopinterleaving, loopsimplifyvectorization, mergefunctions, callgraphprofile</code></p>
       <h3>Details</h3>
-      <p>This lets you tune the pass set used by the compiler-specific modificator stage.</p>
+      <p>Accepts a semicolon-separated pass list. Unknown names produce a warning instead of a hard error.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --modificator-passes loopvectorization;loopunroll</code></pre>
       <h3>Notes</h3>
@@ -675,7 +665,7 @@
       <p><strong>Value syntax:</strong> <code>variant triple</code></p>
       <p><strong>Allowed values:</strong> <code>arm64-apple-ios15.0-macabi</code></p>
       <h3>Details</h3>
-      <p>Use this when a Darwin target needs its variant triple spelled out separately from the main target triple.</p>
+      <p>Sets the Darwin variant triple separately from the main target triple.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --target-triple-darwin-variant arm64-apple-ios15.0-macabi</code></pre>
       <h3>Notes</h3>
@@ -691,7 +681,7 @@
 
 
       <h3>Details</h3>
-      <p>This is useful when the compiler runs in terminals or logs that preserve ANSI escape sequences.</p>
+      <p>Emits ANSI escape sequences in diagnostics output.</p>
       <h3>Examples</h3>
       <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --enable-ansi-color</code></pre>
       <h3>Notes</h3>
