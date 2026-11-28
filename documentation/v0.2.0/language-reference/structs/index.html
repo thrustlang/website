@@ -62,18 +62,6 @@ var p: Pair = new Pair {
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Use field access to read or write named fields. If a field must stay consistent with another field, keep that update in a helper function.</p>
-      <p>For structs shared with C code, check field order and field sizes against the C definition.</p>
-      <h3>Best Practices</h3>
-      <ul>
-        <li>Initialize every field explicitly in helper constructors.</li>
-        <li>Avoid structs that group unrelated data.</li>
-        <li>Use dedicated functions for mutation when fields must stay in sync.</li>
-      </ul>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Fields and Construction</h2>
       <p>A struct value is built by naming each field and assigning a value.</p>
       <ul>
@@ -106,8 +94,20 @@ fn defaultConfig() Config @public {
         verbose: false,
     };
 }</code></pre>
+    </section>
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Use field access to read or write named fields. If a field must stay consistent with another field, keep that update in a helper function.</p>
+      <p>For structs shared with C code, check field order and field sizes against the C definition.</p>
+      <h3>Best Practices</h3>
+      <ul>
+        <li>Initialize every field explicitly in helper constructors.</li>
+        <li>Avoid structs that group unrelated data.</li>
+        <li>Use dedicated functions for mutation when fields must stay in sync.</li>
+      </ul>
       <p><a class="btn" href="/documentation/v0.2.0/language-reference/index.html">Back to language reference</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

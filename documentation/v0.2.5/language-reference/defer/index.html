@@ -58,18 +58,6 @@ defer io::closeFile(handle);</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>A deferred block runs after the statements that follow it, when the enclosing scope ends.</p>
-      <p>A deferred expression is evaluated at scope exit, not where the defer appears.</p>
-      <p>Several defer statements in one scope form a stack, so later cleanups can rely on resources acquired earlier.</p>
-      <h3>Best Practices</h3>
-      <ul>
-        <li>Use defer for cleanup that has to happen on every exit path.</li>
-        <li>Keep deferred work small and free of side effects that are hard to trace.</li>
-      </ul>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Execution Order</h2>
       <p>Each scope collects its deferred work and runs it in reverse declaration order.</p>
       <ul>
@@ -96,6 +84,18 @@ fn closeTwice(first: ptr, second: ptr) void @public {
     defer io::closeFile(first);
     defer io::closeFile(second);
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>A deferred block runs after the statements that follow it, when the enclosing scope ends.</p>
+      <p>A deferred expression is evaluated at scope exit, not where the defer appears.</p>
+      <p>Several defer statements in one scope form a stack, so later cleanups can rely on resources acquired earlier.</p>
+      <h3>Best Practices</h3>
+      <ul>
+        <li>Use defer for cleanup that has to happen on every exit path.</li>
+        <li>Keep deferred work small and free of side effects that are hard to trace.</li>
+      </ul>
       <p><a class="btn" href="/documentation/v0.2.5/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

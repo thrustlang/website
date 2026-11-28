@@ -127,12 +127,6 @@ fn closeAllFiles() s32 @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Formatted output uses variadic functions. Use print for stdout, printTo for a specific stream, and printToBuffer when the destination is a fixed-size buffer.</p>
-      <p>Reading and writing functions return the amount of data processed or a status code. Check those values instead of assuming the whole operation succeeded.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::io;
 
@@ -174,6 +168,12 @@ fn main() s32 @public {
     io::print(&quot;%s\n&quot;, ref text);
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Formatted output uses variadic functions. Use print for stdout, printTo for a specific stream, and printToBuffer when the destination is a fixed-size buffer.</p>
+      <p>Reading and writing functions return the amount of data processed or a status code. Check those values instead of assuming the whole operation succeeded.</p>
     </section>
 
     <section class="container section panel docs-content">

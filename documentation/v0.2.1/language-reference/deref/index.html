@@ -56,18 +56,6 @@ var value: s32 = (deref pointer);</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Dereferencing nullptr or another invalid pointer is unsafe. Validate pointers before using them.</p>
-      <p>Pointer indexing should stay close to the code that knows the buffer size and layout.</p>
-      <h3>Best Practices</h3>
-      <ul>
-        <li>Check pointers for null before dereference.</li>
-        <li>Keep pointer arithmetic in small, well-explained blocks.</li>
-        <li>Copy pointed values into locals when that makes the code simpler.</li>
-      </ul>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>References and Dereference</h2>
       <p>ref and deref make address-taking and memory reads explicit.</p>
       <ul>
@@ -101,8 +89,20 @@ fn main() s32 @public {
     var number: s32 = 42;
     return readOrZero(ref number);
 }</code></pre>
+    </section>
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Dereferencing nullptr or another invalid pointer is unsafe. Validate pointers before using them.</p>
+      <p>Pointer indexing should stay close to the code that knows the buffer size and layout.</p>
+      <h3>Best Practices</h3>
+      <ul>
+        <li>Check pointers for null before dereference.</li>
+        <li>Keep pointer arithmetic in small, well-explained blocks.</li>
+        <li>Copy pointed values into locals when that makes the code simpler.</li>
+      </ul>
       <p><a class="btn" href="/documentation/v0.2.1/language-reference/index.html">Back to language reference</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

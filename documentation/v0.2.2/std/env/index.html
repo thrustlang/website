@@ -82,12 +82,6 @@ fn currentDirectory() CString @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Use hasArgument and argument to inspect the command line, and getVariable or getVariableAsTString to read process environment variables by name.</p>
-      <p>Typed accessors such as argumentAsS32 and getVariableAsTString return converted values, so callers avoid re-parsing raw strings.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::env;
 import std::io;
@@ -128,6 +122,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Use hasArgument and argument to inspect the command line, and getVariable or getVariableAsTString to read process environment variables by name.</p>
+      <p>Typed accessors such as argumentAsS32 and getVariableAsTString return converted values, so callers avoid re-parsing raw strings.</p>
     </section>
 
     <section class="container section panel docs-content">

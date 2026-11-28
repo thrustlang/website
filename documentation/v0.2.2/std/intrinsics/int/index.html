@@ -81,12 +81,6 @@ fn absolute [T] (value: T) T @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Overflow-checked and saturating arithmetic return a result struct with a value and an overflow flag.</p>
-      <p>Bit manipulation intrinsics map directly to LLVM instructions, so their behavior matches the target platform.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::intrinsics::int;
 import std::io;
@@ -121,6 +115,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Overflow-checked and saturating arithmetic return a result struct with a value and an overflow flag.</p>
+      <p>Bit manipulation intrinsics map directly to LLVM instructions, so their behavior matches the target platform.</p>
     </section>
 
     <section class="container section panel docs-content">

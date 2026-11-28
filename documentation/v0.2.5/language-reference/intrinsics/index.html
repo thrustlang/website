@@ -55,18 +55,6 @@ intrinsic(&quot;llvm.sqrt.f32&quot;) sqrt(value: f32) f32 @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Intrinsics should be public. Calls do not accept named arguments.</p>
-      <p>The LLVM name must be one the backend understands.</p>
-      <p>The compiler resolves the declaration during compilation.</p>
-      <h3>Best Practices</h3>
-      <ul>
-        <li>Wrap an intrinsic in a normal function when callers should not depend on backend details.</li>
-        <li>Use intrinsic declarations when the operation must map directly to LLVM.</li>
-      </ul>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Declaration Shape</h2>
       <p>The keyword is followed by the LLVM name in parentheses, then the Thrust signature.</p>
       <ul>
@@ -84,6 +72,18 @@ fn main() s32 @public {
     var x: f32 = sqrt(16.0);
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Intrinsics should be public. Calls do not accept named arguments.</p>
+      <p>The LLVM name must be one the backend understands.</p>
+      <p>The compiler resolves the declaration during compilation.</p>
+      <h3>Best Practices</h3>
+      <ul>
+        <li>Wrap an intrinsic in a normal function when callers should not depend on backend details.</li>
+        <li>Use intrinsic declarations when the operation must map directly to LLVM.</li>
+      </ul>
       <p><a class="btn" href="/documentation/v0.2.5/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

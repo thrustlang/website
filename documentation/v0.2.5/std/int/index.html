@@ -82,12 +82,6 @@ fn parseUnsignedTStringWithBase(text: ptr[tstring::TString], base: s32) ParseUns
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Use parseWithBase for an explicit base, and parseCString or parseTString when the source type is already known.</p>
-      <p>The result-struct variants report value, end, and ok, which lets callers detect a failed parse without exceptions.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::int;
 import std::io;
@@ -127,6 +121,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Use parseWithBase for an explicit base, and parseCString or parseTString when the source type is already known.</p>
+      <p>The result-struct variants report value, end, and ok, which lets callers detect a failed parse without exceptions.</p>
     </section>
 
     <section class="container section panel docs-content">

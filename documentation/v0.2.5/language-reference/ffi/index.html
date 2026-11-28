@@ -63,12 +63,6 @@ fn atoi(text: const array[char]) s32
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>@extern gives the linked symbol name.</p>
-      <p>@convention(&quot;C&quot;) uses the normal C calling convention.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>External Symbols</h2>
       <p>FFI declarations describe symbols that are defined outside Thrust code.</p>
       <ul>
@@ -120,6 +114,12 @@ fn printStatus(ok: bool) s32 @public {
 
     return puts(&quot;not ready&quot;);
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>@extern gives the linked symbol name.</p>
+      <p>@convention(&quot;C&quot;) uses the normal C calling convention.</p>
       <p><a class="btn" href="/documentation/v0.2.5/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

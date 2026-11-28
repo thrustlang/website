@@ -56,12 +56,6 @@ const READY: bool = true;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>A constant cannot be reassigned. The compiler can use the value directly wherever the constant is referenced.</p>
-      <p>Keep constants near the code or module they describe. Very large global constant files are harder to maintain.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Compile-Time Values</h2>
       <p>Constants are resolved while the program is compiled.</p>
       <ul>
@@ -102,6 +96,12 @@ fn nameCapacity() usize @public {
 fn hasCompleteHeader(length: usize) bool @public {
     return length &gt;= HEADER_BYTES;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>A constant cannot be reassigned. The compiler can use the value directly wherever the constant is referenced.</p>
+      <p>Keep constants near the code or module they describe. Very large global constant files are harder to maintain.</p>
       <p><a class="btn" href="/documentation/v0.2.3/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

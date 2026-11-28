@@ -66,11 +66,6 @@ fn randomUsize() usize @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>When system entropy is unavailable, randomU64 and randomUsize fall back to SplitMix64. seedRandom affects only that fallback, so it does not make the system-entropy path reproducible.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::random;
 import std::io;
@@ -114,6 +109,11 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>When system entropy is unavailable, randomU64 and randomUsize fall back to SplitMix64. seedRandom affects only that fallback, so it does not make the system-entropy path reproducible.</p>
     </section>
 
     <section class="container section panel docs-content">

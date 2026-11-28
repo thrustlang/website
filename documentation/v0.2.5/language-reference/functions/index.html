@@ -60,12 +60,6 @@ fn main() s32 @public {
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Use the return type to make the result clear. If a function can fail, choose a status code, nullable pointer, or another convention and use it consistently.</p>
-      <p>Put calling and linking attributes on functions that connect to outside code. Keep internal helpers simple.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Signature Parts</h2>
       <p>A function signature states the name, parameters, return type, and optional attributes.</p>
       <ul>
@@ -125,6 +119,12 @@ fn main() s32 @public {
     var payload: array[u8; 3] = fixed[10, 20, 30];
     return sendBytes((ref payload) as ptr[u8], 3);
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Use the return type to make the result clear. If a function can fail, choose a status code, nullable pointer, or another convention and use it consistently.</p>
+      <p>Put calling and linking attributes on functions that connect to outside code. Keep internal helpers simple.</p>
       <p><a class="btn" href="/documentation/v0.2.5/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

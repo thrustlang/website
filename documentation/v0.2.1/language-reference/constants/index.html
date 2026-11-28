@@ -56,18 +56,6 @@ const READY: bool = true;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>A constant cannot be reassigned. The compiler can use the value directly wherever the constant is referenced.</p>
-      <p>Keep constants near the code or module they describe. Very large global constant files are harder to maintain.</p>
-      <h3>Best Practices</h3>
-      <ul>
-        <li>Define capacities once and reuse them across modules.</li>
-        <li>Use constants to derive array sizes and static checks.</li>
-        <li>Name constants after what they mean, not just after their type.</li>
-      </ul>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Compile-Time Values</h2>
       <p>Constants are resolved while the program is compiled.</p>
       <ul>
@@ -94,8 +82,20 @@ const READY: bool = true;</code></pre>
 fn capacity() usize @public {
     return BUFFER_CAPACITY;
 }</code></pre>
+    </section>
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>A constant cannot be reassigned. The compiler can use the value directly wherever the constant is referenced.</p>
+      <p>Keep constants near the code or module they describe. Very large global constant files are harder to maintain.</p>
+      <h3>Best Practices</h3>
+      <ul>
+        <li>Define capacities once and reuse them across modules.</li>
+        <li>Use constants to derive array sizes and static checks.</li>
+        <li>Name constants after what they mean, not just after their type.</li>
+      </ul>
       <p><a class="btn" href="/documentation/v0.2.1/language-reference/index.html">Back to language reference</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

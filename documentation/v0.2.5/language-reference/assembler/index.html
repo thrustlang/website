@@ -67,13 +67,6 @@ global_asm #asm{
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>The raw block holds one instruction per line. The lexer removes a trailing comma at the end of an instruction, keeps commas between operands, and accepts an optional trailing comma on the last instruction.</p>
-      <p>Operand placeholders follow constraint order. $0 is the return value when the return type is not void; parameters start at $1. For void returns, parameters start at $0.</p>
-      <p>The compiler infers constraints from the signature: =r for a non-void integer return, =x for floating point, r for integer parameters, x for floating-point parameters. A trailing ret or retq is ignored because the compiler emits the return.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Related Attributes</h2>
       <p>Assembler constructs use these unstable attributes.</p>
       <ul>
@@ -114,6 +107,13 @@ fn main() s32 @public {
 
     return result;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The raw block holds one instruction per line. The lexer removes a trailing comma at the end of an instruction, keeps commas between operands, and accepts an optional trailing comma on the last instruction.</p>
+      <p>Operand placeholders follow constraint order. $0 is the return value when the return type is not void; parameters start at $1. For void returns, parameters start at $0.</p>
+      <p>The compiler infers constraints from the signature: =r for a non-void integer return, =x for floating point, r for integer parameters, x for floating-point parameters. A trailing ret or retq is ignored because the compiler emits the return.</p>
       <p><a class="btn" href="/documentation/v0.2.5/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

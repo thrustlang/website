@@ -96,15 +96,6 @@ fn pushUnicodeCodePoint(text: ptr[TString], codePoint: UnicodeCodePoint) bool @p
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>len returns the byte length without the trailing null terminator, while capacity reports usable byte capacity without counting that terminator.</p>
-      <p>toCString returns a pointer to the internal null-terminated buffer. Treat that pointer as borrowed from the TString and avoid using it after the TString is destroyed or mutated.</p>
-      <p>get, hasIndex, and indexOf use byte indexes. get returns &#x27;\0&#x27; when the index is outside the string, and indexOf returns len(text) when the value is not found.</p>
-      <p>UTF-8 helpers also operate on byte indexes. isCharBoundary can be used before slicing-style logic, and decodeNext advances from one code point boundary to the next.</p>
-      <p>ASCII case conversion only changes bytes in the A-Z or a-z ranges. It does not perform locale-aware or full Unicode casing.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::tstring;
 import std::io;
@@ -194,6 +185,15 @@ fn main() s32 @public {
     tstring::destroyTString(ref text);
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>len returns the byte length without the trailing null terminator, while capacity reports usable byte capacity without counting that terminator.</p>
+      <p>toCString returns a pointer to the internal null-terminated buffer. Treat that pointer as borrowed from the TString and avoid using it after the TString is destroyed or mutated.</p>
+      <p>get, hasIndex, and indexOf use byte indexes. get returns &#x27;\0&#x27; when the index is outside the string, and indexOf returns len(text) when the value is not found.</p>
+      <p>UTF-8 helpers also operate on byte indexes. isCharBoundary can be used before slicing-style logic, and decodeNext advances from one code point boundary to the next.</p>
+      <p>ASCII case conversion only changes bytes in the A-Z or a-z ranges. It does not perform locale-aware or full Unicode casing.</p>
     </section>
 
     <section class="container section panel docs-content">

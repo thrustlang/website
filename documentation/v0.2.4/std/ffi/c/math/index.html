@@ -203,12 +203,6 @@ fn lgammaf(x: f32) f32 @public @extern(&quot;lgammaf&quot;) @convention(&quot;C&
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Domain and range errors follow the platform C library; check errno, NaN, and infinities where they matter.</p>
-      <p>The f-suffixed variants select f32 precision and the l-suffixed variants select f80 precision.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::math as c;
 
@@ -221,6 +215,12 @@ fn absolute(value: f64) f64 @public {
 fn diagonal(a: f64, b: f64) f64 @public {
     return c::hypot(a, b);
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Domain and range errors follow the platform C library; check errno, NaN, and infinities where they matter.</p>
+      <p>The f-suffixed variants select f32 precision and the l-suffixed variants select f80 precision.</p>
     </section>
 
     <section class="container section panel docs-content">

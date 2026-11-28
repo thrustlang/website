@@ -68,12 +68,6 @@ fn putenv(assignment: CString) s32 @public @extern(&quot;putenv&quot;) @conventi
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>These functions call directly into the platform C library environment helpers.</p>
-      <p>Prefer std::env unless you specifically need the raw C symbols.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::env as c;
 
@@ -101,6 +95,12 @@ fn enableLocalMode() bool @public {
 fn clearLocalMode() s32 @public {
     return c::unsetenv(&quot;THRUST_MODE&quot;);
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>These functions call directly into the platform C library environment helpers.</p>
+      <p>Prefer std::env unless you specifically need the raw C symbols.</p>
     </section>
 
     <section class="container section panel docs-content">

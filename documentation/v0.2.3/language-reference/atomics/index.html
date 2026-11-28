@@ -56,13 +56,6 @@
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>The destination of an atomic operation must be a variable declared with an atomic ordering modificator, such as atomicRelax or atomicSync.</p>
-      <p>The operation inherits the ordering from the destination declaration. atomicNone and atomicFree do not describe an atomic operation and are rejected.</p>
-      <p>Compare-and-swap follows the C11 model: expected is passed by address and is updated with the current value on failure. The builtin returns true when the swap happened.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Read-Modify-Write Builtins</h2>
       <p>Each builtin writes a value atomically and returns the previous value. The destination and value must be integers.</p>
       <ul>
@@ -114,6 +107,13 @@ fn main() s32 @public {
 
     return 1;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The destination of an atomic operation must be a variable declared with an atomic ordering modificator, such as atomicRelax or atomicSync.</p>
+      <p>The operation inherits the ordering from the destination declaration. atomicNone and atomicFree do not describe an atomic operation and are rejected.</p>
+      <p>Compare-and-swap follows the C11 model: expected is passed by address and is updated with the current value on failure. The builtin returns true when the swap happened.</p>
       <p><a class="btn" href="/documentation/v0.2.3/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

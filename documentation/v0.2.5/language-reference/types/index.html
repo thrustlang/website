@@ -60,12 +60,6 @@ var vector: NativeVector[f32; 4] = native[1.0, 2.0, 3.0, 4.0];</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Fixed-width integers are best for public APIs and binary formats because their size is part of the name.</p>
-      <p>Pointers and arrays mean different things. A pointer refers to memory elsewhere, while an array type describes a sequence of elements.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Scalar Types</h2>
       <p>Scalar values are stored directly and are usually passed by value.</p>
       <ul>
@@ -155,6 +149,12 @@ fn emptyView() BufferView @public {
 
     return 1;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Fixed-width integers are best for public APIs and binary formats because their size is part of the name.</p>
+      <p>Pointers and arrays mean different things. A pointer refers to memory elsewhere, while an array type describes a sequence of elements.</p>
       <p><a class="btn" href="/documentation/v0.2.5/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

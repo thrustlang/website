@@ -69,12 +69,6 @@ fn strtoull(text: CString, end: ptr[ptr], base: s32) u64 @public @extern(&quot;s
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>The conversion functions return raw C results and may set errno on failure.</p>
-      <p>Check the end pointer or errno when a conversion can fail.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::int as c;
 
@@ -127,6 +121,12 @@ fn parseColorChannel(text: CString) u32 @public {
 
     return value as u32;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The conversion functions return raw C results and may set errno on failure.</p>
+      <p>Check the end pointer or errno when a conversion can fail.</p>
     </section>
 
     <section class="container section panel docs-content">

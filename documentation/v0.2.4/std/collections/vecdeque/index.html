@@ -82,12 +82,6 @@ fn back [T] (deque: ptr[VecDeque[T]]) T @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Operations are available on both ends: pushFront, pushBack, popFront, and popBack.</p>
-      <p>Call dropVecDeque when the container is no longer needed to release the backing storage.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::collections::vecdeque;
 import std::io;
@@ -141,6 +135,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Operations are available on both ends: pushFront, pushBack, popFront, and popBack.</p>
+      <p>Call dropVecDeque when the container is no longer needed to release the backing storage.</p>
     </section>
 
     <section class="container section panel docs-content">

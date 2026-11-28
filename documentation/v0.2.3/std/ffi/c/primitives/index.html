@@ -91,11 +91,6 @@ type c_UintPtrT @public = usize</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>c_Long is s64 and c_LongDouble is f80 in this snapshot. c_Bool is bool; check the target ABI before assuming it matches C _Bool.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::primitives as c;
 
@@ -109,6 +104,11 @@ fn doubleValue(value: c::c_Int) c::c_Int @public {
 fn hasBytes(length: c::c_SizeT) bool @public {
     return length &gt; 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>c_Long is s64 and c_LongDouble is f80 in this snapshot. c_Bool is bool; check the target ABI before assuming it matches C _Bool.</p>
     </section>
 
     <section class="container section panel docs-content">

@@ -72,12 +72,6 @@ fn round [T] (value: T) T @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>These intrinsics wrap LLVM floating-point operations such as abs, min, max, sqrt, and fma.</p>
-      <p>Use them when the normal operators do not expose the exact operation or rounding you need.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::intrinsics::float;
 import std::io;
@@ -112,6 +106,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>These intrinsics wrap LLVM floating-point operations such as abs, min, max, sqrt, and fma.</p>
+      <p>Use them when the normal operators do not expose the exact operation or rounding you need.</p>
     </section>
 
     <section class="container section panel docs-content">

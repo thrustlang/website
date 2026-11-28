@@ -162,12 +162,6 @@ fn cMemfrob(buffer: ptr, size: usize) ptr @public @extern(&quot;memfrob&quot;) @
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Check allocation results for nullptr before use.</p>
-      <p>memcpy requires separate ranges. Use memmove when source and destination can overlap.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::mem as c;
 
@@ -193,6 +187,12 @@ fn releaseScratch(block: ptr) void @public {
 fn clearBuffer(buffer: ptr, length: usize) ptr @public {
     return c::cMemset(buffer, 0, length);
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Check allocation results for nullptr before use.</p>
+      <p>memcpy requires separate ranges. Use memmove when source and destination can overlap.</p>
     </section>
 
     <section class="container section panel docs-content">

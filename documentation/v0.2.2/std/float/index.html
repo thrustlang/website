@@ -77,12 +77,6 @@ fn parseF80TString(text: ptr[tstring::TString]) ParseF80Result @public;</code></
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>parse[T] returns a result struct with a success flag and supports f32, f80, and f64 targets.</p>
-      <p>Parsing follows C library rules for format and range; check the success flag before using the value.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::float;
 import std::io;
@@ -124,6 +118,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>parse[T] returns a result struct with a success flag and supports f32, f80, and f64 targets.</p>
+      <p>Parsing follows C library rules for format and range; check the success flag before using the value.</p>
     </section>
 
     <section class="container section panel docs-content">

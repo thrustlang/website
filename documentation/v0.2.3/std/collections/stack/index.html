@@ -75,12 +75,6 @@ fn shrinkToFit [T] (stack: ptr[Stack[T]]) void @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>push adds an element to the top; pop removes and returns the top element; peek reads it without removal.</p>
-      <p>Call dropStack when the stack is no longer needed to release the backing storage.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::collections::stack;
 import std::io;
@@ -133,6 +127,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>push adds an element to the top; pop removes and returns the top element; peek reads it without removal.</p>
+      <p>Call dropStack when the stack is no longer needed to release the backing storage.</p>
     </section>
 
     <section class="container section panel docs-content">

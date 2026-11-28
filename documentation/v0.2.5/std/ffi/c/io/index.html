@@ -119,12 +119,6 @@ fn setlinebuf(stream: ptr) void @public @extern(&quot;setlinebuf&quot;) @convent
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>The variadic declarations take an explicit va_list pointer (ap: ptr); they do not use Thrust variadic arguments.</p>
-      <p>File handles are raw pointers. The caller closes any handle it opens.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::io as c;
 
@@ -147,6 +141,12 @@ fn closeIfOpen(file: ptr) s32 @public {
 fn writeLine(text: CString) s32 @public {
     return c::fputs(text, c::stdout);
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The variadic declarations take an explicit va_list pointer (ap: ptr); they do not use Thrust variadic arguments.</p>
+      <p>File handles are raw pointers. The caller closes any handle it opens.</p>
     </section>
 
     <section class="container section panel docs-content">

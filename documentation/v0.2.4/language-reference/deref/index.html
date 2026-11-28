@@ -56,12 +56,6 @@ var value: s32 = (deref pointer);</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Dereferencing nullptr or another invalid pointer is unsafe. Validate pointers before using them.</p>
-      <p>Pointer indexing should stay close to the code that knows the buffer size and layout.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>References and Dereference</h2>
       <p>ref and deref make address-taking and memory reads explicit.</p>
       <ul>
@@ -113,6 +107,12 @@ fn main() s32 @public {
 
     return 1;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Dereferencing nullptr or another invalid pointer is unsafe. Validate pointers before using them.</p>
+      <p>Pointer indexing should stay close to the code that knows the buffer size and layout.</p>
       <p><a class="btn" href="/documentation/v0.2.4/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

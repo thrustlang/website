@@ -56,18 +56,6 @@ static mut depth: u16 @public @extern(&quot;depth&quot;) = 3;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Assignments change the current value of a variable. In longer functions, avoid spreading related assignments far apart.</p>
-      <p>Be careful with mutable static state. It is shared program state, so updates should happen through clear code paths.</p>
-      <h3>Best Practices</h3>
-      <ul>
-        <li>Prefer block-local variables over function-wide mutable state.</li>
-        <li>Reset temporary state explicitly between loop iterations when needed.</li>
-        <li>Keep static mutable variables behind dedicated API functions.</li>
-      </ul>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Local Declarations</h2>
       <p>Local variables live inside the block where they are declared.</p>
       <ul>
@@ -101,8 +89,20 @@ static mut depth: u16 @public @extern(&quot;depth&quot;) = 3;</code></pre>
 
     return total;
 }</code></pre>
+    </section>
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Assignments change the current value of a variable. In longer functions, avoid spreading related assignments far apart.</p>
+      <p>Be careful with mutable static state. It is shared program state, so updates should happen through clear code paths.</p>
+      <h3>Best Practices</h3>
+      <ul>
+        <li>Prefer block-local variables over function-wide mutable state.</li>
+        <li>Reset temporary state explicitly between loop iterations when needed.</li>
+        <li>Keep static mutable variables behind dedicated API functions.</li>
+      </ul>
       <p><a class="btn" href="/documentation/v0.2.1/language-reference/index.html">Back to language reference</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

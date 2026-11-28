@@ -62,12 +62,6 @@ var p: Pair = new Pair {
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Use field access to read or write named fields. If a field must stay consistent with another field, keep that update in a helper function.</p>
-      <p>For structs shared with C code, check field order and field sizes against the C definition.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Fields and Construction</h2>
       <p>A struct value is built by naming each field and assigning a value.</p>
       <ul>
@@ -117,8 +111,14 @@ fn tick(counter: ptr[Counter]) bool @public {
     counter-&gt;value = counter-&gt;value + 1;
     return true;
 }</code></pre>
+    </section>
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Use field access to read or write named fields. If a field must stay consistent with another field, keep that update in a helper function.</p>
+      <p>For structs shared with C code, check field order and field sizes against the C definition.</p>
       <p><a class="btn" href="/documentation/v0.2.2/language-reference/index.html">Back to language reference</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

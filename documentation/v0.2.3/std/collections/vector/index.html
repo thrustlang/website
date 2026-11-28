@@ -90,12 +90,6 @@ fn clear [T] (vector: ptr[Vector[T]]) void @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Use newVector when you do not know the final size. Use withCapacity when you can reserve space up front.</p>
-      <p>Call dropVector when the vector is no longer needed. The vector owns heap memory once it grows or is created with capacity.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::collections::vector;
 import std::io;
@@ -162,6 +156,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Use newVector when you do not know the final size. Use withCapacity when you can reserve space up front.</p>
+      <p>Call dropVector when the vector is no longer needed. The vector owns heap memory once it grows or is created with capacity.</p>
     </section>
 
     <section class="container section panel docs-content">

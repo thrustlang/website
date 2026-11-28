@@ -56,18 +56,6 @@ directive &quot;-emit=llvm-ir&quot;;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>The string starts with &#x27;-&#x27;. Options that take a value accept &#x27;=&#x27; or &#x27;:&#x27; as the separator.</p>
-      <p>The setting applies to the declaring file, not to files it imports.</p>
-      <p>A directive is a top-level declaration and sits alongside imports and functions.</p>
-      <h3>Best Practices</h3>
-      <ul>
-        <li>Keep directives close to the code that needs them.</li>
-        <li>Prefer build flags when every file shares the same setting.</li>
-      </ul>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Supported Flags</h2>
       <p>The accepted set covers optimization, debugging, emission, sanitizers, warnings, and name obscuration for one file.</p>
       <ul>
@@ -88,6 +76,18 @@ directive &quot;-opt=O3&quot;;
 fn main() s32 @public {
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The string starts with &#x27;-&#x27;. Options that take a value accept &#x27;=&#x27; or &#x27;:&#x27; as the separator.</p>
+      <p>The setting applies to the declaring file, not to files it imports.</p>
+      <p>A directive is a top-level declaration and sits alongside imports and functions.</p>
+      <h3>Best Practices</h3>
+      <ul>
+        <li>Keep directives close to the code that needs them.</li>
+        <li>Prefer build flags when every file shares the same setting.</li>
+      </ul>
       <p><a class="btn" href="/documentation/v0.2.5/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

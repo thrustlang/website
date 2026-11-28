@@ -57,13 +57,6 @@
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>An assembler function body has two blocks: the assembler lines and the constraints.</p>
-      <p>Assembler functions accept parameters, a return type, and attributes like normal functions.</p>
-      <p>The current asmfn parser expects assembler parameters as name Type without a colon. Assembler values (asm T { ... } { ... }) can carry attributes and typed arguments.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Related Attributes</h2>
       <p>Assembler constructs use these unstable attributes.</p>
       <ul>
@@ -97,6 +90,13 @@ fn main() s32 @public {
     invoke_exit_syscall();
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>An assembler function body has two blocks: the assembler lines and the constraints.</p>
+      <p>Assembler functions accept parameters, a return type, and attributes like normal functions.</p>
+      <p>The current asmfn parser expects assembler parameters as name Type without a colon. Assembler values (asm T { ... } { ... }) can carry attributes and typed arguments.</p>
       <p><a class="btn" href="/documentation/v0.2.4/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

@@ -227,12 +227,6 @@ fn fmax(x: f64, y: f64)                       f64 @public @extern(&quot;fmax&quo
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Each declaration must match the external C symbol. Pay special attention to pointer types, return types, and variadic functions.</p>
-      <p>Keep raw extern calls in small wrappers when possible. That makes mistakes easier to find and keeps the rest of the program cleaner.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::io as c;
 
@@ -244,6 +238,12 @@ fn printLine(msg: CString) void @public {
 fn absValue(v: f64) f64 @public {
     return c::fabs(v);
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Each declaration must match the external C symbol. Pay special attention to pointer types, return types, and variadic functions.</p>
+      <p>Keep raw extern calls in small wrappers when possible. That makes mistakes easier to find and keeps the rest of the program cleaner.</p>
     </section>
 
     <section class="container section panel docs-content">

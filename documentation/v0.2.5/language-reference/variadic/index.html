@@ -62,12 +62,6 @@ fn readTwo(first: s32) s32 @public @arbitraryArgs {
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>For variadic functions defined in Thrust without @extern, the compiler prepends a hidden usize argument with the number of extra arguments. Use arbitraryArgsCount to read it.</p>
-      <p>FFI variadic functions (@extern) keep the C ABI and do not carry the hidden count.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Reading Arguments</h2>
       <p>The list is read with the arbitraryArgs builtins.</p>
       <ul>
@@ -124,6 +118,12 @@ fn main() s32 @public {
 fn main() s32 @public {
     return sumExtraValues(&quot;scores&quot;, 10 as s32, 20 as s32, 30 as s32);
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>For variadic functions defined in Thrust without @extern, the compiler prepends a hidden usize argument with the number of extra arguments. Use arbitraryArgsCount to read it.</p>
+      <p>FFI variadic functions (@extern) keep the C ABI and do not carry the hidden count.</p>
       <p><a class="btn" href="/documentation/v0.2.5/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

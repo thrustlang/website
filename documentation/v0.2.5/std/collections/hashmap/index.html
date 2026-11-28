@@ -77,12 +77,6 @@ fn containsKey [K, V] (map: ptr[HashMap[K, V]], key: ptr) bool @public;</code></
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>get returns a pointer to the value or nullptr when the key is absent, so callers can test before dereferencing.</p>
-      <p>insert returns true when the key was new; dropHashMap releases the storage when the map is no longer needed.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::collections::hashmap;
 import std::io;
@@ -180,6 +174,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>get returns a pointer to the value or nullptr when the key is absent, so callers can test before dereferencing.</p>
+      <p>insert returns true when the key was new; dropHashMap releases the storage when the map is no longer needed.</p>
     </section>
 
     <section class="container section panel docs-content">

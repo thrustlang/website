@@ -56,12 +56,6 @@
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Only the selected branch is kept. Each branch should still be valid for the target where it can be selected.</p>
-      <p>If many files need the same target decision, put that decision in one small module instead of repeating it everywhere.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Selection Time</h2>
       <p>Compile-time conditionals are evaluated before code generation.</p>
       <ul>
@@ -97,6 +91,12 @@ fn currentPlatform() u32 @public {
         return 47;
     }
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Only the selected branch is kept. Each branch should still be valid for the target where it can be selected.</p>
+      <p>If many files need the same target decision, put that decision in one small module instead of repeating it everywhere.</p>
       <p><a class="btn" href="/documentation/v0.2.3/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

@@ -58,12 +58,6 @@
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Treat the listed members as the expected values for that domain.</p>
-      <p>If those values must match an external format, keep that mapping in one place.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Members and Values</h2>
       <p>Current enums are named groups of explicit constant values.</p>
       <ul>
@@ -124,6 +118,12 @@ fn defaultLogLevel() u32 @public {
 fn canRead(state: s32) bool @public {
     return state == FileState=&gt;Ready;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Treat the listed members as the expected values for that domain.</p>
+      <p>If those values must match an external format, keep that mapping in one place.</p>
       <p><a class="btn" href="/documentation/v0.2.4/language-reference/index.html">Back to language reference</a></p>
     </section>
   </main>

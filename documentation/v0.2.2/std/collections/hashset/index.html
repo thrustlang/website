@@ -76,12 +76,6 @@ fn reserveCapacity [K] (set: ptr[HashSet[K]], requestedCapacity: usize) void @pu
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>insert returns true when the key was new; contains reports presence; remove deletes a key.</p>
-      <p>Call dropHashSet when the set is no longer needed to release the backing storage.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::collections::hashset;
 import std::io;
@@ -142,6 +136,12 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>insert returns true when the key was new; contains reports presence; remove deletes a key.</p>
+      <p>Call dropHashSet when the set is no longer needed to release the backing storage.</p>
     </section>
 
     <section class="container section panel docs-content">

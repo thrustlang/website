@@ -82,11 +82,6 @@ fn currentDirectory() CString @public;</code></pre>
     </section>
 
     <section class="container section panel docs-content">
-      <h2>Behavior and Use</h2>
-      <p>Use hasArgument before indexing the command line. getVariableAsTString returns an owned TString; getVariable returns the raw value.</p>
-    </section>
-
-    <section class="container section panel docs-content">
       <h2>Examples</h2>
       <pre class="code-thrust"><code class="language-thrust">import std::env;
 import std::io;
@@ -127,6 +122,11 @@ fn main() s32 @public {
 
     return 0;
 }</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Use hasArgument before indexing the command line. getVariableAsTString returns an owned TString; getVariable returns the raw value.</p>
     </section>
 
     <section class="container section panel docs-content">
