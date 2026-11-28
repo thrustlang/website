@@ -178,8 +178,7 @@ fn main() s32 @public {
 
     <section class="container section panel docs-content">
       <h2>Behavior and Use</h2>
-      <p>get returns a pointer to the value or nullptr when the key is absent, so callers can test before dereferencing.</p>
-      <p>insert returns true when the key was new; dropHashMap releases the storage when the map is no longer needed.</p>
+      <p>get returns a pointer to the stored value, or nullptr when the key is missing. Check that pointer before dereferencing it.</p>
     </section>
 
     <section class="container section panel docs-content">

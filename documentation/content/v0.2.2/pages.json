@@ -314,8 +314,7 @@
         "get returns a pointer to the value or nullptr when the key is absent. insert returns true when the key was new. dropHashMap releases the storage."
       ],
       "details": [
-        "get returns a pointer to the value or nullptr when the key is absent, so callers can test before dereferencing.",
-        "insert returns true when the key was new; dropHashMap releases the storage when the map is no longer needed."
+        "get returns a pointer to the stored value, or nullptr when the key is missing. Check that pointer before dereferencing it."
       ],
       "examples": [
         "import std::collections::hashmap;\nimport std::io;\n\n// A small scoreboard keyed by player id.\nfn main() s32 @public {\n    var scores := hashmap::newHashMap[s32, s32]();\n\n    var player1: s32 = 1;\n    var player2: s32 = 2;\n\n    hashmap::insert[s32, s32](ref scores, ref player1, 100);\n    hashmap::insert[s32, s32](ref scores, ref player2, 200);\n\n    var found: ptr[s32] = hashmap::get[s32, s32](ref scores, ref player1);\n\n    if found != nullptr {\n        io::print(\"player 1 score: %d\\n\", (deref found));\n    }\n\n    hashmap::dropHashMap[s32, s32](ref scores);\n\n    return 0;\n}",
@@ -337,8 +336,7 @@
         "insert returns true when the key was new; dropHashSet releases the storage."
       ],
       "details": [
-        "insert returns true when the key was new; contains reports presence; remove deletes a key.",
-        "Call dropHashSet when the set is no longer needed to release the backing storage."
+        "insert returns true when it adds a new key. contains reports whether a key is present, and remove deletes it."
       ],
       "examples": [
         "import std::collections::hashset;\nimport std::io;\n\n// Keep track of which feature flags are enabled.\nfn main() s32 @public {\n    var enabled := hashset::newHashSet[s32]();\n\n    var flagA: s32 = 7;\n\n    hashset::insert[s32](ref enabled, ref flagA);\n\n    if hashset::contains[s32](ref enabled, ref flagA) {\n        io::print(\"flag A is enabled\\n\");\n    }\n\n    hashset::dropHashSet[s32](ref enabled);\n\n    return 0;\n}",
