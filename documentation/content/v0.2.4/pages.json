@@ -480,10 +480,7 @@
         "import std::ffi::c::env as c;\n\n// This writes process-wide state. Prefer std::env in application code unless\n// the raw C behavior is exactly what you need.\nfn enableLocalMode() bool @public {\n    return c::setenv(\"THRUST_MODE\", \"local\", 1) == 0;\n}",
         "import std::ffi::c::env as c;\n\n// A tiny cleanup wrapper keeps the raw unsetenv result visible to callers.\nfn clearLocalMode() s32 @public {\n    return c::unsetenv(\"THRUST_MODE\");\n}"
       ],
-      "notes": [
-        "These follow the behavior of the C library on the target platform.",
-        "Calling setenv or unsetenv changes process-wide state."
-      ]
+      "notes": []
     },
     "ffi/c/int": {
       "title": "std::ffi::c::int",
