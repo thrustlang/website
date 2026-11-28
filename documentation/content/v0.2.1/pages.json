@@ -128,10 +128,7 @@
         "Most application code should prefer std::io, std::mem, or std::math. Those modules use clearer Thrust names while still relying on the same C symbols underneath.",
         "Use the raw FFI layer when you need a C symbol directly or when writing a wrapper for a library that is not yet covered by std."
       ],
-      "details": [
-        "Each declaration must match the external C symbol. Pay special attention to pointer types, return types, and variadic functions.",
-        "Keep raw extern calls in small wrappers when possible. That makes mistakes easier to find and keeps the rest of the program cleaner."
-      ],
+      "details": [],
       "examples": [
         "import std::ffi::c::io as c;\n\nfn printLine(msg: CString) void @public {\n    c::puts(msg);\n}",
         "import std::ffi::c::math as c;\n\nfn absValue(v: f64) f64 @public {\n    return c::fabs(v);\n}"
