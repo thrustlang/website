@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c::io v0.2.3 | Thrust</title>
+  <meta name="description" content="Raw C declarations for stream input and output.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.2.3/std/ffi/c/io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c::io | Thrust">
+  <meta property="og:description" content="Raw C declarations for stream input and output.">
+  <meta property="og:image" content="/documentation/v0.2.3/social/std/ffi-c-io.png">
+  <meta property="og:url" content="/documentation/v0.2.3/std/ffi/c/io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c::io | Thrust">
+  <meta name="twitter:description" content="Raw C declarations for stream input and output.">
+  <meta name="twitter:image" content="/documentation/v0.2.3/social/std/ffi-c-io.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c::io (v0.2.3)</h1>
+      <p>Raw C declarations for stream input and output.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.2.3">Version</label>
+        <select id="docs-version-v0.2.3" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Archived</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::ffi::c::io declares the C stdio functions directly. It includes the stdin, stdout, and stderr stream variables, the vprintf family, file open and close, and buffered reads and writes.</p>
+      <p>Application code normally uses std::io. This module is for the cases where a raw C symbol or stream handle is required.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.2.3/ffi/c/io.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">static mut stdin: ptr @public @extern(&quot;stdin&quot;)
+static mut stdout: ptr @public @extern(&quot;stdout&quot;)
+static mut stderr: ptr @public @extern(&quot;stderr&quot;)
+fn vprintf(fmt: CString, ap: ptr) s32 @public @extern(&quot;vprintf&quot;) @convention(&quot;C&quot;);
+fn vfprintf(stream: ptr, fmt: CString, ap: ptr) s32 @public @extern(&quot;vfprintf&quot;) @convention(&quot;C&quot;);
+fn vsprintf(buffer: ptr, fmt: CString, ap: ptr) s32 @public @extern(&quot;vsprintf&quot;) @convention(&quot;C&quot;);
+fn vsnprintf(buffer: ptr, size: usize, fmt: CString, ap: ptr) s32 @public @extern(&quot;vsnprintf&quot;) @convention(&quot;C&quot;);
+fn vscanf(fmt: CString, ap: ptr) s32 @public @extern(&quot;vscanf&quot;) @convention(&quot;C&quot;);
+fn vfscanf(stream: ptr, fmt: CString, ap: ptr) s32 @public @extern(&quot;vfscanf&quot;) @convention(&quot;C&quot;);
+fn vsscanf(text: CString, fmt: CString, ap: ptr) s32 @public @extern(&quot;vsscanf&quot;) @convention(&quot;C&quot;);
+fn fopen(filename: CString, mode: CString) ptr @public @extern(&quot;fopen&quot;) @convention(&quot;C&quot;);
+fn freopen(filename: CString, mode: CString, stream: ptr) ptr @public @extern(&quot;freopen&quot;) @convention(&quot;C&quot;);
+fn fclose(stream: ptr) s32 @public @extern(&quot;fclose&quot;) @convention(&quot;C&quot;);
+fn fflush(stream: ptr) s32 @public @extern(&quot;fflush&quot;) @convention(&quot;C&quot;);
+fn fread(buffer: ptr, size: usize, count: usize, stream: ptr) usize @public @extern(&quot;fread&quot;) @convention(&quot;C&quot;);
+fn fwrite(buffer: ptr, size: usize, count: usize, stream: ptr) usize @public @extern(&quot;fwrite&quot;) @convention(&quot;C&quot;);
+fn fseek(stream: ptr, offset: s64, whence: s32) s32 @public @extern(&quot;fseek&quot;) @convention(&quot;C&quot;);
+fn ftell(stream: ptr) s64 @public @extern(&quot;ftell&quot;) @convention(&quot;C&quot;);
+fn rewind(stream: ptr) void @public @extern(&quot;rewind&quot;) @convention(&quot;C&quot;);
+fn fgetpos(stream: ptr, position: ptr) s32 @public @extern(&quot;fgetpos&quot;) @convention(&quot;C&quot;);
+fn fsetpos(stream: ptr, position: ptr) s32 @public @extern(&quot;fsetpos&quot;) @convention(&quot;C&quot;);
+fn feof(stream: ptr) s32 @public @extern(&quot;feof&quot;) @convention(&quot;C&quot;);
+fn ferror(stream: ptr) s32 @public @extern(&quot;ferror&quot;) @convention(&quot;C&quot;);
+fn clearerr(stream: ptr) void @public @extern(&quot;clearerr&quot;) @convention(&quot;C&quot;);
+fn fileno(stream: ptr) s32 @public @extern(&quot;fileno&quot;) @convention(&quot;C&quot;);
+fn fdopen(fd: s32, mode: CString) ptr @public @extern(&quot;fdopen&quot;) @convention(&quot;C&quot;);
+fn fgetc(stream: ptr) s32 @public @extern(&quot;fgetc&quot;) @convention(&quot;C&quot;);
+fn getc(stream: ptr) s32 @public @extern(&quot;getc&quot;) @convention(&quot;C&quot;);
+fn getchar() s32 @public @extern(&quot;getchar&quot;) @convention(&quot;C&quot;);
+fn fputc(character: s32, stream: ptr) s32 @public @extern(&quot;fputc&quot;) @convention(&quot;C&quot;);
+fn putc(character: s32, stream: ptr) s32 @public @extern(&quot;putc&quot;) @convention(&quot;C&quot;);
+fn putchar(character: s32) s32 @public @extern(&quot;putchar&quot;) @convention(&quot;C&quot;);
+fn ungetc(character: s32, stream: ptr) s32 @public @extern(&quot;ungetc&quot;) @convention(&quot;C&quot;);
+fn fgets(buffer: ptr, size: s32, stream: ptr) ptr @public @extern(&quot;fgets&quot;) @convention(&quot;C&quot;);
+fn fputs(text: CString, stream: ptr) s32 @public @extern(&quot;fputs&quot;) @convention(&quot;C&quot;);
+fn puts(text: CString) s32 @public @extern(&quot;puts&quot;) @convention(&quot;C&quot;);
+fn perror(text: CString) void @public @extern(&quot;perror&quot;) @convention(&quot;C&quot;);
+fn remove(filename: CString) s32 @public @extern(&quot;remove&quot;) @convention(&quot;C&quot;);
+fn rename(old: CString, newName: CString) s32 @public @extern(&quot;rename&quot;) @convention(&quot;C&quot;);
+fn setvbuf(stream: ptr, buffer: ptr, mode: s32, size: usize) s32 @public @extern(&quot;setvbuf&quot;) @convention(&quot;C&quot;);
+fn setbuf(stream: ptr, buffer: ptr) void @public @extern(&quot;setbuf&quot;) @convention(&quot;C&quot;);
+fn tmpfile() ptr @public @extern(&quot;tmpfile&quot;) @convention(&quot;C&quot;);
+fn fseeko(stream: ptr, offset: s64, whence: s32) s32 @public @extern(&quot;fseeko&quot;) @convention(&quot;C&quot;);
+fn ftello(stream: ptr) s64 @public @extern(&quot;ftello&quot;) @convention(&quot;C&quot;);
+fn getline(lineptr: ptr, n: ptr[usize], stream: ptr) s64 @public @extern(&quot;getline&quot;) @convention(&quot;C&quot;);
+fn getdelim(lineptr: ptr, n: ptr[usize], delim: s32, stream: ptr) s64 @public @extern(&quot;getdelim&quot;) @convention(&quot;C&quot;);
+fn popen(command: CString, mode: CString) ptr @public @extern(&quot;popen&quot;) @convention(&quot;C&quot;);
+fn pclose(stream: ptr) s32 @public @extern(&quot;pclose&quot;) @convention(&quot;C&quot;);
+fn vdprintf(fd: s32, fmt: CString, ap: ptr) s32 @public @extern(&quot;vdprintf&quot;) @convention(&quot;C&quot;);
+fn flockfile(stream: ptr) void @public @extern(&quot;flockfile&quot;) @convention(&quot;C&quot;);
+fn ftrylockfile(stream: ptr) s32 @public @extern(&quot;ftrylockfile&quot;) @convention(&quot;C&quot;);
+fn funlockfile(stream: ptr) void @public @extern(&quot;funlockfile&quot;) @convention(&quot;C&quot;);
+fn renameat(old_dir_fd: s32, old_path: CString, new_dir_fd: s32, new_path: CString) s32 @public @extern(&quot;renameat&quot;) @convention(&quot;C&quot;);
+fn renameat2(old_dir_fd: s32, old_path: CString, new_dir_fd: s32, new_path: CString, flags: u32) s32 @public @extern(&quot;renameat2&quot;) @convention(&quot;C&quot;);
+fn fcloseall() s32 @public @extern(&quot;fcloseall&quot;) @convention(&quot;C&quot;);
+fn setbuffer(stream: ptr, buffer: ptr, size: usize) void @public @extern(&quot;setbuffer&quot;) @convention(&quot;C&quot;);
+fn setlinebuf(stream: ptr) void @public @extern(&quot;setlinebuf&quot;) @convention(&quot;C&quot;);</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The variadic declarations take an explicit va_list pointer (ap: ptr); they do not use Thrust variadic arguments.</p>
+      <p>File handles are raw pointers. The caller closes any handle it opens.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::io as c;
+
+fn printLine(msg: CString) void @public {
+    c::puts(msg);
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::io as c;
+
+// Keep direct FILE* handling small and explicit at the C boundary.
+fn closeIfOpen(file: ptr) s32 @public {
+    if file == nullptr {
+        return 0;
+    }
+
+    return c::fclose(file);
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::io as c;
+
+// Write a line to standard output through the raw stream handle.
+fn writeLine(text: CString) s32 @public {
+    return c::fputs(text, c::stdout);
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Return values follow C stdio; check them before relying on the result.</li>
+        <li>Buffer sizes are byte counts.</li>
+      </ul>
+      <p><a class="btn" href="/documentation/v0.2.3/std/index.html">Back to std index</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

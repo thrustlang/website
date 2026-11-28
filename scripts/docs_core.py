@@ -119,21 +119,104 @@ def current_version_and_tail(pathname: str):
 def doc_href(path: str) -> str:
     return path.rstrip("/") + "/index.html"
 
+def header_end(header: str) -> int | None:
+    depth: int = 0
+    in_string: bool = False
+    index: int = 0
+
+    while index < len(header):
+        char: str = header[index]
+
+        if in_string:
+            if char == '"':
+                in_string = False
+        elif char == '"':
+            in_string = True
+        elif char == "(":
+            depth += 1
+        elif char == ")":
+            depth = max(0, depth - 1)
+        elif char in ";{" and depth == 0:
+            return index
+
+        index += 1
+
+    return None
+
+
+DECL_RE = re.compile(
+    r"^(?:intrinsic\s*\([^)]*\)\s*)?(?:fn|const|type|struct|static)\b"
+    r"|^intrinsic\s*\([^)]*\)\s*[A-Za-z_][\w$]*\s*\("
+)
+
+
+def strip_conditional_prefix(text: str) -> str:
+    conditional: re.Match[str] | None = re.match(r"^@(if|elif|else)\b", text)
+
+    if conditional is None:
+        return text
+
+    rest: str = text[conditional.end():].lstrip()
+
+    if rest.startswith("("):
+        depth: int = 0
+        position: int = 0
+
+        for position, char in enumerate(rest):
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+
+                if depth == 0:
+                    break
+
+        rest = rest[position + 1:].lstrip()
+
+    return rest
+
+
 def extract_signatures(path: Path):
     lines: list[str] = path.read_text().splitlines()
     out: list[str] = []
+    index: int = 0
 
-    for line in lines:
-        text: str = line.strip()
+    while index < len(lines):
+        text: str = lines[index].strip()
+        index += 1
 
         if not text or text.startswith("/*") or text.startswith("//"):
             continue
 
-        if re.match(r"^(fn|const|type|struct|static)\b", text) and "@public" in text:
-            if text.startswith("fn ") and text.endswith("{"):
-                text = text[:-1].rstrip() + ";"
+        # Allow declarations guarded by compile-time conditionals.
+        text = strip_conditional_prefix(text)
 
-            out.append(text)
+        # intrinsic("llvm...") fn ... declarations live alongside plain fn ones.
+        if not DECL_RE.match(text):
+            continue
+
+        # Join continuation lines until the declaration header ends.
+        while header_end(text) is None and index < len(lines):
+            extra: str = lines[index].strip()
+            index += 1
+
+            if not extra or extra.startswith("//") or extra.endswith("*/"):
+                continue
+
+            text += " " + extra
+
+        if "@public" not in text:
+            continue
+
+        boundary: int | None = header_end(text)
+
+        if boundary is not None:
+            text = text[:boundary].rstrip()
+
+        if text.startswith("fn "):
+            text += ";"
+
+        out.append(re.sub(r"\s+", " ", text).strip())
 
     return out
 
@@ -141,14 +224,10 @@ def extract_signatures(path: Path):
 def std_signatures_for_source(source_file: str, version: str):
     if source_file == "ffi/c/*.thrust":
         signatures: list[Any] = []
+        ffi_dir: Path = STD_ROOT / version / "ffi" / "c"
 
-        for rel in [
-            "ffi/c/primitives.thrust",
-            "ffi/c/io.thrust",
-            "ffi/c/mem.thrust",
-            "ffi/c/math.thrust",
-        ]:
-            signatures.extend(extract_signatures(STD_ROOT / version / rel)[:45])
+        for entry in sorted(ffi_dir.glob("*.thrust"), key=lambda item: item.name):
+            signatures.extend(extract_signatures(entry))
 
         return signatures
 
@@ -306,7 +385,7 @@ def polish_prose(text: str) -> str:
 
 def render_std_page(version: str, badge: str, slug: str, data: dict):
     signatures = std_signatures_for_source(data["source"], version)
-    signature_block = "\n".join(signatures[:220])
+    signature_block = "\n".join(signatures)
     source_view: str = f"thrustc/std/{version}/{data['source']}"
     canonical: str = f"/documentation/{version}/std/{slug}/"
     social_image: str = f"/documentation/{version}/social/std/{slug_filename(slug)}"
@@ -483,7 +562,7 @@ def write_search_index(version: str, pages: dict, cli_reference: dict):
     entries: list[Any] = []
 
     for slug, data in pages.get("std", {}).items():
-        signatures = "\n".join(std_signatures_for_source(data["source"], version)[:220])
+        signatures = "\n".join(std_signatures_for_source(data["source"], version))
 
         entries.append(
             {

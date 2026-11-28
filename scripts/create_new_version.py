@@ -28,7 +28,7 @@ def commit_new_version(new_version: str) -> None:
         print("no documentation changes to commit")
         return
 
-    subprocess.run(["git", "commit", "-m", f"Create new version {new_version}"], check=True)
+    subprocess.run(["git", "commit", "-m", f"feat(docs) Create new version {new_version}"], check=True)
 
 
 def create_new_version(new_version: str, source_version: str | None = None, commit: bool = True) -> None:

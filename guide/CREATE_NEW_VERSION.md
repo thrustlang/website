@@ -18,7 +18,7 @@
 5. Builds the new generated documentation.
 6. Updates `documentation/versions.json`.
 7. Rebuilds the full documentation hub and output.
-8. Creates a git commit named `Create new version <new-version>` unless `--no-commit` is passed.
+8. Creates a git commit named `feat(docs) Create new version <new-version>` unless `--no-commit` is passed.
 
 ## Command Syntax
 
@@ -60,7 +60,7 @@ The script may update:
 `.github/workflows/deploy-pages.yml` deploys after the version commit is pushed. The workflow requires both conditions:
 
 - `documentation/versions.json` changed in the pushed commit
-- the commit message starts with `Create new version `
+- the commit message contains `Create new version `
 
 Use `--no-commit` only when you plan to commit manually with the same message shape or deploy manually.
 

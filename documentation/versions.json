@@ -1,10 +1,25 @@
 {
-  "latest": "v0.2.2",
+  "latest": "v0.2.5",
   "versions": [
     {
-      "id": "v0.2.2",
-      "label": "v0.2.2 (latest)",
+      "id": "v0.2.5",
+      "label": "v0.2.5 (latest)",
       "status": "current"
+    },
+    {
+      "id": "v0.2.4",
+      "label": "v0.2.4",
+      "status": "archived"
+    },
+    {
+      "id": "v0.2.3",
+      "label": "v0.2.3",
+      "status": "archived"
+    },
+    {
+      "id": "v0.2.2",
+      "label": "v0.2.2",
+      "status": "archived"
     },
     {
       "id": "v0.2.1",

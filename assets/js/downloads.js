@@ -1,7 +1,7 @@
 (function () {
   var groups = {
     package: {
-      version: "0.1.4",
+      version: "0.1.5",
       base: "https://github.com/thrustlang/torio/releases/download/",
       platforms: {
         windows: {
@@ -27,29 +27,29 @@
       }
     },
     compiler: {
-      version: "0.2.4",
+      version: "0.2.5",
       base: "https://github.com/thrustlang/thrustc/releases/download/",
       platforms: {
         windows: {
-          version: "0.2.4",
+          version: "0.2.5",
           tag: "thrustc-x86_64-windows-msvc-v{version}",
           file: "thrustc.exe",
           altFile: "thrustc-stripped.exe"
         },
         linux: {
-          version: "0.2.4",
+          version: "0.2.5",
           tag: "thrustc-x86_64-linux-ubuntu-v{version}",
           file: "thrustc",
           altFile: "thrustc-stripped"
         },
         macos_intel: {
-          version: "0.2.4",
+          version: "0.2.5",
           tag: "thrustc-x86_64-macos-v{version}",
           file: "thrustc",
           altFile: "thrustc-stripped"
         },
         macos_arm: {
-          version: "0.2.4",
+          version: "0.2.5",
           tag: "thrustc-aarch64-macos-v{version}",
           file: "thrustc",
           altFile: "thrustc-stripped"

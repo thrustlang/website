@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c::math v0.2.3 | Thrust</title>
+  <meta name="description" content="Raw C declarations for scalar math functions.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.2.3/std/ffi/c/math/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c::math | Thrust">
+  <meta property="og:description" content="Raw C declarations for scalar math functions.">
+  <meta property="og:image" content="/documentation/v0.2.3/social/std/ffi-c-math.png">
+  <meta property="og:url" content="/documentation/v0.2.3/std/ffi/c/math/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c::math | Thrust">
+  <meta name="twitter:description" content="Raw C declarations for scalar math functions.">
+  <meta name="twitter:image" content="/documentation/v0.2.3/social/std/ffi-c-math.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c::math (v0.2.3)</h1>
+      <p>Raw C declarations for scalar math functions.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.2.3">Version</label>
+        <select id="docs-version-v0.2.3" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Archived</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::ffi::c::math declares the C math functions. It includes fabs, floor, ceil, sqrt, pow, exp, log, trigonometry, and the f32 and f80 variants.</p>
+      <p>Application code normally uses std::math. Use this module when the exact C symbol is required.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.2.3/ffi/c/math.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">fn sin(x: f64) f64 @public @extern(&quot;sin&quot;) @convention(&quot;C&quot;);
+fn cos(x: f64) f64 @public @extern(&quot;cos&quot;) @convention(&quot;C&quot;);
+fn tan(x: f64) f64 @public @extern(&quot;tan&quot;) @convention(&quot;C&quot;);
+fn asin(x: f64) f64 @public @extern(&quot;asin&quot;) @convention(&quot;C&quot;);
+fn acos(x: f64) f64 @public @extern(&quot;acos&quot;) @convention(&quot;C&quot;);
+fn atan(x: f64) f64 @public @extern(&quot;atan&quot;) @convention(&quot;C&quot;);
+fn atan2(y: f64, x: f64) f64 @public @extern(&quot;atan2&quot;) @convention(&quot;C&quot;);
+fn sinh(x: f64) f64 @public @extern(&quot;sinh&quot;) @convention(&quot;C&quot;);
+fn cosh(x: f64) f64 @public @extern(&quot;cosh&quot;) @convention(&quot;C&quot;);
+fn tanh(x: f64) f64 @public @extern(&quot;tanh&quot;) @convention(&quot;C&quot;);
+fn asinh(x: f64) f64 @public @extern(&quot;asinh&quot;) @convention(&quot;C&quot;);
+fn acosh(x: f64) f64 @public @extern(&quot;acosh&quot;) @convention(&quot;C&quot;);
+fn atanh(x: f64) f64 @public @extern(&quot;atanh&quot;) @convention(&quot;C&quot;);
+fn exp(x: f64) f64 @public @extern(&quot;exp&quot;) @convention(&quot;C&quot;);
+fn exp2(x: f64) f64 @public @extern(&quot;exp2&quot;) @convention(&quot;C&quot;);
+fn expm1(x: f64) f64 @public @extern(&quot;expm1&quot;) @convention(&quot;C&quot;);
+fn log(x: f64) f64 @public @extern(&quot;log&quot;) @convention(&quot;C&quot;);
+fn log2(x: f64) f64 @public @extern(&quot;log2&quot;) @convention(&quot;C&quot;);
+fn log10(x: f64) f64 @public @extern(&quot;log10&quot;) @convention(&quot;C&quot;);
+fn log1p(x: f64) f64 @public @extern(&quot;log1p&quot;) @convention(&quot;C&quot;);
+fn logb(x: f64) f64 @public @extern(&quot;logb&quot;) @convention(&quot;C&quot;);
+fn ldexp(x: f64, exponent: s32) f64 @public @extern(&quot;ldexp&quot;) @convention(&quot;C&quot;);
+fn frexp(x: f64, exponent: ptr[s32]) f64 @public @extern(&quot;frexp&quot;) @convention(&quot;C&quot;);
+fn modf(x: f64, integer_part: ptr[f64]) f64 @public @extern(&quot;modf&quot;) @convention(&quot;C&quot;);
+fn pow(x: f64, y: f64) f64 @public @extern(&quot;pow&quot;) @convention(&quot;C&quot;);
+fn sqrt(x: f64) f64 @public @extern(&quot;sqrt&quot;) @convention(&quot;C&quot;);
+fn cbrt(x: f64) f64 @public @extern(&quot;cbrt&quot;) @convention(&quot;C&quot;);
+fn hypot(x: f64, y: f64) f64 @public @extern(&quot;hypot&quot;) @convention(&quot;C&quot;);
+fn pown(x: f64, n: s64) f64 @public @extern(&quot;pown&quot;) @convention(&quot;C&quot;);
+fn powr(x: f64, y: f64) f64 @public @extern(&quot;powr&quot;) @convention(&quot;C&quot;);
+fn rootn(x: f64, n: s64) f64 @public @extern(&quot;rootn&quot;) @convention(&quot;C&quot;);
+fn rsqrt(x: f64) f64 @public @extern(&quot;rsqrt&quot;) @convention(&quot;C&quot;);
+fn compoundn(x: f64, n: s64) f64 @public @extern(&quot;compoundn&quot;) @convention(&quot;C&quot;);
+fn ceil(x: f64) f64 @public @extern(&quot;ceil&quot;) @convention(&quot;C&quot;);
+fn floor(x: f64) f64 @public @extern(&quot;floor&quot;) @convention(&quot;C&quot;);
+fn round(x: f64) f64 @public @extern(&quot;round&quot;) @convention(&quot;C&quot;);
+fn trunc(x: f64) f64 @public @extern(&quot;trunc&quot;) @convention(&quot;C&quot;);
+fn rint(x: f64) f64 @public @extern(&quot;rint&quot;) @convention(&quot;C&quot;);
+fn nearbyint(x: f64) f64 @public @extern(&quot;nearbyint&quot;) @convention(&quot;C&quot;);
+fn fmod(x: f64, y: f64) f64 @public @extern(&quot;fmod&quot;) @convention(&quot;C&quot;);
+fn remainder(x: f64, y: f64) f64 @public @extern(&quot;remainder&quot;) @convention(&quot;C&quot;);
+fn remquo(x: f64, y: f64, quotient: ptr[s32]) f64 @public @extern(&quot;remquo&quot;) @convention(&quot;C&quot;);
+fn fabs(x: f64) f64 @public @extern(&quot;fabs&quot;) @convention(&quot;C&quot;);
+fn fmin(x: f64, y: f64) f64 @public @extern(&quot;fmin&quot;) @convention(&quot;C&quot;);
+fn fmax(x: f64, y: f64) f64 @public @extern(&quot;fmax&quot;) @convention(&quot;C&quot;);
+fn fdim(x: f64, y: f64) f64 @public @extern(&quot;fdim&quot;) @convention(&quot;C&quot;);
+fn copysign(x: f64, y: f64) f64 @public @extern(&quot;copysign&quot;) @convention(&quot;C&quot;);
+fn fma(x: f64, y: f64, z: f64) f64 @public @extern(&quot;fma&quot;) @convention(&quot;C&quot;);
+fn nan(tag: CString) f64 @public @extern(&quot;nan&quot;) @convention(&quot;C&quot;);
+fn nextafter(x: f64, y: f64) f64 @public @extern(&quot;nextafter&quot;) @convention(&quot;C&quot;);
+fn scalbn(x: f64, n: s32) f64 @public @extern(&quot;scalbn&quot;) @convention(&quot;C&quot;);
+fn scalbln(x: f64, n: s64) f64 @public @extern(&quot;scalbln&quot;) @convention(&quot;C&quot;);
+fn ilogb(x: f64) s32 @public @extern(&quot;ilogb&quot;) @convention(&quot;C&quot;);
+fn llogb(x: f64) s64 @public @extern(&quot;llogb&quot;) @convention(&quot;C&quot;);
+fn lrint(x: f64) s64 @public @extern(&quot;lrint&quot;) @convention(&quot;C&quot;);
+fn llrint(x: f64) s64 @public @extern(&quot;llrint&quot;) @convention(&quot;C&quot;);
+fn lround(x: f64) s64 @public @extern(&quot;lround&quot;) @convention(&quot;C&quot;);
+fn llround(x: f64) s64 @public @extern(&quot;llround&quot;) @convention(&quot;C&quot;);
+fn erf(x: f64) f64 @public @extern(&quot;erf&quot;) @convention(&quot;C&quot;);
+fn erfc(x: f64) f64 @public @extern(&quot;erfc&quot;) @convention(&quot;C&quot;);
+fn tgamma(x: f64) f64 @public @extern(&quot;tgamma&quot;) @convention(&quot;C&quot;);
+fn lgamma(x: f64) f64 @public @extern(&quot;lgamma&quot;) @convention(&quot;C&quot;);
+fn logGammaR(x: f64, sign: ptr[s32]) f64 @public @extern(&quot;lgamma_r&quot;) @convention(&quot;C&quot;);
+fn j0(x: f64) f64 @public @extern(&quot;j0&quot;) @convention(&quot;C&quot;);
+fn j1(x: f64) f64 @public @extern(&quot;j1&quot;) @convention(&quot;C&quot;);
+fn jn(n: s32, x: f64) f64 @public @extern(&quot;jn&quot;) @convention(&quot;C&quot;);
+fn y0(x: f64) f64 @public @extern(&quot;y0&quot;) @convention(&quot;C&quot;);
+fn y1(x: f64) f64 @public @extern(&quot;y1&quot;) @convention(&quot;C&quot;);
+fn yn(n: s32, x: f64) f64 @public @extern(&quot;yn&quot;) @convention(&quot;C&quot;);
+fn sinpi(x: f64) f64 @public @extern(&quot;sinpi&quot;) @convention(&quot;C&quot;);
+fn cospi(x: f64) f64 @public @extern(&quot;cospi&quot;) @convention(&quot;C&quot;);
+fn tanpi(x: f64) f64 @public @extern(&quot;tanpi&quot;) @convention(&quot;C&quot;);
+fn asinpi(x: f64) f64 @public @extern(&quot;asinpi&quot;) @convention(&quot;C&quot;);
+fn acospi(x: f64) f64 @public @extern(&quot;acospi&quot;) @convention(&quot;C&quot;);
+fn atanpi(x: f64) f64 @public @extern(&quot;atanpi&quot;) @convention(&quot;C&quot;);
+fn atan2pi(y: f64, x: f64) f64 @public @extern(&quot;atan2pi&quot;) @convention(&quot;C&quot;);
+fn exp10(x: f64) f64 @public @extern(&quot;exp10&quot;) @convention(&quot;C&quot;);
+fn exp10m1(x: f64) f64 @public @extern(&quot;exp10m1&quot;) @convention(&quot;C&quot;);
+fn exp2m1(x: f64) f64 @public @extern(&quot;exp2m1&quot;) @convention(&quot;C&quot;);
+fn log2p1(x: f64) f64 @public @extern(&quot;log2p1&quot;) @convention(&quot;C&quot;);
+fn log10p1(x: f64) f64 @public @extern(&quot;log10p1&quot;) @convention(&quot;C&quot;);
+fn logp1(x: f64) f64 @public @extern(&quot;logp1&quot;) @convention(&quot;C&quot;);
+fn nextup(x: f64) f64 @public @extern(&quot;nextup&quot;) @convention(&quot;C&quot;);
+fn nextdown(x: f64) f64 @public @extern(&quot;nextdown&quot;) @convention(&quot;C&quot;);
+fn getpayload(x: ptr[f64]) f64 @public @extern(&quot;getpayload&quot;) @convention(&quot;C&quot;);
+fn fromfp(x: f64, round: s32, width: u32) f64 @public @extern(&quot;fromfp&quot;) @convention(&quot;C&quot;);
+fn fromfpx(x: f64, round: s32, width: u32) f64 @public @extern(&quot;fromfpx&quot;) @convention(&quot;C&quot;);
+fn ufromfp(x: f64, round: s32, width: u32) u32 @public @extern(&quot;ufromfp&quot;) @convention(&quot;C&quot;);
+fn ufromfpx(x: f64, round: s32, width: u32) u32 @public @extern(&quot;ufromfpx&quot;) @convention(&quot;C&quot;);
+fn drem(x: f64, y: f64) f64 @public @extern(&quot;drem&quot;) @convention(&quot;C&quot;);
+fn gamma(x: f64) f64 @public @extern(&quot;gamma&quot;) @convention(&quot;C&quot;);
+fn scalb(x: f64, n: f64) f64 @public @extern(&quot;scalb&quot;) @convention(&quot;C&quot;);
+fn significand(x: f64) f64 @public @extern(&quot;significand&quot;) @convention(&quot;C&quot;);
+fn sinf(x: f32) f32 @public @extern(&quot;sinf&quot;) @convention(&quot;C&quot;);
+fn cosf(x: f32) f32 @public @extern(&quot;cosf&quot;) @convention(&quot;C&quot;);
+fn tanf(x: f32) f32 @public @extern(&quot;tanf&quot;) @convention(&quot;C&quot;);
+fn asinf(x: f32) f32 @public @extern(&quot;asinf&quot;) @convention(&quot;C&quot;);
+fn acosf(x: f32) f32 @public @extern(&quot;acosf&quot;) @convention(&quot;C&quot;);
+fn atanf(x: f32) f32 @public @extern(&quot;atanf&quot;) @convention(&quot;C&quot;);
+fn atan2f(y: f32, x: f32) f32 @public @extern(&quot;atan2f&quot;) @convention(&quot;C&quot;);
+fn sinhf(x: f32) f32 @public @extern(&quot;sinhf&quot;) @convention(&quot;C&quot;);
+fn coshf(x: f32) f32 @public @extern(&quot;coshf&quot;) @convention(&quot;C&quot;);
+fn tanhf(x: f32) f32 @public @extern(&quot;tanhf&quot;) @convention(&quot;C&quot;);
+fn asinhf(x: f32) f32 @public @extern(&quot;asinhf&quot;) @convention(&quot;C&quot;);
+fn acoshf(x: f32) f32 @public @extern(&quot;acoshf&quot;) @convention(&quot;C&quot;);
+fn atanhf(x: f32) f32 @public @extern(&quot;atanhf&quot;) @convention(&quot;C&quot;);
+fn expf(x: f32) f32 @public @extern(&quot;expf&quot;) @convention(&quot;C&quot;);
+fn exp2f(x: f32) f32 @public @extern(&quot;exp2f&quot;) @convention(&quot;C&quot;);
+fn expm1f(x: f32) f32 @public @extern(&quot;expm1f&quot;) @convention(&quot;C&quot;);
+fn logf(x: f32) f32 @public @extern(&quot;logf&quot;) @convention(&quot;C&quot;);
+fn log2f(x: f32) f32 @public @extern(&quot;log2f&quot;) @convention(&quot;C&quot;);
+fn log10f(x: f32) f32 @public @extern(&quot;log10f&quot;) @convention(&quot;C&quot;);
+fn log1pf(x: f32) f32 @public @extern(&quot;log1pf&quot;) @convention(&quot;C&quot;);
+fn logbf(x: f32) f32 @public @extern(&quot;logbf&quot;) @convention(&quot;C&quot;);
+fn ldexpf(x: f32, exponent: s32) f32 @public @extern(&quot;ldexpf&quot;) @convention(&quot;C&quot;);
+fn frexpf(x: f32, exponent: ptr[s32]) f32 @public @extern(&quot;frexpf&quot;) @convention(&quot;C&quot;);
+fn modff(x: f32, integer_part: ptr[f32]) f32 @public @extern(&quot;modff&quot;) @convention(&quot;C&quot;);
+fn powf(x: f32, y: f32) f32 @public @extern(&quot;powf&quot;) @convention(&quot;C&quot;);
+fn sqrtf(x: f32) f32 @public @extern(&quot;sqrtf&quot;) @convention(&quot;C&quot;);
+fn cbrtf(x: f32) f32 @public @extern(&quot;cbrtf&quot;) @convention(&quot;C&quot;);
+fn hypotf(x: f32, y: f32) f32 @public @extern(&quot;hypotf&quot;) @convention(&quot;C&quot;);
+fn ceilf(x: f32) f32 @public @extern(&quot;ceilf&quot;) @convention(&quot;C&quot;);
+fn floorf(x: f32) f32 @public @extern(&quot;floorf&quot;) @convention(&quot;C&quot;);
+fn roundf(x: f32) f32 @public @extern(&quot;roundf&quot;) @convention(&quot;C&quot;);
+fn truncf(x: f32) f32 @public @extern(&quot;truncf&quot;) @convention(&quot;C&quot;);
+fn rintf(x: f32) f32 @public @extern(&quot;rintf&quot;) @convention(&quot;C&quot;);
+fn nearbyintf(x: f32) f32 @public @extern(&quot;nearbyintf&quot;) @convention(&quot;C&quot;);
+fn fmodf(x: f32, y: f32) f32 @public @extern(&quot;fmodf&quot;) @convention(&quot;C&quot;);
+fn remainderf(x: f32, y: f32) f32 @public @extern(&quot;remainderf&quot;) @convention(&quot;C&quot;);
+fn remquof(x: f32, y: f32, quotient: ptr[s32]) f32 @public @extern(&quot;remquof&quot;) @convention(&quot;C&quot;);
+fn fabsf(x: f32) f32 @public @extern(&quot;fabsf&quot;) @convention(&quot;C&quot;);
+fn fminf(x: f32, y: f32) f32 @public @extern(&quot;fminf&quot;) @convention(&quot;C&quot;);
+fn fmaxf(x: f32, y: f32) f32 @public @extern(&quot;fmaxf&quot;) @convention(&quot;C&quot;);
+fn fdimf(x: f32, y: f32) f32 @public @extern(&quot;fdimf&quot;) @convention(&quot;C&quot;);
+fn copysignf(x: f32, y: f32) f32 @public @extern(&quot;copysignf&quot;) @convention(&quot;C&quot;);
+fn fmaf(x: f32, y: f32, z: f32) f32 @public @extern(&quot;fmaf&quot;) @convention(&quot;C&quot;);
+fn nanf(tag: CString) f32 @public @extern(&quot;nanf&quot;) @convention(&quot;C&quot;);
+fn erff(x: f32) f32 @public @extern(&quot;erff&quot;) @convention(&quot;C&quot;);
+fn erfcf(x: f32) f32 @public @extern(&quot;erfcf&quot;) @convention(&quot;C&quot;);
+fn tgammaf(x: f32) f32 @public @extern(&quot;tgammaf&quot;) @convention(&quot;C&quot;);
+fn lgammaf(x: f32) f32 @public @extern(&quot;lgammaf&quot;) @convention(&quot;C&quot;);</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Domain and range errors follow the platform C library; check errno, NaN, and infinities where they matter.</p>
+      <p>The f-suffixed variants select f32 precision and the l-suffixed variants select f80 precision.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::math as c;
+
+fn absolute(value: f64) f64 @public {
+    return c::fabs(value);
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::math as c;
+
+// Keep a raw hypotenuse at the boundary; use std::math elsewhere.
+fn diagonal(a: f64, b: f64) f64 @public {
+    return c::hypot(a, b);
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>These bindings follow the target C library.</li>
+        <li>Check errno or the return value for domain and range errors.</li>
+      </ul>
+      <p><a class="btn" href="/documentation/v0.2.3/std/index.html">Back to std index</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

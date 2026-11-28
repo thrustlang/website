@@ -51,6 +51,10 @@ def update_compiler_download(
         return
 
     next_text, js_count = replace_platform_version(text, platform, target)
+
+    if version_key(target) > version_key(fallback):
+        next_text, group_count = replace_group_version(next_text, target)
+        js_count += group_count
     changes: list[tuple[Path, str, str, int, str]] = []
 
     if next_text != text:
@@ -110,6 +114,13 @@ def group_version(text: str) -> str:
         raise SystemExit("could not find the compiler fallback version in downloads.js")
 
     return normalize_version(match.group(1))
+
+def replace_group_version(text: str, version: str) -> tuple[str, int]:
+    pattern: re.Pattern[str] = re.compile(
+        r'(compiler:\s*\{\s*version:\s*")([^"]+)(")'
+    )
+
+    return pattern.subn(rf"\g<1>{version}\g<3>", text, count=1)
 
 def platform_pattern(platform: str) -> re.Pattern[str]:
     tag: str = PLATFORM_TAGS[platform].replace("{version}", r"\{version\}")
