@@ -329,8 +329,7 @@
         "import std::random;\nimport std::io;\n\n// Reuse a seed to reproduce the same random sequence.\nfn main() s32 @public {\n    random::seedRandom(999);\n    var first: u64 = random::randomU64();\n\n    random::seedRandom(999);\n    var second: u64 = random::randomU64();\n\n    if first == second {\n        io::print(\"sequence reproduced\\n\");\n    }\n\n    return 0;\n}"
       ],
       "notes": [
-        "The generator is not suitable for cryptographic use.",
-        "Use seedRandom when you need a reproducible fallback sequence."
+        "The generator is not suitable for cryptographic use."
       ]
     },
     "collections/stack": {
