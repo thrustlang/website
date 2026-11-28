@@ -121,9 +121,7 @@
       "notes": [
         "TString values own heap storage through their internal vector. Call dropTString for every live TString when ownership ends.",
         "Pointers returned by toCString are invalidated by destruction and may be affected by later mutations or reallocations.",
-        "Lengths and indexes are byte-based, not Unicode scalar counts. Use unicodeCodePointCount when you need the decoded code point count.",
         "Use hasIndex before get when '\\0' is also a valid value in the data you are inspecting.",
-        "Invalid UTF-8 decoding stops at the invalid byte and returns the current index from decodeNextData through the public decodeNext wrapper.",
         "Version 0.2.2 adds string splitting, joining, searching, case conversion, and more Unicode decoding helpers."
       ]
     },
