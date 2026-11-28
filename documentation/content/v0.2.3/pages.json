@@ -435,18 +435,14 @@
         "Use these when you need defined overflow behavior or direct bit operations not covered by the normal operators."
       ],
       "details": [
-        "The overflow-checked *WithOverflow intrinsics return a result struct with value and overflow. The saturating*, max, min, absolute, and wrapping* wrappers return T directly.",
-        "Bit manipulation intrinsics map directly to LLVM instructions, so their behavior matches the target platform."
+        "The overflow-checked *WithOverflow intrinsics return a result struct with value and overflow. The saturating*, max, min, absolute, and wrapping* wrappers return T directly."
       ],
       "examples": [
         "import std::intrinsics::int;\nimport std::io;\n\n// Add two counters without overflowing past the type maximum.\nfn main() s32 @public {\n    var total: s32 = int::saturatingAdd[s32](2147483640, 100);\n\n    io::print(\"total: %d\\n\", total);\n\n    return 0;\n}",
         "import std::intrinsics::int;\nimport std::io;\n\n// Choose the larger of two sensor readings.\nfn main() s32 @public {\n    var high: s32 = int::max[s32](-3, 7);\n\n    io::print(\"high reading: %d\\n\", high);\n\n    return 0;\n}",
         "import std::intrinsics::int;\nimport std::io;\n\n// Turn a signed difference into a magnitude.\nfn main() s32 @public {\n    var magnitude: s32 = int::absolute[s32](-12);\n\n    io::print(\"magnitude: %d\\n\", magnitude);\n\n    return 0;\n}"
       ],
-      "notes": [
-        "These are primitive building blocks; wrap them in checked helpers for normal code.",
-        "Behavior follows the underlying platform integer instructions."
-      ]
+      "notes": []
     },
     "intrinsics/float": {
       "title": "std::intrinsics::float",
@@ -465,10 +461,7 @@
         "import std::intrinsics::float;\nimport std::io;\n\n// Round a measurement down to whole units.\nfn main() s32 @public {\n    var whole: f64 = float::floor[f64](2.7);\n\n    io::print(\"whole units: %d\\n\", (whole as s32));\n\n    return 0;\n}",
         "import std::intrinsics::float;\nimport std::io;\n\n// Evaluate a*x + b as a single fused operation.\nfn main() s32 @public {\n    var y: f64 = float::fusedMultiplyAdd[f64](2.0, 3.0, 1.0);\n\n    io::print(\"y: %d\\n\", (y as s32));\n\n    return 0;\n}"
       ],
-      "notes": [
-        "These map closely to LLVM floating-point intrinsics.",
-        "Wrap them in helpers when used across many call sites."
-      ]
+      "notes": []
     },
     "ffi/c/env": {
       "title": "std::ffi::c::env",
