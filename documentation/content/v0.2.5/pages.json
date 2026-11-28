@@ -516,8 +516,7 @@
         "These return raw C results; check the end pointer or errno when conversion can fail."
       ],
       "details": [
-        "The conversion functions return raw C results and may set errno on failure.",
-        "Check the end pointer or errno when a conversion can fail."
+        "The conversion functions return raw C results and may set errno on failure."
       ],
       "examples": [
         "import std::ffi::c::float as c;\n\n// atof is useful at a very small C boundary, but normal code should prefer\n// std::float parsing helpers.\nfn readScale(text: CString) f64 @public {\n    var value: f64 = c::atof(text);\n\n    if value < 0.0 {\n        return 0.0;\n    }\n\n    return value;\n}",
