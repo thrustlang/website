@@ -57,7 +57,7 @@
       ],
       "details": [
         "Allocation functions can return nullptr. Always check the result before writing through the pointer.",
-        "Use moveMemory when the source and destination can overlap. Use copyMemory only when they are separate ranges."
+        "Use moveMemory when the source and destination can touch the same bytes. Use copyMemory only when the ranges are separate."
       ],
       "examples": [
         "import std::mem;\n\nfn main() s32 @public {\n    var block: ptr = mem::allocateMemory(128);\n    if block == nullptr {\n        return 1;\n    }\n\n    mem::setMemory(block, 0, 128);\n    mem::freeMemory(block);\n    return 0;\n}",

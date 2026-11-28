@@ -180,7 +180,7 @@ fn main() s32 @public {
     <section class="container section panel docs-content">
       <h2>Behavior and Use</h2>
       <p>Allocation functions can return nullptr. Always check the result before writing through the pointer.</p>
-      <p>Use moveMemory when the source and destination can overlap. Use copyMemory only when they are separate ranges.</p>
+      <p>Use moveMemory when the source and destination can touch the same bytes. Use copyMemory only when the ranges are separate.</p>
     </section>
 
     <section class="container section panel docs-content">
