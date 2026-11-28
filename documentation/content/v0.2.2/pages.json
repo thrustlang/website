@@ -281,19 +281,13 @@
         "std::collections::queue is a generic FIFO container. enqueue adds at the back, dequeue removes from the front, and front or back read the ends without removing.",
         "dropQueue releases the storage when the container is no longer needed."
       ],
-      "details": [
-        "enqueue adds at the back; dequeue removes from the front; front and back read the ends without removal.",
-        "Call dropQueue when the container is no longer needed to release the backing storage."
-      ],
+      "details": [],
       "examples": [
         "import std::collections::queue;\nimport std::io;\n\n// Process print jobs in the order they arrived.\nfn main() s32 @public {\n    var jobs := queue::newQueue[s32]();\n\n    queue::enqueue[s32](ref jobs, 10);\n    queue::enqueue[s32](ref jobs, 20);\n\n    var job: s32 = queue::dequeue[s32](ref jobs);\n\n    io::print(\"processing job: %d\\n\", job);\n\n    queue::dropQueue[s32](ref jobs);\n\n    return 0;\n}",
         "import std::collections::queue;\nimport std::io;\n\n// Inspect the next job and the last one queued.\nfn main() s32 @public {\n    var jobs := queue::newQueue[s32]();\n\n    queue::enqueue[s32](ref jobs, 10);\n    queue::enqueue[s32](ref jobs, 20);\n\n    io::print(\"next: %d, last: %d\\n\", queue::front[s32](ref jobs), queue::back[s32](ref jobs));\n\n    queue::dropQueue[s32](ref jobs);\n\n    return 0;\n}",
         "import std::collections::queue;\nimport std::io;\n\n// Drain the queue, handling each job in turn.\nfn main() s32 @public {\n    var jobs := queue::newQueue[s32]();\n\n    queue::enqueue[s32](ref jobs, 1);\n    queue::enqueue[s32](ref jobs, 2);\n\n    while !queue::isEmpty[s32](ref jobs) {\n        var job: s32 = queue::dequeue[s32](ref jobs);\n        io::print(\"processing: %d\\n\", job);\n    }\n\n    queue::dropQueue[s32](ref jobs);\n\n    return 0;\n}"
       ],
-      "notes": [
-        "dequeue requires a non-empty queue.",
-        "front and back read without removing the element."
-      ]
+      "notes": []
     },
     "collections/vecdeque": {
       "title": "std::collections::vecdeque",
@@ -303,19 +297,13 @@
         "std::collections::vecdeque is a generic double-ended queue. It supports push and pop on both the front and the back.",
         "pushFront, pushBack, popFront, and popBack operate on the ends; dropVecDeque releases the storage."
       ],
-      "details": [
-        "Operations are available on both ends: pushFront, pushBack, popFront, and popBack.",
-        "Call dropVecDeque when the container is no longer needed to release the backing storage."
-      ],
+      "details": [],
       "examples": [
         "import std::collections::vecdeque;\nimport std::io;\n\n// Keep a sliding window of recent events.\nfn main() s32 @public {\n    var recent := vecdeque::newVecDeque[s32]();\n\n    vecdeque::pushBack[s32](ref recent, 1);\n    vecdeque::pushBack[s32](ref recent, 2);\n    vecdeque::pushFront[s32](ref recent, 3);\n\n    var oldest: s32 = vecdeque::popFront[s32](ref recent);\n\n    io::print(\"oldest event: %d\\n\", oldest);\n\n    vecdeque::dropVecDeque[s32](ref recent);\n\n    return 0;\n}",
         "import std::collections::vecdeque;\nimport std::io;\n\n// Read an event by its position in the window.\nfn main() s32 @public {\n    var recent := vecdeque::newVecDeque[s32]();\n\n    vecdeque::pushBack[s32](ref recent, 1);\n    vecdeque::pushBack[s32](ref recent, 2);\n    vecdeque::pushFront[s32](ref recent, 3);\n\n    io::print(\"middle event: %d\\n\", vecdeque::at[s32](ref recent, 1));\n\n    vecdeque::dropVecDeque[s32](ref recent);\n\n    return 0;\n}",
         "import std::collections::vecdeque;\nimport std::io;\n\n// Inspect both ends of the window.\nfn main() s32 @public {\n    var recent := vecdeque::newVecDeque[s32]();\n\n    vecdeque::pushBack[s32](ref recent, 7);\n    vecdeque::pushBack[s32](ref recent, 8);\n\n    io::print(\"front: %d, back: %d\\n\", vecdeque::front[s32](ref recent), vecdeque::popBack[s32](ref recent));\n\n    vecdeque::dropVecDeque[s32](ref recent);\n\n    return 0;\n}"
       ],
-      "notes": [
-        "popFront and popBack require a non-empty deque.",
-        "Use this when you need efficient insertion and removal at both ends."
-      ]
+      "notes": []
     },
     "collections/hashmap": {
       "title": "std::collections::hashmap",

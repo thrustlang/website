@@ -399,8 +399,29 @@ def render_std_page(version: str, badge: str, slug: str, data: dict):
 
 """
 
+    std_href: str = doc_href(f"/documentation/{version}/std/")
+    back_link: str = f'      <p class="docs-back-link"><a class="btn" href="{std_href}">Back to std index</a></p>'
+    notes_block: str = ""
+
+    if data.get("notes"):
+        notes_block = f"""    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+{render_items(data["notes"])}
+      </ul>
+{back_link}
+    </section>
+
+"""
+    else:
+        notes_block = f"""    <section class="container section panel docs-content">
+{back_link}
+    </section>
+
+"""
+
     return f"""{render_head(data['title'] + ' ' + version, data['summary'], canonical, og_title=f"{data['title']} | Thrust", og_description=data['summary'], og_image=social_image, og_url=canonical)}
-  <main class=\"site-main\">\n{docs_hero(data['title'], data['summary'], version, badge)}\n    <section class=\"container section panel docs-content\">\n      <h2>Overview</h2>\n{render_paragraphs(data.get('overview', ''))}\n      <p class=\"muted\">Source: <code>{html.escape(source_view)}</code></p>\n    </section>\n\n    <section class=\"container section panel docs-content\">\n      <h2>Public Signatures</h2>\n      <p class=\"muted\">Exported declarations for this module snapshot.</p>\n      <pre class=\"code-thrust\"><code class=\"language-thrust\">{html.escape(signature_block)}</code></pre>\n    </section>\n\n    <section class=\"container section panel docs-content\">\n      <h2>Examples</h2>\n{render_code_blocks(data.get('examples', []))}\n    </section>\n\n{details_block}    <section class=\"container section panel docs-content\">\n      <h2>Notes</h2>\n      <ul>\n{render_items(data.get('notes', []))}\n      </ul>\n      <p class=\"docs-back-link\"><a class=\"btn\" href=\"{doc_href(f'/documentation/{version}/std/')}\">Back to std index</a></p>\n    </section>\n  </main>\n{FOOTER}"""
+  <main class=\"site-main\">\n{docs_hero(data['title'], data['summary'], version, badge)}\n    <section class=\"container section panel docs-content\">\n      <h2>Overview</h2>\n{render_paragraphs(data.get('overview', ''))}\n      <p class=\"muted\">Source: <code>{html.escape(source_view)}</code></p>\n    </section>\n\n    <section class=\"container section panel docs-content\">\n      <h2>Public Signatures</h2>\n      <p class=\"muted\">Exported declarations for this module snapshot.</p>\n      <pre class=\"code-thrust\"><code class=\"language-thrust\">{html.escape(signature_block)}</code></pre>\n    </section>\n\n    <section class=\"container section panel docs-content\">\n      <h2>Examples</h2>\n{render_code_blocks(data.get('examples', []))}\n    </section>\n\n{details_block}{notes_block}  </main>\n{FOOTER}"""
 
 def render_lang_page(version: str, badge: str, slug: str, data: dict):
     extra_sections = render_attribute_sections(data) + render_reference_sections(data)
