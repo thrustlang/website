@@ -31,7 +31,7 @@
       base: "https://github.com/thrustlang/thrustc/releases/download/",
       platforms: {
         windows: {
-          version: "0.2.6",
+          version: "0.3.0",
           tag: "thrustc-x86_64-windows-msvc-v{version}",
           file: "thrustc.exe",
           altFile: "thrustc-stripped.exe"
