@@ -49,7 +49,7 @@
           altFile: "thrustc-stripped"
         },
         macos_arm: {
-          version: "0.2.6",
+          version: "0.3.0",
           tag: "thrustc-aarch64-macos-v{version}",
           file: "thrustc",
           altFile: "thrustc-stripped"
