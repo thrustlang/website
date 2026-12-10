@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::json::json_builder v0.3.0 | Thrust</title>
+  <meta name="description" content="In-place JSON tree mutation over JsonFile handles.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/json/json_builder/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::json::json_builder | Thrust">
+  <meta property="og:description" content="In-place JSON tree mutation over JsonFile handles.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/json-json_builder.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/json/json_builder/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::json::json_builder | Thrust">
+  <meta name="twitter:description" content="In-place JSON tree mutation over JsonFile handles.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/json-json_builder.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::json::json_builder (v0.3.0)</h1>
+      <p>In-place JSON tree mutation over JsonFile handles.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::json::json_builder module mutates an existing JsonFile: setters replace scalars and appenders grow arrays and objects.</p>
+      <p>Use setFloat, setString, or setNull to replace a node, and appendFloat-style helpers to extend a parent.</p>
+      <p>Setters take the file plus the target node handle; appenders take the file and return the new node; clone and compact take only the file.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/json/json_builder.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const JSON_BUILDER_MAX_DEPTH: usize @public = 512;
+fn objectRemoveTString(file: ptr[json_file::JsonFile], object: u32, key: ptr[tstring::TString]) bool @public;
+fn setFloat(file: ptr[json_file::JsonFile], node: u32, value: f64) bool @public;
+fn appendFloat(file: ptr[json_file::JsonFile], value: f64) u32 @public;
+fn setNull(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn setString(file: ptr[json_file::JsonFile], node: u32, value: CString) bool @public;
+fn setTString(file: ptr[json_file::JsonFile], node: u32, value: ptr[tstring::TString]) bool @public;
+fn cloneFile(file: ptr[json_file::JsonFile]) json_file::JsonFile @public;
+fn compact(file: ptr[json_file::JsonFile]) bool @public;
+fn setSigned(file: ptr[json_file::JsonFile], node: u32, value: s64) bool @public;
+fn setUnsigned(file: ptr[json_file::JsonFile], node: u32, value: u64) bool @public;
+fn setBool(file: ptr[json_file::JsonFile], node: u32, value: bool) bool @public;
+fn objectInsertTString(file: ptr[json_file::JsonFile], object: u32, key: ptr[tstring::TString], child: u32) bool @public;
+fn objectInsert(file: ptr[json_file::JsonFile], object: u32, key: CString, child: u32) bool @public;
+fn appendNull(file: ptr[json_file::JsonFile]) u32 @public;
+fn appendBool(file: ptr[json_file::JsonFile], value: bool) u32 @public;
+fn appendSigned(file: ptr[json_file::JsonFile], value: s64) u32 @public;
+fn appendUnsigned(file: ptr[json_file::JsonFile], value: u64) u32 @public;
+fn appendString(file: ptr[json_file::JsonFile], value: CString) u32 @public;
+fn appendTString(file: ptr[json_file::JsonFile], value: ptr[tstring::TString]) u32 @public;
+fn appendArray(file: ptr[json_file::JsonFile]) u32 @public;
+fn appendObject(file: ptr[json_file::JsonFile]) u32 @public;
+fn arrayPush(file: ptr[json_file::JsonFile], arrayNode: u32, child: u32) bool @public;
+fn setRoot(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn objectRemove(file: ptr[json_file::JsonFile], object: u32, key: CString) bool @public;
+fn cloneNode(file: ptr[json_file::JsonFile], node: u32) u32 @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::json::json_builder;
+import std::json::json_parser;
+import std::json::json_file;
+
+fn main() s32 @public {
+    var text: array[char; 2] = fixed[&#x27;{&#x27;, &#x27;}&#x27;];
+    var f := json_parser::parseBytesStrict((ref text) as ptr[char], 2);
+
+    if !json_builder::setNull(ref f, 0) {
+        json_file::dropJsonFile(ref f);
+        return 1;
+    }
+
+    json_file::dropJsonFile(ref f);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>JSON_BUILDER_MAX_DEPTH bounds builder nesting.</p>
+      <p>Setters return false when the node or shape does not accept the value.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Check boolean results instead of assuming the mutation applied.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

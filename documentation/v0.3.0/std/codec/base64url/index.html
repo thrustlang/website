@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::codec::base64url v0.3.0 | Thrust</title>
+  <meta name="description" content="URL-safe Base64 encode and decode over counted buffers.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/codec/base64url/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::codec::base64url | Thrust">
+  <meta property="og:description" content="URL-safe Base64 encode and decode over counted buffers.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/codec-base64url.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/codec/base64url/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::codec::base64url | Thrust">
+  <meta name="twitter:description" content="URL-safe Base64 encode and decode over counted buffers.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/codec-base64url.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::codec::base64url (v0.3.0)</h1>
+      <p>URL-safe Base64 encode and decode over counted buffers.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::codec::base64url module converts between binary buffers and URL-safe Base64 text. It works on pointer plus length pairs and never assumes null termination.</p>
+      <p>Use encode for a fresh TString, encodeInto or decodeInto for fixed buffers, and decode when input must be validated.</p>
+      <p>Result structs report the decoded value; length helpers predict the encoded size.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/codec/base64url.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">struct Base64UrlDecodeResult @public;
+fn newBase64UrlDecodeResult() Base64UrlDecodeResult @public;
+fn decode(text: ptr[char], length: usize) Base64UrlDecodeResult @public;
+fn encode(data: ptr[u8], length: usize) tstring::TString @public;
+fn encodeInto(data: ptr[u8], length: usize, output: ptr[char]) usize @public;
+fn decodeInto(text: ptr[char], length: usize, output: ptr[u8]) ssize @public;
+fn encodedLength(length: usize) usize @public;
+fn decodeCString(text: CString) Base64UrlDecodeResult @public;
+fn encodeCString(text: CString) tstring::TString @public;
+fn toTString(data: ptr[u8], length: usize) tstring::TString @public;
+fn toCString(text: ptr[tstring::TString]) CString @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::codec::base64url;
+
+fn main() s32 @public {
+    var n: usize = base64url::encodedLength(3);
+    if n &gt; 0 {
+        return 0;
+    }
+    return 1;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>encode returns an owned TString; the Into variants write into caller storage and report the count.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Encode outputs own heap storage through TString; release them when done.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

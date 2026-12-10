@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::file v0.3.0 | Thrust</title>
+  <meta name="description" content="File, directory, and metadata operations with explicit results.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/file/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::file | Thrust">
+  <meta property="og:description" content="File, directory, and metadata operations with explicit results.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/file.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/file/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::file | Thrust">
+  <meta name="twitter:description" content="File, directory, and metadata operations with explicit results.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/file.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::file (v0.3.0)</h1>
+      <p>File, directory, and metadata operations with explicit results.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::file module covers files and directories: open options, reads and writes, metadata, directory entries, and buffered copy sizes.</p>
+      <p>Use newOpenOptions to describe the open mode, then work through File and FileResult. Directory and DirectoryEntry expose listing without hiding errors.</p>
+      <p>Sizes READ_BUFFER_SIZE and COPY_BUFFER_SIZE are exposed so callers can reuse the same buffering policy.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/file.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">struct FileError @public;
+struct FileResult [T] @public;
+enum FileErrorKind @public;
+enum FileType @public;
+struct OpenOptions @public;
+struct File @public;
+struct FileMetadata @public;
+struct DirectoryEntry @public;
+struct Directory @public;
+const READ_BUFFER_SIZE: usize @public = 8192;
+const COPY_BUFFER_SIZE: usize @public = 65536;
+const WHENCE_START: s32 @public = 0;
+const WHENCE_CURRENT: s32 @public = 1;
+const WHENCE_END: s32 @public = 2;
+fn newFileError() FileError @public;
+fn newOpenOptions() OpenOptions @public;
+fn newFile() File @public;
+fn newFileMetadata() FileMetadata @public;
+fn newDirectory() Directory @public;
+fn readOptions() OpenOptions @public;
+fn writeOptions() OpenOptions @public;
+fn appendOptions() OpenOptions @public;
+fn readWriteOptions() OpenOptions @public;
+fn dropFile(file: ptr[File]) void @public @deallocator;
+fn dropDirectory(directory: ptr[Directory]) void @public @deallocator;
+fn dropDirectoryEntry(entry: ptr[DirectoryEntry]) void @public;
+fn dropDirectoryEntries(entries: ptr[vec::Vector[DirectoryEntry]]) void @public;
+fn nextDirectoryEntry(directory: ptr[Directory]) FileResult[optional::Optional[DirectoryEntry]] @public;
+fn readSymlink(pathValue: CString) FileResult[path::Path] @public;
+fn canonicalize(pathValue: CString) FileResult[path::Path] @public;
+fn copyDirectoryAll(pathValue: CString, newPath: CString) FileResult[u64] @public;
+fn setModifiedTime(pathValue: CString, seconds: s64) FileResult[bool] @public;
+fn absolute(pathValue: CString) FileResult[path::Path] @public;
+fn copyFile(pathValue: CString, newPath: CString) FileResult[u64] @public;
+fn openDirectory(pathValue: CString) FileResult[Directory] @public;
+fn setReadonly(pathValue: CString, readonly: bool) FileResult[bool] @public;
+fn removeDirectoryAll(pathValue: CString) FileResult[bool] @public;
+fn currentDirectory() FileResult[path::Path] @public;
+fn createSymlink(target: CString, linkPath: CString) FileResult[bool] @public;
+fn kindFromErrno(code: s32) u32 @public;
+fn readDirectory(pathValue: CString) FileResult[vec::Vector[DirectoryEntry]] @public;
+fn rename(pathValue: CString, newPath: CString) FileResult[bool] @public;
+fn readAllBytes(pathValue: CString) FileResult[vec::Vector[u8]] @public;
+fn errorTypeFromWin32(code: s32) u32 @public;
+fn removeLink(pathValue: CString) FileResult[bool] @public;
+fn syncFile(file: ptr[File], error: ptr[FileError]) bool @public;
+fn createDirectoryAll(pathValue: CString) FileResult[bool] @public;
+fn truncateFile(file: ptr[File], size: u64, error: ptr[FileError]) bool @public;
+fn createDirectory(pathValue: CString) FileResult[bool] @public;
+fn removeDirectory(pathValue: CString) FileResult[bool] @public;
+fn removeFile(pathValue: CString) FileResult[bool] @public;
+fn setCurrentDirectory(pathValue: CString) FileResult[bool] @public;
+fn closeDirectory(directory: ptr[Directory]) bool @public;
+fn readAll(pathValue: CString) FileResult[tstring::TString] @public;
+fn tellFile(file: ptr[File], position: ptr[s64], error: ptr[FileError]) bool @public;
+fn open(pathValue: CString, options: OpenOptions) FileResult[File] @public;
+fn errnoError() FileError @public;
+fn readFile(file: ptr[File], buffer: ptr, length: usize, error: ptr[FileError]) usize @public;
+fn seekFile(file: ptr[File], offset: s64, whence: s32, error: ptr[FileError]) bool @public;
+fn win32Error() FileError @public;
+fn writeFile(file: ptr[File], buffer: ptr, length: usize, error: ptr[FileError]) usize @public;
+fn closeFile(file: ptr[File]) bool @public;
+fn metadata(pathValue: CString) FileResult[FileMetadata] @public;
+fn symlinkMetadata(pathValue: CString) FileResult[FileMetadata] @public;
+fn flushFile(file: ptr[File], error: ptr[FileError]) bool @public;
+fn isDirectory(pathValue: CString) bool @public;
+fn isFile(pathValue: CString) bool @public;
+fn isSymlink(pathValue: CString) bool @public;
+fn fileFailure [T] (value: T, error: FileError) FileResult[T] @public;
+fn fileSuccess [T] (value: T) FileResult[T] @public;
+fn appendAllText(pathValue: CString, text: ptr[tstring::TString]) FileResult[usize] @public;
+fn clearFileError(error: ptr[FileError]) void @public;
+fn exists(pathValue: CString) bool @public;
+fn setFileError(error: ptr[FileError], kind: u32, code: s32) void @public;
+fn writeAll(pathValue: CString, text: ptr[tstring::TString]) FileResult[usize] @public;
+fn absolutePath(value: ptr[path::Path]) FileResult[path::Path] @public;
+fn appendAllBytes(pathValue: CString, data: ptr, length: usize) FileResult[usize] @public;
+fn appendAllBytesPath(value: ptr[path::Path], data: ptr, length: usize) FileResult[usize] @public;
+fn appendAllTextPath(value: ptr[path::Path], text: ptr[tstring::TString]) FileResult[usize] @public;
+fn canonicalizePath(value: ptr[path::Path]) FileResult[path::Path] @public;
+fn copyDirectoryAllPath(value: ptr[path::Path], newValue: ptr[path::Path]) FileResult[u64] @public;
+fn copyFilePath(value: ptr[path::Path], newValue: ptr[path::Path]) FileResult[u64] @public;
+fn createDirectoryAllPath(value: ptr[path::Path]) FileResult[bool] @public;
+fn createDirectoryPath(value: ptr[path::Path]) FileResult[bool] @public;
+fn isOpen(file: ptr[File]) bool @public;
+fn metadataIsDirectory(metadata: ptr[FileMetadata]) bool @public;
+fn metadataIsFile(metadata: ptr[FileMetadata]) bool @public;
+fn metadataIsSymlink(metadata: ptr[FileMetadata]) bool @public;
+fn metadataPath(value: ptr[path::Path]) FileResult[FileMetadata] @public;
+fn openDirectoryPath(value: ptr[path::Path]) FileResult[Directory] @public;
+fn openPath(value: ptr[path::Path], options: OpenOptions) FileResult[File] @public;
+fn readAllBytesPath(value: ptr[path::Path]) FileResult[vec::Vector[u8]] @public;
+fn readAllToPath(value: ptr[path::Path]) FileResult[tstring::TString] @public;
+fn readDirectoryPath(value: ptr[path::Path]) FileResult[vec::Vector[DirectoryEntry]] @public;
+fn removeDirectoryAllPath(value: ptr[path::Path]) FileResult[bool] @public;
+fn removeDirectoryPath(value: ptr[path::Path]) FileResult[bool] @public;
+fn removeFilePath(value: ptr[path::Path]) FileResult[bool] @public;
+fn removeLinkPath(value: ptr[path::Path]) FileResult[bool] @public;
+fn renamePath(value: ptr[path::Path], newValue: ptr[path::Path]) FileResult[bool] @public;
+fn seekCurrent(file: ptr[File], offset: s64, error: ptr[FileError]) bool @public;
+fn seekEnd(file: ptr[File], offset: s64, error: ptr[FileError]) bool @public;
+fn seekStart(file: ptr[File], error: ptr[FileError]) bool @public;
+fn setCurrentDirectoryPath(value: ptr[path::Path]) FileResult[bool] @public;
+fn setModifiedTimePath(value: ptr[path::Path], seconds: s64) FileResult[bool] @public;
+fn setReadonlyPath(value: ptr[path::Path], readonly: bool) FileResult[bool] @public;
+fn symlinkMetadataPath(value: ptr[path::Path]) FileResult[FileMetadata] @public;
+fn writeAllBytes(pathValue: CString, data: ptr, length: usize) FileResult[usize] @public;
+fn writeAllBytesPath(value: ptr[path::Path], data: ptr, length: usize) FileResult[usize] @public;
+fn writeAllToPath(value: ptr[path::Path], text: ptr[tstring::TString]) FileResult[usize] @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::file;
+
+fn openDefaults() file::OpenOptions @public {
+    return file::newOpenOptions();
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Open and I/O calls report through FileError and FileResult; callers branch on the result instead of assuming success.</p>
+      <p>WHENCE_START, WHENCE_CURRENT, and WHENCE_END select the seek base.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>File handles own OS resources; release them on every path.</li>
+        <li>Check FileError before using data from a FileResult.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

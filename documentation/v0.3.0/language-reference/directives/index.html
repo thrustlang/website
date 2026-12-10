@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Directives v0.3.0 | Thrust</title>
+  <meta name="description" content="Compiler options that apply to the file that declares them.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/language-reference/directives/">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>Directives (v0.3.0)</h1>
+      <p>Compiler options that apply to the file that declares them.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>A directive applies a compiler option to the file that declares it. It sits at the top level and takes a null-terminated string in command-line form.</p>
+      <p>This keeps one file&#x27;s optimization, emission, or warning settings next to the code that needs them.</p>
+      <p>Only options that can apply to a single source file are accepted. Global-only options are rejected.</p>
+      <p class="muted">Primary source: <code>syntax/modules/directives.md</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Syntax Signatures</h2>
+      <pre class="code-thrust"><code class="language-thrust">directive &quot;--disable-warnings=W0001&quot;;
+directive &quot;-opt=O3&quot;;
+directive &quot;-emit=llvm-ir&quot;;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Supported Flags</h2>
+      <p>The accepted set covers optimization, debugging, emission, sanitizers, warnings, and name obscuration for one file.</p>
+      <ul>
+        <li>-opt, -reloc-model, -code-model, -dbg, -dbg-for-inlining, -dbg-for-profiling, -dbg-dwarf-version, -stop-at, -emit, -print</li>
+        <li>--stack-protector, --symbol-linkage-strategy, --denormal-floating-point-behavior, --denormal-floating-point-32-bits-behavior</li>
+        <li>--sanitizer, --no-sanitize, --disable-all-sanitizers, --disable-frame-pointer, --disable-uwtable</li>
+        <li>--disable-direct-access-external-data, --disable-rtlib-got, --disable-safe-trapping-math, --disable-safe-math</li>
+        <li>--disable-default-optimizations, --opt-passes, --modificator-opt-passes, --disable-warnings, --disable-all-warnings</li>
+        <li>--no-obfuscate-archive-names, --no-obfuscate-ir</li>
+      </ul>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Example</h2>
+      <pre class="code-thrust"><code class="language-thrust">directive &quot;--disable-warnings=W0001&quot;;
+directive &quot;-opt=O3&quot;;
+
+fn main() s32 @public {
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The string starts with &#x27;-&#x27;. Options that take a value accept &#x27;=&#x27; or &#x27;:&#x27; as the separator.</p>
+      <p>The setting applies to the declaring file, not to files it imports.</p>
+      <p>A directive is a top-level declaration and sits alongside imports and functions.</p>
+      <h3>Best Practices</h3>
+      <ul>
+        <li>Keep directives close to the code that needs them.</li>
+        <li>Prefer build flags when every file shares the same setting.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/language-reference/index.html">Back to language reference</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

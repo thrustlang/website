@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::env v0.3.0 | Thrust</title>
+  <meta name="description" content="Process arguments, environment variables, and common system paths.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/env/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::env | Thrust">
+  <meta property="og:description" content="Process arguments, environment variables, and common system paths.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/env.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/env/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::env | Thrust">
+  <meta name="twitter:description" content="Process arguments, environment variables, and common system paths.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/env.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::env (v0.3.0)</h1>
+      <p>Process arguments, environment variables, and common system paths.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::env reads command-line arguments and environment variables, and returns common platform directories such as the home and temporary directories.</p>
+      <p>hasArgument and argument inspect positional arguments. getVariable returns an environment variable, while argumentAsS32 and getVariableAsTString return converted or owned values.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/env.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const hasTemporaryDirectoryStorage: bool @public = false;
+const hasHomeDirectoryStorage: bool @public = false;
+fn arguments(argc: s32, argv: ptr[array[char]]) vec::Vector[tstring::TString] @public;
+fn setVariable(name: CString, value: CString, overwrite: bool) s32 @public;
+fn argument(argc: s32, argv: ptr[array[char]], index: s32) CString @public;
+fn hasArgument(argc: s32, index: s32) bool @public;
+fn argumentAsTString(argc: s32, argv: ptr[array[char]], index: s32) tstring::TString @public;
+fn argumentAsS32(argc: s32, argv: ptr[array[char]], index: s32) s32 @public;
+fn argumentAsS64(argc: s32, argv: ptr[array[char]], index: s32) s64 @public;
+fn argumentAsU32(argc: s32, argv: ptr[array[char]], index: s32) u32 @public;
+fn argumentAsU64(argc: s32, argv: ptr[array[char]], index: s32) u64 @public;
+fn argumentAsF64(argc: s32, argv: ptr[array[char]], index: s32) f64 @public;
+fn getVariable(name: CString) CString @public;
+fn getVariableAsTString(name: CString) tstring::TString @public;
+fn hasVariable(name: CString) bool @public;
+fn unsetVariable(name: CString) s32 @public;
+fn clearVariables() s32 @public;
+fn homeDirectory() CString @public;
+fn temporaryDirectory() CString @public;
+fn userName() CString @public;
+fn hostName() CString @public;
+fn currentDirectory() CString @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::env;
+import std::io;
+
+// Check whether a required environment variable is set.
+fn main() s32 @public {
+    if env::hasVariable(&quot;PATH&quot;) {
+        io::print(&quot;PATH is configured\n&quot;);
+    }
+
+    return 0;
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::env;
+import std::io;
+
+// Store a session variable and confirm it is visible.
+fn main() s32 @public {
+    env::setVariable(&quot;THRUST_DOC_TEST&quot;, &quot;hello&quot;, true);
+
+    if env::hasVariable(&quot;THRUST_DOC_TEST&quot;) {
+        io::print(&quot;variable stored\n&quot;);
+    }
+
+    env::unsetVariable(&quot;THRUST_DOC_TEST&quot;);
+
+    return 0;
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::env;
+import std::io;
+
+// Resolve the user&#x27;s home directory.
+fn main() s32 @public {
+    var home := env::homeDirectory();
+
+    if (home as ptr[char]) != nullptr {
+        io::print(&quot;home is set\n&quot;);
+    }
+
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Use hasArgument before indexing the command line. getVariableAsTString returns an owned TString; getVariable returns the raw value.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>getVariable returns a CString. Test presence with hasVariable, or cast to ptr[char] before comparing with nullptr.</li>
+        <li>Argument indexes start at zero.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

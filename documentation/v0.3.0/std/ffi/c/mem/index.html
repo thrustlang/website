@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c::mem v0.3.0 | Thrust</title>
+  <meta name="description" content="Raw C declarations for allocation and memory operations.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/ffi/c/mem/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c::mem | Thrust">
+  <meta property="og:description" content="Raw C declarations for allocation and memory operations.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/ffi-c-mem.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/ffi/c/mem/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c::mem | Thrust">
+  <meta name="twitter:description" content="Raw C declarations for allocation and memory operations.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/ffi-c-mem.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c::mem (v0.3.0)</h1>
+      <p>Raw C declarations for allocation and memory operations.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::ffi::c::mem declares the C allocation and memory functions. It covers malloc, calloc, realloc, free, the mem* operations, and the mmap family with its constants and flags.</p>
+      <p>Application code normally uses std::mem. Use this module when a raw C symbol or mapping flag is required.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/ffi/c/mem.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const c_PROT_READ: s32 @public = 0x1;
+const c_PROT_WRITE: s32 @public = 0x2;
+const c_PROT_EXEC: s32 @public = 0x4;
+const c_PROT_NONE: s32 @public = 0x0;
+const c_PROT_GROWSDOWN: s32 @public = 0x01000000;
+const c_PROT_GROWSUP: s32 @public = 0x02000000;
+const c_MAP_SHARED: s32 @public = 0x01;
+const c_MAP_PRIVATE: s32 @public = 0x02;
+const c_MAP_SHARED_VALIDATE: s32 @public = 0x03;
+const c_MAP_TYPE: s32 @public = 0x0f;
+const c_MAP_FIXED: s32 @public = 0x10;
+const c_MAP_ANONYMOUS: s32 @public = 0x20;
+const c_MAP_ANON: s32 @public = 0x20;
+const c_MAP_GROWSDOWN: s32 @public = 0x00100;
+const c_MAP_DENYWRITE: s32 @public = 0x00800;
+const c_MAP_EXECUTABLE: s32 @public = 0x01000;
+const c_MAP_LOCKED: s32 @public = 0x02000;
+const c_MAP_NORESERVE: s32 @public = 0x04000;
+const c_MAP_POPULATE: s32 @public = 0x08000;
+const c_MAP_NONBLOCK: s32 @public = 0x10000;
+const c_MAP_STACK: s32 @public = 0x20000;
+const c_MAP_HUGETLB: s32 @public = 0x40000;
+const c_MAP_SYNC: s32 @public = 0x80000;
+const c_MAP_FIXED_NOREPLACE: s32 @public = 0x100000;
+const c_MS_ASYNC: s32 @public = 1;
+const c_MS_INVALIDATE: s32 @public = 2;
+const c_MS_SYNC: s32 @public = 4;
+const c_MADV_NORMAL: s32 @public = 0;
+const c_MADV_RANDOM: s32 @public = 1;
+const c_MADV_SEQUENTIAL: s32 @public = 2;
+const c_MADV_WILLNEED: s32 @public = 3;
+const c_MADV_DONTNEED: s32 @public = 4;
+const c_MADV_FREE: s32 @public = 8;
+const c_MADV_REMOVE: s32 @public = 9;
+const c_MADV_DONTFORK: s32 @public = 10;
+const c_MADV_DOFORK: s32 @public = 11;
+const c_MADV_MERGEABLE: s32 @public = 12;
+const c_MADV_UNMERGEABLE: s32 @public = 13;
+const c_MADV_HUGEPAGE: s32 @public = 14;
+const c_MADV_NOHUGEPAGE: s32 @public = 15;
+const c_MADV_DONTDUMP: s32 @public = 16;
+const c_MADV_DODUMP: s32 @public = 17;
+const c_MADV_WIPEONFORK: s32 @public = 18;
+const c_MADV_KEEPONFORK: s32 @public = 19;
+const c_MADV_COLD: s32 @public = 20;
+const c_MADV_PAGEOUT: s32 @public = 21;
+const c_MADV_POPULATE_READ: s32 @public = 22;
+const c_MADV_POPULATE_WRITE: s32 @public = 23;
+const c_MADV_DONTNEED_LOCKED: s32 @public = 24;
+const c_MADV_HWPOISON: s32 @public = 100;
+const c_MCL_CURRENT: s32 @public = 1;
+const c_MCL_FUTURE: s32 @public = 2;
+const c_MCL_ONFAULT: s32 @public = 4;
+const c_M_MXFAST: s32 @public = 1;
+const c_M_TRIM_THRESHOLD: s32 @public = -1;
+const c_M_TOP_PAD: s32 @public = -2;
+const c_M_MMAP_THRESHOLD: s32 @public = -3;
+const c_M_MMAP_MAX: s32 @public = -4;
+const c_M_CHECK_ACTION: s32 @public = -5;
+const c_M_PERTURB: s32 @public = -6;
+const c_M_ARENA_TEST: s32 @public = -7;
+const c_M_ARENA_MAX: s32 @public = -8;
+fn malloc(size: usize) ptr @public @extern(&quot;malloc&quot;) @convention(&quot;C&quot;);
+fn calloc(count: usize, size: usize) ptr @public @extern(&quot;calloc&quot;) @convention(&quot;C&quot;);
+fn realloc(block: ptr, size: usize) ptr @public @extern(&quot;realloc&quot;) @convention(&quot;C&quot;);
+fn free(block: ptr) void @public @extern(&quot;free&quot;) @convention(&quot;C&quot;);
+fn alignedAlloc(alignment: usize, size: usize) ptr @public @extern(&quot;aligned_alloc&quot;) @convention(&quot;C&quot;);
+fn posixMemalign(result: ptr[ptr], alignment: usize, size: usize) s32 @public @extern(&quot;posix_memalign&quot;) @convention(&quot;C&quot;);
+fn valloc(size: usize) ptr @public @extern(&quot;valloc&quot;) @convention(&quot;C&quot;);
+fn memalign(alignment: usize, size: usize) ptr @public @extern(&quot;memalign&quot;) @convention(&quot;C&quot;);
+fn reallocarray(block: ptr, count: usize, size: usize) ptr @public @extern(&quot;reallocarray&quot;) @convention(&quot;C&quot;);
+fn mallocUsableSize(block: ptr) usize @public @extern(&quot;malloc_usable_size&quot;) @convention(&quot;C&quot;);
+fn mallopt(parameter: s32, value: s32) s32 @public @extern(&quot;mallopt&quot;) @convention(&quot;C&quot;);
+fn mmap(base_addr: ptr, length: usize, prot: s32, flags: s32, fd: s32, offset: s64) ptr @public @extern(&quot;mmap&quot;) @convention(&quot;C&quot;);
+fn munmap(base_addr: ptr, length: usize) s32 @public @extern(&quot;munmap&quot;) @convention(&quot;C&quot;);
+fn mprotect(base_addr: ptr, length: usize, prot: s32) s32 @public @extern(&quot;mprotect&quot;) @convention(&quot;C&quot;);
+fn msync(base_addr: ptr, length: usize, flags: s32) s32 @public @extern(&quot;msync&quot;) @convention(&quot;C&quot;);
+fn madvise(base_addr: ptr, length: usize, advice: s32) s32 @public @extern(&quot;madvise&quot;) @convention(&quot;C&quot;);
+fn posixMadvise(base_addr: ptr, length: usize, advice: s32) s32 @public @extern(&quot;posix_madvise&quot;) @convention(&quot;C&quot;);
+fn mlock(base_addr: ptr, length: usize) s32 @public @extern(&quot;mlock&quot;) @convention(&quot;C&quot;);
+fn munlock(base_addr: ptr, length: usize) s32 @public @extern(&quot;munlock&quot;) @convention(&quot;C&quot;);
+fn mlockall(flags: s32) s32 @public @extern(&quot;mlockall&quot;) @convention(&quot;C&quot;);
+fn munlockall() s32 @public @extern(&quot;munlockall&quot;) @convention(&quot;C&quot;);
+fn mincore(base_addr: ptr, length: usize, vec: ptr[u8]) s32 @public @extern(&quot;mincore&quot;) @convention(&quot;C&quot;);
+fn mremap(old_addr: ptr, old_size: usize, new_size: usize, flags: s32) ptr @public @extern(&quot;mremap&quot;) @convention(&quot;C&quot;);
+fn brk(base_addr: ptr) s32 @public @extern(&quot;brk&quot;) @convention(&quot;C&quot;);
+fn sbrk(delta: ssize) ptr @public @extern(&quot;sbrk&quot;) @convention(&quot;C&quot;);
+fn getpagesize() s32 @public @extern(&quot;getpagesize&quot;) @convention(&quot;C&quot;);
+fn sysconf(name: s32) s64 @public @extern(&quot;sysconf&quot;) @convention(&quot;C&quot;);
+fn cMemcpy(dest: ptr, src: ptr, size: usize) ptr @public @extern(&quot;memcpy&quot;) @convention(&quot;C&quot;);
+fn cMemmove(dest: ptr, src: ptr, size: usize) ptr @public @extern(&quot;memmove&quot;) @convention(&quot;C&quot;);
+fn cMemccpy(dest: ptr, src: ptr, value: s32, size: usize) ptr @public @extern(&quot;memccpy&quot;) @convention(&quot;C&quot;);
+fn cMemset(dest: ptr, value: s32, size: usize) ptr @public @extern(&quot;memset&quot;) @convention(&quot;C&quot;);
+fn cMemsetExplicit(dest: ptr, value: s32, size: usize) ptr @public @extern(&quot;memset_explicit&quot;) @convention(&quot;C&quot;);
+fn cMemcmp(left: ptr, right: ptr, size: usize) s32 @public @extern(&quot;memcmp&quot;) @convention(&quot;C&quot;);
+fn cMemchr(buffer: ptr, value: s32, size: usize) ptr @public @extern(&quot;memchr&quot;) @convention(&quot;C&quot;);
+fn cMemrchr(buffer: ptr, value: s32, size: usize) ptr @public @extern(&quot;memrchr&quot;) @convention(&quot;C&quot;);
+fn cMemmem(haystack: ptr, haystack_len: usize, needle: ptr, needle_len: usize) ptr @public @extern(&quot;memmem&quot;) @convention(&quot;C&quot;);
+fn cMempcpy(dest: ptr, src: ptr, size: usize) ptr @public @extern(&quot;mempcpy&quot;) @convention(&quot;C&quot;);
+fn cMemfrob(buffer: ptr, size: usize) ptr @public @extern(&quot;memfrob&quot;) @convention(&quot;C&quot;);</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::mem as c;
+
+// Wrap raw allocation so callers have one place to check for nullptr.
+fn allocateScratch(size: usize) ptr @public {
+    var block: ptr = c::calloc(1, size);
+
+    if block == nullptr {
+        return nullptr;
+    }
+
+    return block;
+}
+
+fn releaseScratch(block: ptr) void @public {
+    if block != nullptr {
+        c::free(block);
+    }
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::mem as c;
+
+// Fill a scratch buffer before handing it to lower-level code.
+fn clearBuffer(buffer: ptr, length: usize) ptr @public {
+    return c::cMemset(buffer, 0, length);
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Check allocation results for nullptr before use.</p>
+      <p>memcpy requires separate byte ranges. Use memmove when the source and destination can touch the same bytes.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Every successful allocation needs a matching free.</li>
+        <li>Mapping constants follow the platform headers.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

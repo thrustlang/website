@@ -61,8 +61,8 @@
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
       <pre class="code-thrust"><code class="language-thrust">const INITIAL_CAPACITY: usize @public = 4;
-struct Vector [T] @public {
-struct VectorIterator [T] @public {
+struct Vector [T] @public;
+struct VectorIterator [T] @public;
 fn newVector [T] () Vector[T] @public;
 fn withCapacity [T] (capacity: usize) Vector[T] @public;
 fn dropVector [T] (vector: ptr[Vector[T]]) void @public @deallocator;
@@ -171,6 +171,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.2/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::cryptography::sha256 v0.3.0 | Thrust</title>
+  <meta name="description" content="Incremental SHA256 context with explicit drop.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/cryptography/sha256/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::cryptography::sha256 | Thrust">
+  <meta property="og:description" content="Incremental SHA256 context with explicit drop.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/cryptography-sha256.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/cryptography/sha256/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::cryptography::sha256 | Thrust">
+  <meta name="twitter:description" content="Incremental SHA256 context with explicit drop.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/cryptography-sha256.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::cryptography::sha256 (v0.3.0)</h1>
+      <p>Incremental SHA256 context with explicit drop.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::cryptography::sha256 module provides an incremental SHA256 context. Create it with newSha256, feed blocks, then finish into a caller digest buffer.</p>
+      <p>DIGEST_SIZE and BLOCK_SIZE are exposed so callers can size buffers without guessing.</p>
+      <p>The context owns internal state until dropped.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/cryptography/sha256.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const DIGEST_SIZE: usize @public = 32;
+const BLOCK_SIZE: usize @public = 64;
+struct Sha256 @public;
+fn newSha256() Sha256 @public;
+fn dropSha256(context: ptr[Sha256]) void @public @deallocator;
+fn finish(context: ptr[Sha256], digest: ptr[u8]) void @public;
+fn update(context: ptr[Sha256], data: ptr[u8], length: usize) void @public;
+fn reset(context: ptr[Sha256]) void @public;
+fn digestInto(data: ptr[u8], length: usize, digest: ptr[u8]) void @public;
+fn digest(data: ptr[u8], length: usize) array[u8; 32] @public;
+fn init(context: ptr[Sha256]) void @public;
+fn digestCStringInto(text: CString, digest: ptr[u8]) void @public;
+fn digestCString(text: CString) array[u8; 32] @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::cryptography::sha256;
+
+fn main() s32 @public {
+    var c := sha256::newSha256();
+    sha256::dropSha256(ref c);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>finish writes DIGEST_SIZE bytes; the digest buffer must already have that capacity.</p>
+      <p>dropSha256 is marked as a deallocator.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>SHA256 contexts own internal state; call dropSha256 on every live context.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

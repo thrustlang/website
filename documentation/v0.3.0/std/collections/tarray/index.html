@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::collections::tarray v0.3.0 | Thrust</title>
+  <meta name="description" content="Fixed-capacity trusted array with explicit drops.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/collections/tarray/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::collections::tarray | Thrust">
+  <meta property="og:description" content="Fixed-capacity trusted array with explicit drops.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/collections-tarray.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/collections/tarray/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::collections::tarray | Thrust">
+  <meta name="twitter:description" content="Fixed-capacity trusted array with explicit drops.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/collections-tarray.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::collections::tarray (v0.3.0)</h1>
+      <p>Fixed-capacity trusted array with explicit drops.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::collections::tarray module provides TArray, a contiguous array with explicit lifetime management. It is the bridge between fixed buffers and resizable vectors.</p>
+      <p>Use newTArray for an empty value, fromPointer or fromFixedArray to wrap existing storage, and dropTArray when the value is no longer needed.</p>
+      <p>Iteration uses TArrayIterator; filter and copyTArray preserve ownership rules.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/collections/tarray.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">struct TArray [T] @public;
+struct TArrayIterator [T] @public;
+fn newTArray [T] () TArray[T] @public;
+fn fromPointer [T] (data: ptr[T], length: usize) TArray[T] @public;
+fn fromFixedArray [T] (data: ptr[T], length: usize) TArray[T] @public;
+fn dropTArray [T] (value: ptr[TArray[T]]) void @public @deallocator;
+fn copyTArray [T] (value: ptr[TArray[T]]) TArray[T] @public;
+fn filter [T] (value: ptr[TArray[T]], predicate: Fn[T] -&gt; bool) TArray[T] @public;
+fn map [T, U] (value: ptr[TArray[T]], mapper: Fn[T] -&gt; U) TArray[U] @public;
+fn forEach [T] (value: ptr[TArray[T]], action: Fn[const ptr[T], ptr, usize] -&gt; void) void @public @arbitraryArgs;
+fn next [T] (iterator: ptr[TArrayIterator[T]]) optional::Optional[T] @public;
+fn iter [T] (value: ptr[TArray[T]]) TArrayIterator[T] @public;
+fn getDataPointer [T] (value: ptr[TArray[T]]) const ptr[T] @public;
+fn at [T] (value: ptr[TArray[T]], index: usize) T @public;
+fn get [T] (value: ptr[TArray[T]], index: usize) T @public;
+fn front [T] (value: ptr[TArray[T]]) T @public;
+fn back [T] (value: ptr[TArray[T]]) T @public;
+fn isEmpty [T] (value: ptr[TArray[T]]) bool @public;
+fn getLength [T] (value: ptr[TArray[T]]) usize @public;
+fn len [T] (value: ptr[TArray[T]]) usize @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::collections::tarray;
+
+fn main() s32 @public {
+    var a := tarray::newTArray[s32]();
+    tarray::dropTArray[s32](ref a);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>TArray owns heap memory once created with capacity; copyTArray duplicates it.</p>
+      <p>dropTArray is marked as a deallocator.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>TArray owns heap storage; call dropTArray for every live value.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

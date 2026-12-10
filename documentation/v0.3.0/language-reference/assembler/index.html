@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inline Assembler v0.3.0 | Thrust</title>
+  <meta name="description" content="Assembler functions, assembler values, and global assembler with raw #asm blocks (unstable).">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/language-reference/assembler/">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>Inline Assembler (v0.3.0)</h1>
+      <p>Assembler functions, assembler values, and global assembler with raw #asm blocks (unstable).</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>Assembler functions are written entirely in inline assembler for Intel or AT&amp;T x86_64 syntax.</p>
+      <p>The feature is unstable. It runs only with -mode unstable, and stable mode reports E0001.</p>
+      <p>An assembler function declares parameter types and a return type, then supplies one raw #asm{...} block. Assembler values use the same block form as expressions, and global_asm emits module-level assembler.</p>
+      <p class="muted">Primary source: <code>syntax/assembler/</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Syntax Signatures</h2>
+      <pre class="code-thrust"><code class="language-thrust">asm fn add(s32, s32) s32 @public @asmSyntax(&quot;Intel&quot;) #asm{
+    mov $0, $1,
+    add $0, $2
+}
+
+asm (s32, s32) s32 #asm{
+    mov $0, $1,
+    add $0, $2
+} (left, right)
+
+global_asm #asm{
+    .globl symbol,
+    symbol:
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Related Attributes</h2>
+      <p>Assembler constructs use these unstable attributes.</p>
+      <ul>
+        <li>@asmSyntax(&quot;Intel&quot; | &quot;AT&amp;T&quot;) selects the inline assembler syntax.</li>
+        <li>@asmAlignStack aligns the stack for an assembler block.</li>
+        <li>@asmThrowErrors lets assembler errors propagate.</li>
+        <li>@asmSideEffects tells the backend the assembler block has side effects.</li>
+      </ul>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>LLVM Inline Assembler</h2>
+      <p>The assembler text follows the LLVM inline assembler format.</p>
+      <ul>
+        <li>See the LLVM language reference for constraint and template syntax.</li>
+        <li>Assembler values accept attributes after the return type; arguments follow the #asm{...} block.</li>
+      </ul>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Example</h2>
+      <pre class="code-thrust"><code class="language-thrust">asm fn add(s32, s32) s32 @public @asmSyntax(&quot;Intel&quot;) #asm{
+    mov $0, $1,
+    add $0, $2
+}
+
+fn main() s32 @public {
+    return add(20, 22);
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">fn main() s32 @public {
+    var left: s32 = 20;
+    var right: s32 = 22;
+
+    var result: s32 = asm (s32, s32) s32 #asm{
+        mov $0, $1,
+        add $0, $2
+    } (left, right);
+
+    return result;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The raw block holds one instruction per line. The lexer removes a trailing comma at the end of an instruction, keeps commas between operands, and accepts an optional trailing comma on the last instruction.</p>
+      <p>Operand placeholders follow constraint order. $0 is the return value when the return type is not void; parameters start at $1. For void returns, parameters start at $0.</p>
+      <p>The compiler infers constraints from the signature: =r for a non-void integer return, =x for floating point, r for integer parameters, x for floating-point parameters. A trailing ret or retq is ignored because the compiler emits the return.</p>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/language-reference/index.html">Back to language reference</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

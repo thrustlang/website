@@ -60,8 +60,8 @@
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
       <pre class="code-thrust"><code class="language-thrust">const HASHSET_INITIAL_CAPACITY: usize @public = 8;
-struct HashSetEntry @public {
-struct HashSet [K] @public {
+struct HashSetEntry @public;
+struct HashSet [K] @public;
 fn newHashSet [K] () HashSet[K] @public;
 fn withCapacity [K] (capacity: usize) HashSet[K] @public;
 fn dropHashSet [K] (set: ptr[HashSet[K]]) void @public @deallocator;
@@ -151,6 +151,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.2/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

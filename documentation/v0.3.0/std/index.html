@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>v0.3.0 Standard Library | Thrust</title>
+  <meta name="description" content="Standard library module index.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>Standard Library (v0.3.0)</h1>
+      <p>Standard modules and public APIs for this version.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-search" data-docs-search>
+      <h2>Search Documentation</h2>
+      <p class="muted">Search the standard library, language reference, and compiler command line reference for this version.</p>
+      <label class="docs-search-label" for="docs-search-input">Query</label>
+      <input id="docs-search-input" class="docs-search-input" type="search" placeholder="Try vector, deref, @extern, sizeOf, -emit..." data-docs-search-input>
+      <div class="docs-search-meta muted" data-docs-search-meta>Type at least two characters.</div>
+      <div class="docs-search-results" data-docs-search-results></div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <p>The standard library contains the core modules that most Thrust programs use for everyday work: input and output, memory management, math helpers, dynamic arrays, and C bindings. It is intentionally small and explicit, so each module keeps close to the behavior it exposes.</p>
+      <p>These pages describe what each module provides, how its functions are meant to be used, and which parts map directly to C library behavior. Use this section as the starting point when you need reusable building blocks before writing lower-level bindings yourself.</p>
+    </section>
+    <section class="container section panel">
+      <div class="features-grid docs-features-grid">
+      <article class="feature-card">
+        <h3>std::io</h3>
+        <p>Input and output APIs, stream handles, formatted printing, scanning, and file operations.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/io/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::math</h3>
+        <p>Mathematical constants and wrappers around scalar math functions for f64 and f32.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/math/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::mem</h3>
+        <p>Allocation, reallocation, memory copy/move/set helpers, and memory mapping constants.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/mem/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::collections::vector</h3>
+        <p>Generic contiguous dynamic array with capacity growth and index-based operations.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/collections/vector/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::tstring</h3>
+        <p>Owned null-terminated strings with byte operations, UTF-8 validation, and Unicode code point helpers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/tstring/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c</h3>
+        <p>Type aliases, constants, and C ABI signatures used by standard wrappers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::primitives</h3>
+        <p>C primitive type aliases and constants used by the raw bindings.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/primitives/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::io</h3>
+        <p>Raw C declarations for stream input and output.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/io/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::mem</h3>
+        <p>Raw C declarations for allocation and memory operations.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/mem/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::math</h3>
+        <p>Raw C declarations for scalar math functions.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/math/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::optional</h3>
+        <p>Optional value container with presence checks and safe access.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/optional/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::env</h3>
+        <p>Process arguments, environment variables, and common system paths.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/env/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::int</h3>
+        <p>Parsing of signed and unsigned integers from text.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/int/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::float</h3>
+        <p>Parsing of floating-point values from text.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/float/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::random</h3>
+        <p>Random numbers and buffer filling.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/random/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::collections::stack</h3>
+        <p>Last-in first-out container.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/collections/stack/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::collections::queue</h3>
+        <p>First-in first-out container.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/collections/queue/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::collections::vecdeque</h3>
+        <p>Double-ended queue with push and pop on both ends.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/collections/vecdeque/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::collections::hashmap</h3>
+        <p>Hash map from keys to values.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/collections/hashmap/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::collections::hashset</h3>
+        <p>Hash set of keys.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/collections/hashset/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::intrinsics::int</h3>
+        <p>Integer intrinsics: overflow checks, saturation, and bit operations.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/intrinsics/int/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::intrinsics::float</h3>
+        <p>Floating-point intrinsics: abs, min, max, sqrt, fused multiply-add.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/intrinsics/float/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::env</h3>
+        <p>Raw C bindings for environment access.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/env/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::int</h3>
+        <p>Raw C bindings for integer text conversion.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/int/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::float</h3>
+        <p>Raw C bindings for floating-point text conversion.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/float/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::random</h3>
+        <p>Raw C bindings for time and random numbers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/random/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::cstring</h3>
+        <p>Raw C string and byte-range helpers with explicit lengths and capacities.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/cstring/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::debug</h3>
+        <p>Type-generic debug printers and a fatal abort helper.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/debug/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::error</h3>
+        <p>Shared error kind, error value, and result constructors.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/error/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::result</h3>
+        <p>Generic Result container with explicit success flag.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/result/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::file</h3>
+        <p>File, directory, and metadata operations with explicit results.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/file/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::path</h3>
+        <p>Owned path values with join, normalize, and filename helpers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/path/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::process</h3>
+        <p>Child process status, stdio policy, and exit helpers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/process/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::threads</h3>
+        <p>Thread builders, join handles, and typed thread results.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/threads/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::time</h3>
+        <p>Duration, instant, and system-time helpers with explicit units.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/time/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::collections::tarray</h3>
+        <p>Fixed-capacity trusted array with explicit drops.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/collections/tarray/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::codec::base64</h3>
+        <p>Base64 encode and decode over counted buffers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/codec/base64/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::codec::base64url</h3>
+        <p>URL-safe Base64 encode and decode over counted buffers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/codec/base64url/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::codec::hex</h3>
+        <p>Hexadecimal encode and decode over counted buffers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/codec/hex/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::codec::crc32</h3>
+        <p>CRC32 values rendered as hex with decode checks.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/codec/crc32/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::codec::sha256</h3>
+        <p>SHA256 digests rendered as hex or Base64 with decode checks.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/codec/sha256/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::codec::hmac_sha256</h3>
+        <p>HMAC-SHA256 values rendered as hex or Base64URL with decode checks.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/codec/hmac_sha256/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::cryptography::crc32</h3>
+        <p>Raw IEEE CRC32 over counted byte buffers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/cryptography/crc32/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::cryptography::hmac_sha1</h3>
+        <p>HMAC-SHA1 over counted buffers and C strings.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/cryptography/hmac_sha1/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::cryptography::hmac_sha256</h3>
+        <p>HMAC-SHA256 over counted buffers and C strings.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/cryptography/hmac_sha256/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::cryptography::md5</h3>
+        <p>Incremental MD5 context with explicit drop.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/cryptography/md5/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::cryptography::sha1</h3>
+        <p>Incremental SHA1 context with explicit drop.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/cryptography/sha1/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::cryptography::sha256</h3>
+        <p>Incremental SHA256 context with explicit drop.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/cryptography/sha256/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_file</h3>
+        <p>Owned JSON document handle shared by the JSON modules.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_file/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_node</h3>
+        <p>JSON node handle type used across the JSON modules.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_node/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_error</h3>
+        <p>JSON error values with kind, offset, line, and column.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_error/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_number</h3>
+        <p>Strict JSON number parsing and formatting helpers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_number/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_parser</h3>
+        <p>Strict JSON parser producing owned JsonFile documents.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_parser/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_builder</h3>
+        <p>In-place JSON tree mutation over JsonFile handles.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_builder/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_value</h3>
+        <p>Typed JSON node readers returning optionals or child handles.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_value/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_pointer</h3>
+        <p>JSON Pointer lookup and token escaping helpers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_pointer/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_serialization</h3>
+        <p>JSON stringify for files and single nodes.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_serialization/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_string</h3>
+        <p>JSON string escaping, unescaping, and UTF-8 checks.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_string/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::json::json_verify</h3>
+        <p>Predicate checks comparing JSON nodes against expected values.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/json/json_verify/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::net::socket</h3>
+        <p>Socket address creation and handle helpers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/net/socket/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::net::tcp</h3>
+        <p>TCP listener and stream handles with explicit drops.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/net/tcp/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::net::udp</h3>
+        <p>UDP socket handle with bind and explicit drop.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/net/udp/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::net::tls</h3>
+        <p>TLS connections over TCP streams with verify policy.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/net/tls/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::net::httpx</h3>
+        <p>HTTP message builders, URL parsing, and client/server helpers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/net/httpx/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::net::websocket</h3>
+        <p>WebSocket opcodes and frame helpers.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/net/websocket/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::rt::arc</h3>
+        <p>Atomic reference-counted shared ownership.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/rt/arc/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::rt::rc</h3>
+        <p>Single-threaded reference-counted shared ownership.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/rt/rc/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::simd::x86_64</h3>
+        <p>Native x86_64 vector types for explicit SIMD storage.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/simd/x86_64/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::intrinsics::x86_64::simd</h3>
+        <p>x86_64 SIMD intrinsics over native vector types.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/intrinsics/x86_64/simd/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::fs</h3>
+        <p>Raw C fs symbols with platform constants.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/fs/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::net</h3>
+        <p>Raw C net symbols with platform constants.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/net/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::openssl</h3>
+        <p>Raw C openssl symbols with platform constants.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/openssl/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::process</h3>
+        <p>Raw C process symbols with platform constants.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/process/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::threads</h3>
+        <p>Raw C threads symbols with platform constants.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/threads/index.html">Open module</a></p>
+      </article>
+      <article class="feature-card">
+        <h3>std::ffi::c::time</h3>
+        <p>Raw C time symbols with platform constants.</p>
+        <p><a class="btn" href="/documentation/v0.3.0/std/ffi/c/time/index.html">Open module</a></p>
+      </article>
+      </div>
+      <p><a class="btn" href="/documentation/index.html">Back to documentation hub</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

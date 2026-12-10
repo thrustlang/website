@@ -59,7 +59,11 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">fn time(timer: ptr[s64]) s64 @public @extern(&quot;time&quot;) @convention(&quot;C&quot;);
+      <pre class="code-thrust"><code class="language-thrust">fn getentropy(buffer: ptr, length: usize) s32 @public @extern(&quot;getentropy&quot;) @convention(&quot;C&quot;);
+const hasGetEntropy: bool @public = false;
+fn randS(value: ptr[u32]) s32 @public @extern(&quot;rand_s&quot;) @convention(&quot;C&quot;);
+const hasRandS: bool @public = false;
+fn time(timer: ptr[s64]) s64 @public @extern(&quot;time&quot;) @convention(&quot;C&quot;);
 fn clock() s64 @public @extern(&quot;clock&quot;) @convention(&quot;C&quot;);
 fn rand() s32 @public @extern(&quot;rand&quot;) @convention(&quot;C&quot;);
 fn srand(seed: u32) void @public @extern(&quot;srand&quot;) @convention(&quot;C&quot;);</code></pre>

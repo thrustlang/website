@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::net::websocket v0.3.0 | Thrust</title>
+  <meta name="description" content="WebSocket opcodes and frame helpers.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/net/websocket/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::net::websocket | Thrust">
+  <meta property="og:description" content="WebSocket opcodes and frame helpers.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/net-websocket.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/net/websocket/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::net::websocket | Thrust">
+  <meta name="twitter:description" content="WebSocket opcodes and frame helpers.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/net-websocket.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::net::websocket (v0.3.0)</h1>
+      <p>WebSocket opcodes and frame helpers.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::net::websocket module defines WebSocket opcodes such as OPCODE_TEXT, OPCODE_BINARY, OPCODE_PING, and OPCODE_CLOSE.</p>
+      <p>Use the opcode constants when building or parsing frames over an adopted stream.</p>
+      <p>Control and data opcodes share the same framing rules.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/net/websocket.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const OPCODE_CONTINUATION: u8 @public = 0x0;
+const OPCODE_TEXT: u8 @public = 0x1;
+const OPCODE_BINARY: u8 @public = 0x2;
+const OPCODE_CLOSE: u8 @public = 0x8;
+const OPCODE_PING: u8 @public = 0x9;
+const OPCODE_PONG: u8 @public = 0xA;
+struct WebSocket @public;
+struct WebSocketFrame @public;
+struct FrameDecodeResult @public;
+fn newFrameDecodeResult() FrameDecodeResult @public;
+fn newWebSocket(stream: tcp::TcpStream, ssl: ptr, tls: bool, client: bool) WebSocket @public;
+fn dropWebSocket(socket: ptr[WebSocket]) void @public @deallocator;
+fn receiveFrame(socket: ptr[WebSocket]) FrameDecodeResult @public;
+fn decodeFrame(data: ptr[u8], length: usize) FrameDecodeResult @public;
+fn encodeFrame(opcode: u8, fin: bool, payload: ptr[u8], length: usize, masked: bool, mask: u32) tarray::TArray[u8] @public;
+fn connectTls(host: CString, port: u16, caFile: CString) result::Result[WebSocket, error::Error] @public;
+fn acceptTls(stream: tcp::TcpStream, certificate: CString, privateKey: CString) result::Result[WebSocket, error::Error] @public;
+fn acceptKey(key: CString) tstring::TString @public;
+fn connect(host: CString, port: u16) result::Result[WebSocket, error::Error] @public;
+fn sendText(socket: ptr[WebSocket], text: CString) bool @public;
+fn sendBinary(socket: ptr[WebSocket], data: ptr[u8], length: usize) bool @public;
+fn accept(stream: tcp::TcpStream) result::Result[WebSocket, error::Error] @public;
+fn sendPing(socket: ptr[WebSocket], data: ptr[u8], length: usize) bool @public;
+fn sendClose(socket: ptr[WebSocket]) bool @public;
+fn dropDecodedPayload(result: ptr[FrameDecodeResult]) void @public;
+fn decodedFin(result: ptr[FrameDecodeResult]) bool @public;
+fn decodedMasked(result: ptr[FrameDecodeResult]) bool @public;
+fn decodedOpcode(result: ptr[FrameDecodeResult]) u8 @public;
+fn decodedPayload(result: ptr[FrameDecodeResult]) ptr[u8] @public;
+fn decodedPayloadLength(result: ptr[FrameDecodeResult]) usize @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::net::websocket;
+
+fn isControl(op: u8) bool @public {
+    return op == websocket::OPCODE_PING || op == websocket::OPCODE_CLOSE;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Opcodes are plain data; framing validates lengths separately.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

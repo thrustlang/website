@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c::net v0.3.0 | Thrust</title>
+  <meta name="description" content="Raw C net symbols with platform constants.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/ffi/c/net/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c::net | Thrust">
+  <meta property="og:description" content="Raw C net symbols with platform constants.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/ffi-c-net.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/ffi/c/net/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c::net | Thrust">
+  <meta name="twitter:description" content="Raw C net symbols with platform constants.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/ffi-c-net.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c::net (v0.3.0)</h1>
+      <p>Raw C net symbols with platform constants.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::ffi::c::net module exposes the raw C net layer. It mirrors platform structs, constants, and extern functions without wrapping them.</p>
+      <p>Use it when a C symbol is needed directly. Most application code should prefer the safe wrapper module.</p>
+      <p>Availability flags such as has* report whether the symbol exists on the target.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/ffi/c/net.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const AF_INET: s32 @public = 2;
+const SOCK_STREAM: s32 @public = 1;
+const SOCK_DGRAM: s32 @public = 2;
+const IPPROTO_TCP: s32 @public = 6;
+const IPPROTO_UDP: s32 @public = 17;
+const SHUT_RDWR: s32 @public = 2;
+const TCP_NODELAY: s32 @public = 1;
+const SOL_SOCKET: s32 @public = 1;
+const SO_RCVTIMEO: s32 @public = 20;
+const WIN_SO_RCVTIMEO: s32 @public = 0x1006;
+const WIN_SO_SNDTIMEO: s32 @public = 0x1005;
+struct UnixTimeval @public;
+struct WinTimeval @public;
+fn unixSocket(domain: s32, kind: s32, protocol: s32) s32 @public @extern(&quot;socket&quot;) @convention(&quot;C&quot;);
+const hasUnixSocket: bool @public = false;
+fn unixBind(socket: s32, socksocketAddress: ptr, length: u32) s32 @public @extern(&quot;bind&quot;) @convention(&quot;C&quot;);
+const hasUnixBind: bool @public = false;
+fn unixListen(socket: s32, backlog: s32) s32 @public @extern(&quot;listen&quot;) @convention(&quot;C&quot;);
+const hasUnixListen: bool @public = false;
+fn unixAccept(socket: s32, socksocketAddress: ptr, length: ptr[u32]) s32 @public @extern(&quot;accept&quot;) @convention(&quot;C&quot;);
+const hasUnixAccept: bool @public = false;
+fn unixConnect(socket: s32, socksocketAddress: ptr, length: u32) s32 @public @extern(&quot;connect&quot;) @convention(&quot;C&quot;);
+const hasUnixConnect: bool @public = false;
+fn unixSend(socket: s32, buffer: ptr, length: usize, flags: s32) ssize @public @extern(&quot;send&quot;) @convention(&quot;C&quot;);
+const hasUnixSend: bool @public = false;
+fn unixRecv(socket: s32, buffer: ptr, length: usize, flags: s32) ssize @public @extern(&quot;recv&quot;) @convention(&quot;C&quot;);
+const hasUnixRecv: bool @public = false;
+fn unixSendTo(socket: s32, buffer: ptr, length: usize, flags: s32, socksocketAddress: ptr, sockaddrLength: u32) ssize @public @extern(&quot;sendto&quot;) @convention(&quot;C&quot;);
+const hasUnixSendTo: bool @public = false;
+fn unixRecvFrom(socket: s32, buffer: ptr, length: usize, flags: s32, socksocketAddress: ptr, sockaddrLength: ptr[u32]) ssize @public @extern(&quot;recvfrom&quot;) @convention(&quot;C&quot;);
+const hasUnixRecvFrom: bool @public = false;
+fn unixShutdown(socket: s32, how: s32) s32 @public @extern(&quot;shutdown&quot;) @convention(&quot;C&quot;);
+const hasUnixShutdown: bool @public = false;
+fn unixClose(socket: s32) s32 @public @extern(&quot;close&quot;) @convention(&quot;C&quot;);
+const hasUnixClose: bool @public = false;
+fn unixGetSockName(socket: s32, socksocketAddress: ptr, length: ptr[u32]) s32 @public @extern(&quot;getsockname&quot;) @convention(&quot;C&quot;);
+const hasUnixGetSockName: bool @public = false;
+fn unixSetSockOpt(socket: s32, level: s32, name: s32, value: ptr, length: u32) s32 @public @extern(&quot;setsockopt&quot;) @convention(&quot;C&quot;);
+const hasUnixSetSockOpt: bool @public = false;
+fn unixInetPton(family: s32, source: CString, destination: ptr) s32 @public @extern(&quot;inet_pton&quot;) @convention(&quot;C&quot;);
+const hasUnixInetPton: bool @public = false;
+fn winWsaStartup(version: u16, data: ptr) s32 @public @extern(&quot;WSAStartup&quot;) @convention(&quot;C&quot;);
+const hasWinWsaStartup: bool @public = false;
+fn winWsaCleanup() s32 @public @extern(&quot;WSACleanup&quot;) @convention(&quot;C&quot;);
+const hasWinWsaCleanup: bool @public = false;
+fn winGetLastError() s32 @public @extern(&quot;WSAGetLastError&quot;) @convention(&quot;C&quot;);
+const hasWinGetLastError: bool @public = false;
+fn winSocket(domain: s32, kind: s32, protocol: s32) usize @public @extern(&quot;socket&quot;) @convention(&quot;C&quot;);
+const hasWinSocket: bool @public = false;
+fn winBind(socket: usize, socksocketAddress: ptr, length: s32) s32 @public @extern(&quot;bind&quot;) @convention(&quot;C&quot;);
+const hasWinBind: bool @public = false;
+fn winListen(socket: usize, backlog: s32) s32 @public @extern(&quot;listen&quot;) @convention(&quot;C&quot;);
+const hasWinListen: bool @public = false;
+fn winAccept(socket: usize, socksocketAddress: ptr, length: ptr[s32]) usize @public @extern(&quot;accept&quot;) @convention(&quot;C&quot;);
+const hasWinAccept: bool @public = false;
+fn winConnect(socket: usize, socksocketAddress: ptr, length: s32) s32 @public @extern(&quot;connect&quot;) @convention(&quot;C&quot;);
+const hasWinConnect: bool @public = false;
+fn winSend(socket: usize, buffer: ptr, length: s32, flags: s32) s32 @public @extern(&quot;send&quot;) @convention(&quot;C&quot;);
+const hasWinSend: bool @public = false;
+fn winRecv(socket: usize, buffer: ptr, length: s32, flags: s32) s32 @public @extern(&quot;recv&quot;) @convention(&quot;C&quot;);
+const hasWinRecv: bool @public = false;
+fn winSendTo(socket: usize, buffer: ptr, length: s32, flags: s32, socksocketAddress: ptr, sockaddrLength: s32) s32 @public @extern(&quot;sendto&quot;) @convention(&quot;C&quot;);
+const hasWinSendTo: bool @public = false;
+fn winRecvFrom(socket: usize, buffer: ptr, length: s32, flags: s32, socksocketAddress: ptr, sockaddrLength: ptr[s32]) s32 @public @extern(&quot;recvfrom&quot;) @convention(&quot;C&quot;);
+const hasWinRecvFrom: bool @public = false;
+fn winShutdown(socket: usize, how: s32) s32 @public @extern(&quot;shutdown&quot;) @convention(&quot;C&quot;);
+const hasWinShutdown: bool @public = false;
+fn winCloseSocket(socket: usize) s32 @public @extern(&quot;closesocket&quot;) @convention(&quot;C&quot;);
+const hasWinCloseSocket: bool @public = false;
+fn winGetSockName(socket: usize, socksocketAddress: ptr, length: ptr[s32]) s32 @public @extern(&quot;getsockname&quot;) @convention(&quot;C&quot;);
+const hasWinGetSockName: bool @public = false;
+fn winSetSockOpt(socket: usize, level: s32, name: s32, value: ptr, length: s32) s32 @public @extern(&quot;setsockopt&quot;) @convention(&quot;C&quot;);
+const hasWinSetSockOpt: bool @public = false;
+fn winInetPton(family: s32, source: CString, destination: ptr) s32 @public @extern(&quot;InetPtonA&quot;) @convention(&quot;C&quot;);
+const hasWinInetPton: bool @public = false;
+const SO_SNDTIMEO: s32 @public = 21;
+const WIN_SO_ERROR: s32 @public = 0x1007;
+const UNIX_SO_ERROR: s32 @public = 4;
+const UNIX_SO_ERROR: s32 @public = 0x1007;
+const UNIX_O_NONBLOCK: s32 @public = 0x800;
+const UNIX_O_NONBLOCK: s32 @public = 0x4;
+const UNIX_EINPROGRESS: s32 @public = 115;
+const UNIX_EINPROGRESS: s32 @public = 36;
+const F_GETFL: s32 @public = 3;
+const F_SETFL: s32 @public = 4;
+const FIONBIO: s32 @public = 0x8004667E;
+const WSAEWOULDBLOCK: s32 @public = 10035;
+struct UnixAddrInfo @public;
+struct WinAddrInfo @public;
+struct PollFd @public;
+struct WinPollFd @public;
+fn unixGetAddrInfo(node: CString, service: CString, hints: ptr, result: ptr[ptr]) s32 @public @extern(&quot;getaddrinfo&quot;) @convention(&quot;C&quot;);
+const hasUnixGetAddrInfo: bool @public = false;
+fn unixFreeAddrInfo(info: ptr) void @public @extern(&quot;freeaddrinfo&quot;) @convention(&quot;C&quot;);
+const hasUnixFreeAddrInfo: bool @public = false;
+fn unixPoll(fds: ptr, count: usize, timeout: s32) s32 @public @extern(&quot;poll&quot;) @convention(&quot;C&quot;);
+const hasUnixPoll: bool @public = false;
+fn unixFcntl(fd: s32, command: s32, argument: s32) s32 @public @extern(&quot;fcntl&quot;) @convention(&quot;C&quot;);
+const hasUnixFcntl: bool @public = false;
+fn unixGetSockOpt(socket: s32, level: s32, name: s32, value: ptr, length: ptr[u32]) s32 @public @extern(&quot;getsockopt&quot;) @convention(&quot;C&quot;);
+const hasUnixGetSockOpt: bool @public = false;
+fn winGetAddrInfo(node: CString, service: CString, hints: ptr, result: ptr[ptr]) s32 @public @extern(&quot;getaddrinfo&quot;) @convention(&quot;C&quot;);
+const hasWinGetAddrInfo: bool @public = false;
+fn winFreeAddrInfo(info: ptr) void @public @extern(&quot;freeaddrinfo&quot;) @convention(&quot;C&quot;);
+const hasWinFreeAddrInfo: bool @public = false;
+fn winPoll(fds: ptr, count: u32, timeout: s32) s32 @public @extern(&quot;WSAPoll&quot;) @convention(&quot;C&quot;);
+const hasWinPoll: bool @public = false;
+fn winIoctlSocket(socket: usize, command: s32, argument: ptr[u32]) s32 @public @extern(&quot;ioctlsocket&quot;) @convention(&quot;C&quot;);
+const hasWinIoctlSocket: bool @public = false;
+fn winGetSockOpt(socket: usize, level: s32, name: s32, value: ptr, length: ptr[s32]) s32 @public @extern(&quot;getsockopt&quot;) @convention(&quot;C&quot;);
+const hasWinGetSockOpt: bool @public = false;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::net as c;
+
+fn hasSymbol() bool @public {
+    return true;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>These declarations call directly into the platform C library.</p>
+      <p>Prefer the std wrapper unless the raw symbol is required.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Raw socket C symbols; prefer std::net unless the C symbol is needed.</li>
+        <li>Raw bindings follow the C library; check return values.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

@@ -121,6 +121,7 @@ def doc_href(path: str) -> str:
 
 def header_end(header: str) -> int | None:
     depth: int = 0
+    square_depth: int = 0
     in_string: bool = False
     index: int = 0
 
@@ -136,7 +137,11 @@ def header_end(header: str) -> int | None:
             depth += 1
         elif char == ")":
             depth = max(0, depth - 1)
-        elif char in ";{" and depth == 0:
+        elif char == "[":
+            square_depth += 1
+        elif char == "]":
+            square_depth = max(0, square_depth - 1)
+        elif char in ";{" and depth == 0 and square_depth == 0:
             return index
 
         index += 1
@@ -145,35 +150,44 @@ def header_end(header: str) -> int | None:
 
 
 DECL_RE = re.compile(
-    r"^(?:intrinsic\s*\([^)]*\)\s*)?(?:fn|const|type|struct|static)\b"
+    r"^(?:intrinsic\s*\([^)]*\)\s*)?(?:fn|const|type|struct|static|enum)\b"
     r"|^intrinsic\s*\([^)]*\)\s*[A-Za-z_][\w$]*\s*\("
 )
 
 
 def strip_conditional_prefix(text: str) -> str:
-    conditional: re.Match[str] | None = re.match(r"^@(if|elif|else)\b", text)
+    # Strip chains like `@if(...)`, `@else if(...)`, `@elif(...)`,
+    # plus bare `if(...)` left over after `@else`.
+    while True:
+        conditional: re.Match[str] | None = re.match(r"^@(if|elif|else)\b", text)
 
-    if conditional is None:
-        return text
+        if conditional is None:
+            conditional = re.match(r"^(if|elif)\b", text)
 
-    rest: str = text[conditional.end():].lstrip()
+            if conditional is None:
+                return text
 
-    if rest.startswith("("):
-        depth: int = 0
-        position: int = 0
+        rest: str = text[conditional.end():].lstrip()
 
-        for position, char in enumerate(rest):
-            if char == "(":
-                depth += 1
-            elif char == ")":
-                depth -= 1
+        if rest.startswith("("):
+            depth: int = 0
+            position: int = 0
 
-                if depth == 0:
-                    break
+            for position, char in enumerate(rest):
+                if char == "(":
+                    depth += 1
+                elif char == ")":
+                    depth -= 1
 
-        rest = rest[position + 1:].lstrip()
+                    if depth == 0:
+                        break
 
-    return rest
+            rest = rest[position + 1:].lstrip()
+
+        text = rest
+
+        if not rest:
+            return text
 
 
 def extract_signatures(path: Path):
@@ -213,10 +227,12 @@ def extract_signatures(path: Path):
         if boundary is not None:
             text = text[:boundary].rstrip()
 
-        if text.startswith("fn "):
+        text = re.sub(r"\s+", " ", text).strip()
+
+        if text and not text.endswith(";"):
             text += ";"
 
-        out.append(re.sub(r"\s+", " ", text).strip())
+        out.append(text)
 
     return out
 

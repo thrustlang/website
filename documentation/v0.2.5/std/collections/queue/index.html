@@ -45,7 +45,7 @@
       <div class="docs-version-row">
         <label for="docs-version-v0.2.5">Version</label>
         <select id="docs-version-v0.2.5" class="docs-version-select" data-docs-version-select></select>
-        <span class="doc-badge">Latest</span>
+        <span class="doc-badge">Archived</span>
       </div>
     </section>
 
@@ -59,7 +59,7 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">struct Queue [T] @public
+      <pre class="code-thrust"><code class="language-thrust">struct Queue [T] @public;
 fn newQueue [T] () Queue[T] @public;
 fn withCapacity [T] (capacity: usize) Queue[T] @public;
 fn dropQueue [T] (queue: ptr[Queue[T]]) void @public @deallocator;

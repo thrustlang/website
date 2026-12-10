@@ -77,9 +77,9 @@ fn strtol(text: CString, end: ptr[ptr], base: s32) s64 @public @extern(&quot;str
 fn strtoll(text: CString, end: ptr[ptr], base: s32) s64 @public @extern(&quot;strtoll&quot;) @convention(&quot;C&quot;);
 fn strtoul(text: CString, end: ptr[ptr], base: s32) u64 @public @extern(&quot;strtoul&quot;) @convention(&quot;C&quot;);
 fn strtoull(text: CString, end: ptr[ptr], base: s32) u64 @public @extern(&quot;strtoull&quot;) @convention(&quot;C&quot;);
-static mut stdin: ptr @public @extern(&quot;stdin&quot;)
-static mut stdout: ptr @public @extern(&quot;stdout&quot;)
-static mut stderr: ptr @public @extern(&quot;stderr&quot;)
+static mut stdin: ptr @public @extern(&quot;stdin&quot;);
+static mut stdout: ptr @public @extern(&quot;stdout&quot;);
+static mut stderr: ptr @public @extern(&quot;stderr&quot;);
 fn vprintf(fmt: CString, ap: ptr) s32 @public @extern(&quot;vprintf&quot;) @convention(&quot;C&quot;);
 fn vfprintf(stream: ptr, fmt: CString, ap: ptr) s32 @public @extern(&quot;vfprintf&quot;) @convention(&quot;C&quot;);
 fn vsprintf(buffer: ptr, fmt: CString, ap: ptr) s32 @public @extern(&quot;vsprintf&quot;) @convention(&quot;C&quot;);
@@ -275,68 +275,68 @@ fn erff(x: f32) f32 @public @extern(&quot;erff&quot;) @convention(&quot;C&quot;)
 fn erfcf(x: f32) f32 @public @extern(&quot;erfcf&quot;) @convention(&quot;C&quot;);
 fn tgammaf(x: f32) f32 @public @extern(&quot;tgammaf&quot;) @convention(&quot;C&quot;);
 fn lgammaf(x: f32) f32 @public @extern(&quot;lgammaf&quot;) @convention(&quot;C&quot;);
-const c_PROT_READ: s32 @public = 0x1
-const c_PROT_WRITE: s32 @public = 0x2
-const c_PROT_EXEC: s32 @public = 0x4
-const c_PROT_NONE: s32 @public = 0x0
-const c_PROT_GROWSDOWN: s32 @public = 0x01000000
-const c_PROT_GROWSUP: s32 @public = 0x02000000
-const c_MAP_SHARED: s32 @public = 0x01
-const c_MAP_PRIVATE: s32 @public = 0x02
-const c_MAP_SHARED_VALIDATE: s32 @public = 0x03
-const c_MAP_TYPE: s32 @public = 0x0f
-const c_MAP_FIXED: s32 @public = 0x10
-const c_MAP_ANONYMOUS: s32 @public = 0x20
-const c_MAP_ANON: s32 @public = 0x20
-const c_MAP_GROWSDOWN: s32 @public = 0x00100
-const c_MAP_DENYWRITE: s32 @public = 0x00800
-const c_MAP_EXECUTABLE: s32 @public = 0x01000
-const c_MAP_LOCKED: s32 @public = 0x02000
-const c_MAP_NORESERVE: s32 @public = 0x04000
-const c_MAP_POPULATE: s32 @public = 0x08000
-const c_MAP_NONBLOCK: s32 @public = 0x10000
-const c_MAP_STACK: s32 @public = 0x20000
-const c_MAP_HUGETLB: s32 @public = 0x40000
-const c_MAP_SYNC: s32 @public = 0x80000
-const c_MAP_FIXED_NOREPLACE: s32 @public = 0x100000
-const c_MS_ASYNC: s32 @public = 1
-const c_MS_INVALIDATE: s32 @public = 2
-const c_MS_SYNC: s32 @public = 4
-const c_MADV_NORMAL: s32 @public = 0
-const c_MADV_RANDOM: s32 @public = 1
-const c_MADV_SEQUENTIAL: s32 @public = 2
-const c_MADV_WILLNEED: s32 @public = 3
-const c_MADV_DONTNEED: s32 @public = 4
-const c_MADV_FREE: s32 @public = 8
-const c_MADV_REMOVE: s32 @public = 9
-const c_MADV_DONTFORK: s32 @public = 10
-const c_MADV_DOFORK: s32 @public = 11
-const c_MADV_MERGEABLE: s32 @public = 12
-const c_MADV_UNMERGEABLE: s32 @public = 13
-const c_MADV_HUGEPAGE: s32 @public = 14
-const c_MADV_NOHUGEPAGE: s32 @public = 15
-const c_MADV_DONTDUMP: s32 @public = 16
-const c_MADV_DODUMP: s32 @public = 17
-const c_MADV_WIPEONFORK: s32 @public = 18
-const c_MADV_KEEPONFORK: s32 @public = 19
-const c_MADV_COLD: s32 @public = 20
-const c_MADV_PAGEOUT: s32 @public = 21
-const c_MADV_POPULATE_READ: s32 @public = 22
-const c_MADV_POPULATE_WRITE: s32 @public = 23
-const c_MADV_DONTNEED_LOCKED: s32 @public = 24
-const c_MADV_HWPOISON: s32 @public = 100
-const c_MCL_CURRENT: s32 @public = 1
-const c_MCL_FUTURE: s32 @public = 2
-const c_MCL_ONFAULT: s32 @public = 4
-const c_M_MXFAST: s32 @public = 1
-const c_M_TRIM_THRESHOLD: s32 @public = -1
-const c_M_TOP_PAD: s32 @public = -2
-const c_M_MMAP_THRESHOLD: s32 @public = -3
-const c_M_MMAP_MAX: s32 @public = -4
-const c_M_CHECK_ACTION: s32 @public = -5
-const c_M_PERTURB: s32 @public = -6
-const c_M_ARENA_TEST: s32 @public = -7
-const c_M_ARENA_MAX: s32 @public = -8
+const c_PROT_READ: s32 @public = 0x1;
+const c_PROT_WRITE: s32 @public = 0x2;
+const c_PROT_EXEC: s32 @public = 0x4;
+const c_PROT_NONE: s32 @public = 0x0;
+const c_PROT_GROWSDOWN: s32 @public = 0x01000000;
+const c_PROT_GROWSUP: s32 @public = 0x02000000;
+const c_MAP_SHARED: s32 @public = 0x01;
+const c_MAP_PRIVATE: s32 @public = 0x02;
+const c_MAP_SHARED_VALIDATE: s32 @public = 0x03;
+const c_MAP_TYPE: s32 @public = 0x0f;
+const c_MAP_FIXED: s32 @public = 0x10;
+const c_MAP_ANONYMOUS: s32 @public = 0x20;
+const c_MAP_ANON: s32 @public = 0x20;
+const c_MAP_GROWSDOWN: s32 @public = 0x00100;
+const c_MAP_DENYWRITE: s32 @public = 0x00800;
+const c_MAP_EXECUTABLE: s32 @public = 0x01000;
+const c_MAP_LOCKED: s32 @public = 0x02000;
+const c_MAP_NORESERVE: s32 @public = 0x04000;
+const c_MAP_POPULATE: s32 @public = 0x08000;
+const c_MAP_NONBLOCK: s32 @public = 0x10000;
+const c_MAP_STACK: s32 @public = 0x20000;
+const c_MAP_HUGETLB: s32 @public = 0x40000;
+const c_MAP_SYNC: s32 @public = 0x80000;
+const c_MAP_FIXED_NOREPLACE: s32 @public = 0x100000;
+const c_MS_ASYNC: s32 @public = 1;
+const c_MS_INVALIDATE: s32 @public = 2;
+const c_MS_SYNC: s32 @public = 4;
+const c_MADV_NORMAL: s32 @public = 0;
+const c_MADV_RANDOM: s32 @public = 1;
+const c_MADV_SEQUENTIAL: s32 @public = 2;
+const c_MADV_WILLNEED: s32 @public = 3;
+const c_MADV_DONTNEED: s32 @public = 4;
+const c_MADV_FREE: s32 @public = 8;
+const c_MADV_REMOVE: s32 @public = 9;
+const c_MADV_DONTFORK: s32 @public = 10;
+const c_MADV_DOFORK: s32 @public = 11;
+const c_MADV_MERGEABLE: s32 @public = 12;
+const c_MADV_UNMERGEABLE: s32 @public = 13;
+const c_MADV_HUGEPAGE: s32 @public = 14;
+const c_MADV_NOHUGEPAGE: s32 @public = 15;
+const c_MADV_DONTDUMP: s32 @public = 16;
+const c_MADV_DODUMP: s32 @public = 17;
+const c_MADV_WIPEONFORK: s32 @public = 18;
+const c_MADV_KEEPONFORK: s32 @public = 19;
+const c_MADV_COLD: s32 @public = 20;
+const c_MADV_PAGEOUT: s32 @public = 21;
+const c_MADV_POPULATE_READ: s32 @public = 22;
+const c_MADV_POPULATE_WRITE: s32 @public = 23;
+const c_MADV_DONTNEED_LOCKED: s32 @public = 24;
+const c_MADV_HWPOISON: s32 @public = 100;
+const c_MCL_CURRENT: s32 @public = 1;
+const c_MCL_FUTURE: s32 @public = 2;
+const c_MCL_ONFAULT: s32 @public = 4;
+const c_M_MXFAST: s32 @public = 1;
+const c_M_TRIM_THRESHOLD: s32 @public = -1;
+const c_M_TOP_PAD: s32 @public = -2;
+const c_M_MMAP_THRESHOLD: s32 @public = -3;
+const c_M_MMAP_MAX: s32 @public = -4;
+const c_M_CHECK_ACTION: s32 @public = -5;
+const c_M_PERTURB: s32 @public = -6;
+const c_M_ARENA_TEST: s32 @public = -7;
+const c_M_ARENA_MAX: s32 @public = -8;
 fn malloc(size: usize) ptr @public @extern(&quot;malloc&quot;) @convention(&quot;C&quot;);
 fn calloc(count: usize, size: usize) ptr @public @extern(&quot;calloc&quot;) @convention(&quot;C&quot;);
 fn realloc(block: ptr, size: usize) ptr @public @extern(&quot;realloc&quot;) @convention(&quot;C&quot;);
@@ -375,39 +375,39 @@ fn cMemrchr(buffer: ptr, value: s32, size: usize) ptr @public @extern(&quot;memr
 fn cMemmem(haystack: ptr, haystack_len: usize, needle: ptr, needle_len: usize) ptr @public @extern(&quot;memmem&quot;) @convention(&quot;C&quot;);
 fn cMempcpy(dest: ptr, src: ptr, size: usize) ptr @public @extern(&quot;mempcpy&quot;) @convention(&quot;C&quot;);
 fn cMemfrob(buffer: ptr, size: usize) ptr @public @extern(&quot;memfrob&quot;) @convention(&quot;C&quot;);
-type c_Char @public = s8
-type c_SignedChar @public = s8
-type c_UnsignedChar @public = u8
-type c_Short @public = s16
-type c_UnsignedShort @public = u16
-type c_Int @public = s32
-type c_UnsignedInt @public = u32
-type c_Long @public = s64
-type c_UnsignedLong @public = u64
-type c_LongLong @public = s64
-type c_UnsignedLongLong @public = u64
-type c_Int8 @public = s8
-type c_Uint8 @public = u8
-type c_Int16 @public = s16
-type c_Uint16 @public = u16
-type c_Int32 @public = s32
-type c_Uint32 @public = u32
-type c_Int64 @public = s64
-type c_Uint64 @public = u64
-type c_Float @public = f32
-type c_Double @public = f64
-type c_LongDouble @public = f80
-type c_Bool @public = bool
-type c_SizeT @public = usize
-type c_SsizeT @public = ssize
-type c_PtrdiffT @public = ssize
-type c_WcharT @public = s32
-type c_IntPtrT @public = ssize
-type c_UintPtrT @public = usize
+type c_Char @public = s8;
+type c_SignedChar @public = s8;
+type c_UnsignedChar @public = u8;
+type c_Short @public = s16;
+type c_UnsignedShort @public = u16;
+type c_Int @public = s32;
+type c_UnsignedInt @public = u32;
+type c_Long @public = s64;
+type c_UnsignedLong @public = u64;
+type c_LongLong @public = s64;
+type c_UnsignedLongLong @public = u64;
+type c_Int8 @public = s8;
+type c_Uint8 @public = u8;
+type c_Int16 @public = s16;
+type c_Uint16 @public = u16;
+type c_Int32 @public = s32;
+type c_Uint32 @public = u32;
+type c_Int64 @public = s64;
+type c_Uint64 @public = u64;
+type c_Float @public = f32;
+type c_Double @public = f64;
+type c_LongDouble @public = f80;
+type c_Bool @public = bool;
+type c_SizeT @public = usize;
+type c_SsizeT @public = ssize;
+type c_PtrdiffT @public = ssize;
+type c_WcharT @public = s32;
+type c_IntPtrT @public = ssize;
+type c_UintPtrT @public = usize;
 fn getentropy(buffer: ptr, length: usize) s32 @public @extern(&quot;getentropy&quot;) @convention(&quot;C&quot;);
-const hasGetEntropy: bool @public = false
+const hasGetEntropy: bool @public = false;
 fn randS(value: ptr[u32]) s32 @public @extern(&quot;rand_s&quot;) @convention(&quot;C&quot;);
-const hasRandS: bool @public = false
+const hasRandS: bool @public = false;
 fn time(timer: ptr[s64]) s64 @public @extern(&quot;time&quot;) @convention(&quot;C&quot;);
 fn clock() s64 @public @extern(&quot;clock&quot;) @convention(&quot;C&quot;);
 fn rand() s32 @public @extern(&quot;rand&quot;) @convention(&quot;C&quot;);
@@ -465,6 +465,7 @@ fn closeIfOpen(file: ptr) s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.3/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

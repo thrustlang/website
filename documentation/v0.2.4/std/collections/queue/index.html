@@ -59,7 +59,7 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">struct Queue [T] @public
+      <pre class="code-thrust"><code class="language-thrust">struct Queue [T] @public;
 fn newQueue [T] () Queue[T] @public;
 fn withCapacity [T] (capacity: usize) Queue[T] @public;
 fn dropQueue [T] (queue: ptr[Queue[T]]) void @public @deallocator;

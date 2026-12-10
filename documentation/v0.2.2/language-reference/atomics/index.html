@@ -108,6 +108,7 @@ fn main() s32 @public {
     return 1;
 }</code></pre>
     </section>
+
     <section class="container section panel docs-content">
       <h2>Behavior and Use</h2>
       <p>The destination of an atomic operation must be a variable declared with an atomic ordering modificator, such as atomicRelax or atomicSync.</p>
@@ -115,7 +116,6 @@ fn main() s32 @public {
       <p>Compare-and-swap follows the C11 model: expected is passed by address and is updated with the current value on failure. The builtin returns true when the swap happened.</p>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.2/language-reference/index.html">Back to language reference</a></p>
     </section>
-
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

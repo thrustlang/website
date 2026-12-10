@@ -59,7 +59,7 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">struct Stack [T] @public
+      <pre class="code-thrust"><code class="language-thrust">struct Stack [T] @public;
 fn newStack [T] () Stack[T] @public;
 fn withCapacity [T] (capacity: usize) Stack[T] @public;
 fn dropStack [T] (stack: ptr[Stack[T]]) void @public @deallocator;
@@ -137,6 +137,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.4/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

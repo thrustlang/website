@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::simd::x86_64 v0.3.0 | Thrust</title>
+  <meta name="description" content="Native x86_64 vector types for explicit SIMD storage.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/simd/x86_64/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::simd::x86_64 | Thrust">
+  <meta property="og:description" content="Native x86_64 vector types for explicit SIMD storage.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/simd-x86_64.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/simd/x86_64/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::simd::x86_64 | Thrust">
+  <meta name="twitter:description" content="Native x86_64 vector types for explicit SIMD storage.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/simd-x86_64.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::simd::x86_64 (v0.3.0)</h1>
+      <p>Native x86_64 vector types for explicit SIMD storage.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::simd::x86_64 module defines native vector types such as F32x4 and F64x2 for explicit wide storage.</p>
+      <p>Use these types to name SIMD lanes when calling intrinsic operations from intrinsics::x86_64::simd.</p>
+      <p>Types carry no behavior by themselves.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/simd/x86_64.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">type F32x4 @public = NativeVector[f32; 4];
+type F64x2 @public = NativeVector[f64; 2];
+type F32x8 @public = NativeVector[f32; 8];
+type F64x4 @public = NativeVector[f64; 4];
+type F32x16 @public = NativeVector[f32; 16];
+type F64x8 @public = NativeVector[f64; 8];
+type S8x16 @public = NativeVector[s8; 16];
+type U8x16 @public = NativeVector[u8; 16];
+type S16x8 @public = NativeVector[s16; 8];
+type U16x8 @public = NativeVector[u16; 8];
+type S32x4 @public = NativeVector[s32; 4];
+type U32x4 @public = NativeVector[u32; 4];
+type S64x2 @public = NativeVector[s64; 2];
+type U64x2 @public = NativeVector[u64; 2];
+type S8x32 @public = NativeVector[s8; 32];
+type U8x32 @public = NativeVector[u8; 32];
+type S16x16 @public = NativeVector[s16; 16];
+type U16x16 @public = NativeVector[u16; 16];
+type S32x8 @public = NativeVector[s32; 8];
+type U32x8 @public = NativeVector[u32; 8];
+type S64x4 @public = NativeVector[s64; 4];
+type U64x4 @public = NativeVector[u64; 4];
+type S8x64 @public = NativeVector[s8; 64];
+type U8x64 @public = NativeVector[u8; 64];
+type S16x32 @public = NativeVector[s16; 32];
+type U16x32 @public = NativeVector[u16; 32];
+type S32x16 @public = NativeVector[s32; 16];
+type U32x16 @public = NativeVector[u32; 16];
+type S64x8 @public = NativeVector[s64; 8];
+type U64x8 @public = NativeVector[u64; 8];
+fn addPackedSinglePrecision128(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn subPackedSinglePrecision128(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn mulPackedSinglePrecision128(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn divPackedSinglePrecision128(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn minPackedSinglePrecision128(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn maxPackedSinglePrecision128(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn sqrtPackedSinglePrecision128(value: F32x4) F32x4 @public @simd;
+fn absPackedSinglePrecision128(value: F32x4) F32x4 @public @simd;
+fn addPackedDoublePrecision128(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn subPackedDoublePrecision128(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn mulPackedDoublePrecision128(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn divPackedDoublePrecision128(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn minPackedDoublePrecision128(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn maxPackedDoublePrecision128(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn sqrtPackedDoublePrecision128(value: F64x2) F64x2 @public @simd;
+fn absPackedDoublePrecision128(value: F64x2) F64x2 @public @simd;
+fn addPackedSinglePrecision256(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn subPackedSinglePrecision256(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn mulPackedSinglePrecision256(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn divPackedSinglePrecision256(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn minPackedSinglePrecision256(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn maxPackedSinglePrecision256(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn sqrtPackedSinglePrecision256(value: F32x8) F32x8 @public @simd;
+fn absPackedSinglePrecision256(value: F32x8) F32x8 @public @simd;
+fn addPackedDoublePrecision256(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn subPackedDoublePrecision256(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn mulPackedDoublePrecision256(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn divPackedDoublePrecision256(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn minPackedDoublePrecision256(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn maxPackedDoublePrecision256(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn sqrtPackedDoublePrecision256(value: F64x4) F64x4 @public @simd;
+fn absPackedDoublePrecision256(value: F64x4) F64x4 @public @simd;
+fn addPackedSinglePrecision512(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn subPackedSinglePrecision512(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn mulPackedSinglePrecision512(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn divPackedSinglePrecision512(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn minPackedSinglePrecision512(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn maxPackedSinglePrecision512(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn sqrtPackedSinglePrecision512(value: F32x16) F32x16 @public @simd;
+fn absPackedSinglePrecision512(value: F32x16) F32x16 @public @simd;
+fn addPackedDoublePrecision512(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn subPackedDoublePrecision512(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn mulPackedDoublePrecision512(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn divPackedDoublePrecision512(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn minPackedDoublePrecision512(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn maxPackedDoublePrecision512(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn sqrtPackedDoublePrecision512(value: F64x8) F64x8 @public @simd;
+fn absPackedDoublePrecision512(value: F64x8) F64x8 @public @simd;
+fn addPackedSignedInt8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn subPackedSignedInt8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn mulPackedSignedInt8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn divPackedSignedInt8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn andPackedSignedInt8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn orPackedSignedInt8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn xorPackedSignedInt8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn minPackedSignedInt8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn maxPackedSignedInt8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn notPackedSignedInt8x16(value: S8x16) S8x16 @public @simd;
+fn negPackedSignedInt8x16(value: S8x16) S8x16 @public @simd;
+fn shlPackedSignedInt8x16(value: S8x16, amount: u32) S8x16 @public @simd;
+fn shrPackedSignedInt8x16(value: S8x16, amount: u32) S8x16 @public @simd;
+fn absPackedSignedInt8x16(value: S8x16) S8x16 @public @simd;
+fn addPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn subPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn mulPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn divPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn andPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn orPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn xorPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn minPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn maxPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn notPackedUnsignedInt8x16(value: U8x16) U8x16 @public @simd;
+fn negPackedUnsignedInt8x16(value: U8x16) U8x16 @public @simd;
+fn shlPackedUnsignedInt8x16(value: U8x16, amount: u32) U8x16 @public @simd;
+fn shrPackedUnsignedInt8x16(value: U8x16, amount: u32) U8x16 @public @simd;
+fn propagateAcrossPackedUnsignedInt8x16(value: u8) U8x16 @public @simd;
+fn loadUnalignedPackedUnsignedInt8x16(data: ptr[u8]) U8x16 @public @simd;
+fn moveMaskPackedUnsignedInt8x16(value: U8x16) u32 @public @simd;
+fn maskEqualPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn maskNotEqualPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn maskGreaterOrEqualPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn maskGreaterThanPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn maskLessThanPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn maskLessOrEqualPackedUnsignedInt8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn addPackedSignedInt16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn subPackedSignedInt16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn mulPackedSignedInt16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn divPackedSignedInt16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn andPackedSignedInt16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn orPackedSignedInt16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn xorPackedSignedInt16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn minPackedSignedInt16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn maxPackedSignedInt16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn notPackedSignedInt16x8(value: S16x8) S16x8 @public @simd;
+fn negPackedSignedInt16x8(value: S16x8) S16x8 @public @simd;
+fn shlPackedSignedInt16x8(value: S16x8, amount: u32) S16x8 @public @simd;
+fn shrPackedSignedInt16x8(value: S16x8, amount: u32) S16x8 @public @simd;
+fn absPackedSignedInt16x8(value: S16x8) S16x8 @public @simd;
+fn addPackedUnsignedInt16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn subPackedUnsignedInt16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn mulPackedUnsignedInt16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn divPackedUnsignedInt16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn andPackedUnsignedInt16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn orPackedUnsignedInt16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn xorPackedUnsignedInt16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn minPackedUnsignedInt16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn maxPackedUnsignedInt16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn notPackedUnsignedInt16x8(value: U16x8) U16x8 @public @simd;
+fn negPackedUnsignedInt16x8(value: U16x8) U16x8 @public @simd;
+fn shlPackedUnsignedInt16x8(value: U16x8, amount: u32) U16x8 @public @simd;
+fn shrPackedUnsignedInt16x8(value: U16x8, amount: u32) U16x8 @public @simd;
+fn addPackedSignedInt32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn subPackedSignedInt32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn mulPackedSignedInt32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn divPackedSignedInt32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn andPackedSignedInt32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn orPackedSignedInt32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn xorPackedSignedInt32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn minPackedSignedInt32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn maxPackedSignedInt32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn notPackedSignedInt32x4(value: S32x4) S32x4 @public @simd;
+fn negPackedSignedInt32x4(value: S32x4) S32x4 @public @simd;
+fn shlPackedSignedInt32x4(value: S32x4, amount: u32) S32x4 @public @simd;
+fn shrPackedSignedInt32x4(value: S32x4, amount: u32) S32x4 @public @simd;
+fn absPackedSignedInt32x4(value: S32x4) S32x4 @public @simd;
+fn addPackedUnsignedInt32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn subPackedUnsignedInt32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn mulPackedUnsignedInt32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn divPackedUnsignedInt32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn andPackedUnsignedInt32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn orPackedUnsignedInt32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn xorPackedUnsignedInt32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn minPackedUnsignedInt32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn maxPackedUnsignedInt32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn notPackedUnsignedInt32x4(value: U32x4) U32x4 @public @simd;
+fn negPackedUnsignedInt32x4(value: U32x4) U32x4 @public @simd;
+fn shlPackedUnsignedInt32x4(value: U32x4, amount: u32) U32x4 @public @simd;
+fn shrPackedUnsignedInt32x4(value: U32x4, amount: u32) U32x4 @public @simd;
+fn addPackedSignedInt64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn subPackedSignedInt64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn mulPackedSignedInt64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn divPackedSignedInt64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn andPackedSignedInt64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn orPackedSignedInt64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn xorPackedSignedInt64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn minPackedSignedInt64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn maxPackedSignedInt64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn notPackedSignedInt64x2(value: S64x2) S64x2 @public @simd;
+fn negPackedSignedInt64x2(value: S64x2) S64x2 @public @simd;
+fn shlPackedSignedInt64x2(value: S64x2, amount: u32) S64x2 @public @simd;
+fn shrPackedSignedInt64x2(value: S64x2, amount: u32) S64x2 @public @simd;
+fn absPackedSignedInt64x2(value: S64x2) S64x2 @public @simd;
+fn addPackedUnsignedInt64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn subPackedUnsignedInt64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn mulPackedUnsignedInt64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn divPackedUnsignedInt64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn andPackedUnsignedInt64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn orPackedUnsignedInt64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn xorPackedUnsignedInt64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn minPackedUnsignedInt64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn maxPackedUnsignedInt64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn notPackedUnsignedInt64x2(value: U64x2) U64x2 @public @simd;
+fn negPackedUnsignedInt64x2(value: U64x2) U64x2 @public @simd;
+fn shlPackedUnsignedInt64x2(value: U64x2, amount: u32) U64x2 @public @simd;
+fn shrPackedUnsignedInt64x2(value: U64x2, amount: u32) U64x2 @public @simd;
+fn addPackedSignedInt8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn subPackedSignedInt8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn mulPackedSignedInt8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn divPackedSignedInt8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn andPackedSignedInt8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn orPackedSignedInt8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn xorPackedSignedInt8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn minPackedSignedInt8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn maxPackedSignedInt8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn notPackedSignedInt8x32(value: S8x32) S8x32 @public @simd;
+fn negPackedSignedInt8x32(value: S8x32) S8x32 @public @simd;
+fn shlPackedSignedInt8x32(value: S8x32, amount: u32) S8x32 @public @simd;
+fn shrPackedSignedInt8x32(value: S8x32, amount: u32) S8x32 @public @simd;
+fn absPackedSignedInt8x32(value: S8x32) S8x32 @public @simd;
+fn addPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn subPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn mulPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn divPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn andPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn orPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn xorPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn minPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn maxPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn notPackedUnsignedInt8x32(value: U8x32) U8x32 @public @simd;
+fn negPackedUnsignedInt8x32(value: U8x32) U8x32 @public @simd;
+fn shlPackedUnsignedInt8x32(value: U8x32, amount: u32) U8x32 @public @simd;
+fn shrPackedUnsignedInt8x32(value: U8x32, amount: u32) U8x32 @public @simd;
+fn propagateAcrossPackedUnsignedInt8x32(value: u8) U8x32 @public @simd;
+fn loadUnalignedPackedUnsignedInt8x32(data: ptr[u8]) U8x32 @public @simd;
+fn moveMaskPackedUnsignedInt8x32(value: U8x32) u32 @public @simd;
+fn maskEqualPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn maskNotEqualPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn maskGreaterOrEqualPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn maskGreaterThanPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn maskLessThanPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn maskLessOrEqualPackedUnsignedInt8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn addPackedSignedInt16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn subPackedSignedInt16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn mulPackedSignedInt16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn divPackedSignedInt16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn andPackedSignedInt16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn orPackedSignedInt16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn xorPackedSignedInt16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn minPackedSignedInt16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn maxPackedSignedInt16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn notPackedSignedInt16x16(value: S16x16) S16x16 @public @simd;
+fn negPackedSignedInt16x16(value: S16x16) S16x16 @public @simd;
+fn shlPackedSignedInt16x16(value: S16x16, amount: u32) S16x16 @public @simd;
+fn shrPackedSignedInt16x16(value: S16x16, amount: u32) S16x16 @public @simd;
+fn absPackedSignedInt16x16(value: S16x16) S16x16 @public @simd;
+fn addPackedUnsignedInt16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn subPackedUnsignedInt16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn mulPackedUnsignedInt16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn divPackedUnsignedInt16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn andPackedUnsignedInt16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn orPackedUnsignedInt16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn xorPackedUnsignedInt16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn minPackedUnsignedInt16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn maxPackedUnsignedInt16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn notPackedUnsignedInt16x16(value: U16x16) U16x16 @public @simd;
+fn negPackedUnsignedInt16x16(value: U16x16) U16x16 @public @simd;
+fn shlPackedUnsignedInt16x16(value: U16x16, amount: u32) U16x16 @public @simd;
+fn shrPackedUnsignedInt16x16(value: U16x16, amount: u32) U16x16 @public @simd;
+fn addPackedSignedInt32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn subPackedSignedInt32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn mulPackedSignedInt32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn divPackedSignedInt32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn andPackedSignedInt32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn orPackedSignedInt32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn xorPackedSignedInt32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn minPackedSignedInt32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn maxPackedSignedInt32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn notPackedSignedInt32x8(value: S32x8) S32x8 @public @simd;
+fn negPackedSignedInt32x8(value: S32x8) S32x8 @public @simd;
+fn shlPackedSignedInt32x8(value: S32x8, amount: u32) S32x8 @public @simd;
+fn shrPackedSignedInt32x8(value: S32x8, amount: u32) S32x8 @public @simd;
+fn absPackedSignedInt32x8(value: S32x8) S32x8 @public @simd;
+fn addPackedUnsignedInt32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn subPackedUnsignedInt32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn mulPackedUnsignedInt32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn divPackedUnsignedInt32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn andPackedUnsignedInt32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn orPackedUnsignedInt32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn xorPackedUnsignedInt32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn minPackedUnsignedInt32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn maxPackedUnsignedInt32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn notPackedUnsignedInt32x8(value: U32x8) U32x8 @public @simd;
+fn negPackedUnsignedInt32x8(value: U32x8) U32x8 @public @simd;
+fn shlPackedUnsignedInt32x8(value: U32x8, amount: u32) U32x8 @public @simd;
+fn shrPackedUnsignedInt32x8(value: U32x8, amount: u32) U32x8 @public @simd;
+fn addPackedSignedInt64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn subPackedSignedInt64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn mulPackedSignedInt64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn divPackedSignedInt64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn andPackedSignedInt64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn orPackedSignedInt64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn xorPackedSignedInt64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn minPackedSignedInt64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn maxPackedSignedInt64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn notPackedSignedInt64x4(value: S64x4) S64x4 @public @simd;
+fn negPackedSignedInt64x4(value: S64x4) S64x4 @public @simd;
+fn shlPackedSignedInt64x4(value: S64x4, amount: u32) S64x4 @public @simd;
+fn shrPackedSignedInt64x4(value: S64x4, amount: u32) S64x4 @public @simd;
+fn absPackedSignedInt64x4(value: S64x4) S64x4 @public @simd;
+fn addPackedUnsignedInt64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn subPackedUnsignedInt64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn mulPackedUnsignedInt64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn divPackedUnsignedInt64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn andPackedUnsignedInt64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn orPackedUnsignedInt64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn xorPackedUnsignedInt64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn minPackedUnsignedInt64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn maxPackedUnsignedInt64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn notPackedUnsignedInt64x4(value: U64x4) U64x4 @public @simd;
+fn negPackedUnsignedInt64x4(value: U64x4) U64x4 @public @simd;
+fn shlPackedUnsignedInt64x4(value: U64x4, amount: u32) U64x4 @public @simd;
+fn shrPackedUnsignedInt64x4(value: U64x4, amount: u32) U64x4 @public @simd;
+fn addPackedSignedInt8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn subPackedSignedInt8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn mulPackedSignedInt8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn divPackedSignedInt8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn andPackedSignedInt8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn orPackedSignedInt8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn xorPackedSignedInt8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn minPackedSignedInt8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn maxPackedSignedInt8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn notPackedSignedInt8x64(value: S8x64) S8x64 @public @simd;
+fn negPackedSignedInt8x64(value: S8x64) S8x64 @public @simd;
+fn shlPackedSignedInt8x64(value: S8x64, amount: u32) S8x64 @public @simd;
+fn shrPackedSignedInt8x64(value: S8x64, amount: u32) S8x64 @public @simd;
+fn absPackedSignedInt8x64(value: S8x64) S8x64 @public @simd;
+fn addPackedUnsignedInt8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn subPackedUnsignedInt8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn mulPackedUnsignedInt8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn divPackedUnsignedInt8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn andPackedUnsignedInt8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn orPackedUnsignedInt8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn xorPackedUnsignedInt8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn minPackedUnsignedInt8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn maxPackedUnsignedInt8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn notPackedUnsignedInt8x64(value: U8x64) U8x64 @public @simd;
+fn negPackedUnsignedInt8x64(value: U8x64) U8x64 @public @simd;
+fn shlPackedUnsignedInt8x64(value: U8x64, amount: u32) U8x64 @public @simd;
+fn shrPackedUnsignedInt8x64(value: U8x64, amount: u32) U8x64 @public @simd;
+fn addPackedSignedInt16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn subPackedSignedInt16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn mulPackedSignedInt16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn divPackedSignedInt16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn andPackedSignedInt16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn orPackedSignedInt16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn xorPackedSignedInt16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn minPackedSignedInt16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn maxPackedSignedInt16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn notPackedSignedInt16x32(value: S16x32) S16x32 @public @simd;
+fn negPackedSignedInt16x32(value: S16x32) S16x32 @public @simd;
+fn shlPackedSignedInt16x32(value: S16x32, amount: u32) S16x32 @public @simd;
+fn shrPackedSignedInt16x32(value: S16x32, amount: u32) S16x32 @public @simd;
+fn absPackedSignedInt16x32(value: S16x32) S16x32 @public @simd;
+fn addPackedUnsignedInt16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn subPackedUnsignedInt16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn mulPackedUnsignedInt16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn divPackedUnsignedInt16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn andPackedUnsignedInt16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn orPackedUnsignedInt16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn xorPackedUnsignedInt16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn minPackedUnsignedInt16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn maxPackedUnsignedInt16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn notPackedUnsignedInt16x32(value: U16x32) U16x32 @public @simd;
+fn negPackedUnsignedInt16x32(value: U16x32) U16x32 @public @simd;
+fn shlPackedUnsignedInt16x32(value: U16x32, amount: u32) U16x32 @public @simd;
+fn shrPackedUnsignedInt16x32(value: U16x32, amount: u32) U16x32 @public @simd;
+fn addPackedSignedInt32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn subPackedSignedInt32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn mulPackedSignedInt32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn divPackedSignedInt32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn andPackedSignedInt32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn orPackedSignedInt32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn xorPackedSignedInt32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn minPackedSignedInt32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn maxPackedSignedInt32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn notPackedSignedInt32x16(value: S32x16) S32x16 @public @simd;
+fn negPackedSignedInt32x16(value: S32x16) S32x16 @public @simd;
+fn shlPackedSignedInt32x16(value: S32x16, amount: u32) S32x16 @public @simd;
+fn shrPackedSignedInt32x16(value: S32x16, amount: u32) S32x16 @public @simd;
+fn absPackedSignedInt32x16(value: S32x16) S32x16 @public @simd;
+fn addPackedUnsignedInt32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn subPackedUnsignedInt32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn mulPackedUnsignedInt32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn divPackedUnsignedInt32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn andPackedUnsignedInt32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn orPackedUnsignedInt32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn xorPackedUnsignedInt32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn minPackedUnsignedInt32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn maxPackedUnsignedInt32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn notPackedUnsignedInt32x16(value: U32x16) U32x16 @public @simd;
+fn negPackedUnsignedInt32x16(value: U32x16) U32x16 @public @simd;
+fn shlPackedUnsignedInt32x16(value: U32x16, amount: u32) U32x16 @public @simd;
+fn shrPackedUnsignedInt32x16(value: U32x16, amount: u32) U32x16 @public @simd;
+fn addPackedSignedInt64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn subPackedSignedInt64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn mulPackedSignedInt64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn divPackedSignedInt64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn andPackedSignedInt64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn orPackedSignedInt64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn xorPackedSignedInt64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn minPackedSignedInt64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn maxPackedSignedInt64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn notPackedSignedInt64x8(value: S64x8) S64x8 @public @simd;
+fn negPackedSignedInt64x8(value: S64x8) S64x8 @public @simd;
+fn shlPackedSignedInt64x8(value: S64x8, amount: u32) S64x8 @public @simd;
+fn shrPackedSignedInt64x8(value: S64x8, amount: u32) S64x8 @public @simd;
+fn absPackedSignedInt64x8(value: S64x8) S64x8 @public @simd;
+fn addPackedUnsignedInt64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn subPackedUnsignedInt64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn mulPackedUnsignedInt64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn divPackedUnsignedInt64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn andPackedUnsignedInt64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn orPackedUnsignedInt64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn xorPackedUnsignedInt64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn minPackedUnsignedInt64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn maxPackedUnsignedInt64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn notPackedUnsignedInt64x8(value: U64x8) U64x8 @public @simd;
+fn negPackedUnsignedInt64x8(value: U64x8) U64x8 @public @simd;
+fn shlPackedUnsignedInt64x8(value: U64x8, amount: u32) U64x8 @public @simd;
+fn shrPackedUnsignedInt64x8(value: U64x8, amount: u32) U64x8 @public @simd;
+fn propagateAcross2 [T] (value: T) NativeVector[T; 2] @public @simd;
+fn loadUnaligned2 [T] (data: ptr) NativeVector[T; 2] @public @simd;
+fn storeUnaligned2 [T] (data: ptr, value: NativeVector[T; 2]) void @public @simd;
+fn bitcast2 [T, U] (value: NativeVector[T; 2]) NativeVector[U; 2] @public @simd;
+fn maskEqual2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskEqualFloat2 [T, U] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskNotEqual2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskNotEqualFloat2 [T, U] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskGreaterThan2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskGreaterThanFloat2 [T, U] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskGreaterOrEqual2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskGreaterOrEqualFloat2 [T, U] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskLessThan2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskLessThanFloat2 [T, U] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskLessOrEqual2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn maskLessOrEqualFloat2 [T, U] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn moveMask2 [T] (value: NativeVector[T; 2]) u32 @public @simd;
+fn reduceAdd2 [T] (value: NativeVector[T; 2]) T @public @simd;
+fn reduceMul2 [T] (value: NativeVector[T; 2]) T @public @simd;
+fn reduceMin2 [T] (value: NativeVector[T; 2]) T @public @simd;
+fn reduceMax2 [T] (value: NativeVector[T; 2]) T @public @simd;
+fn reduceAnd2 [T] (value: NativeVector[T; 2]) T @public @simd;
+fn reduceOr2 [T] (value: NativeVector[T; 2]) T @public @simd;
+fn reduceXor2 [T] (value: NativeVector[T; 2]) T @public @simd;
+fn saturatingAddSigned2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn saturatingAddUnsigned2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn saturatingSubSigned2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn saturatingSubUnsigned2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn averageUnsigned2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn select2 [T] (mask: NativeVector[T; 2], thenValue: NativeVector[T; 2], elseValue: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn shuffle2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2], mask: ptr[u32]) NativeVector[T; 2] @public @simd;
+fn convert2 [T, U] (value: NativeVector[T; 2]) NativeVector[U; 2] @public @simd;
+fn unpackLow2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn unpackHigh2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn propagateAcross4 [T] (value: T) NativeVector[T; 4] @public @simd;
+fn loadUnaligned4 [T] (data: ptr) NativeVector[T; 4] @public @simd;
+fn storeUnaligned4 [T] (data: ptr, value: NativeVector[T; 4]) void @public @simd;
+fn bitcast4 [T, U] (value: NativeVector[T; 4]) NativeVector[U; 4] @public @simd;
+fn maskEqual4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskEqualFloat4 [T, U] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskNotEqual4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskNotEqualFloat4 [T, U] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskGreaterThan4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskGreaterThanFloat4 [T, U] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskGreaterOrEqual4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskGreaterOrEqualFloat4 [T, U] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskLessThan4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskLessThanFloat4 [T, U] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskLessOrEqual4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn maskLessOrEqualFloat4 [T, U] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn moveMask4 [T] (value: NativeVector[T; 4]) u32 @public @simd;
+fn reduceAdd4 [T] (value: NativeVector[T; 4]) T @public @simd;
+fn reduceMul4 [T] (value: NativeVector[T; 4]) T @public @simd;
+fn reduceMin4 [T] (value: NativeVector[T; 4]) T @public @simd;
+fn reduceMax4 [T] (value: NativeVector[T; 4]) T @public @simd;
+fn reduceAnd4 [T] (value: NativeVector[T; 4]) T @public @simd;
+fn reduceOr4 [T] (value: NativeVector[T; 4]) T @public @simd;
+fn reduceXor4 [T] (value: NativeVector[T; 4]) T @public @simd;
+fn saturatingAddSigned4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn saturatingAddUnsigned4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn saturatingSubSigned4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn saturatingSubUnsigned4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn averageUnsigned4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn select4 [T] (mask: NativeVector[T; 4], thenValue: NativeVector[T; 4], elseValue: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn shuffle4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4], mask: ptr[u32]) NativeVector[T; 4] @public @simd;
+fn convert4 [T, U] (value: NativeVector[T; 4]) NativeVector[U; 4] @public @simd;
+fn unpackLow4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn unpackHigh4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn propagateAcross8 [T] (value: T) NativeVector[T; 8] @public @simd;
+fn loadUnaligned8 [T] (data: ptr) NativeVector[T; 8] @public @simd;
+fn storeUnaligned8 [T] (data: ptr, value: NativeVector[T; 8]) void @public @simd;
+fn bitcast8 [T, U] (value: NativeVector[T; 8]) NativeVector[U; 8] @public @simd;
+fn maskEqual8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskEqualFloat8 [T, U] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskNotEqual8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskNotEqualFloat8 [T, U] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskGreaterThan8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskGreaterThanFloat8 [T, U] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskGreaterOrEqual8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskGreaterOrEqualFloat8 [T, U] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskLessThan8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskLessThanFloat8 [T, U] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskLessOrEqual8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn maskLessOrEqualFloat8 [T, U] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn moveMask8 [T] (value: NativeVector[T; 8]) u32 @public @simd;
+fn reduceAdd8 [T] (value: NativeVector[T; 8]) T @public @simd;
+fn reduceMul8 [T] (value: NativeVector[T; 8]) T @public @simd;
+fn reduceMin8 [T] (value: NativeVector[T; 8]) T @public @simd;
+fn reduceMax8 [T] (value: NativeVector[T; 8]) T @public @simd;
+fn reduceAnd8 [T] (value: NativeVector[T; 8]) T @public @simd;
+fn reduceOr8 [T] (value: NativeVector[T; 8]) T @public @simd;
+fn reduceXor8 [T] (value: NativeVector[T; 8]) T @public @simd;
+fn saturatingAddSigned8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn saturatingAddUnsigned8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn saturatingSubSigned8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn saturatingSubUnsigned8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn averageUnsigned8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn select8 [T] (mask: NativeVector[T; 8], thenValue: NativeVector[T; 8], elseValue: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn shuffle8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8], mask: ptr[u32]) NativeVector[T; 8] @public @simd;
+fn convert8 [T, U] (value: NativeVector[T; 8]) NativeVector[U; 8] @public @simd;
+fn unpackLow8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn unpackHigh8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn propagateAcross16 [T] (value: T) NativeVector[T; 16] @public @simd;
+fn loadUnaligned16 [T] (data: ptr) NativeVector[T; 16] @public @simd;
+fn storeUnaligned16 [T] (data: ptr, value: NativeVector[T; 16]) void @public @simd;
+fn bitcast16 [T, U] (value: NativeVector[T; 16]) NativeVector[U; 16] @public @simd;
+fn maskEqual16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskEqualFloat16 [T, U] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskNotEqual16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskNotEqualFloat16 [T, U] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskGreaterThan16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskGreaterThanFloat16 [T, U] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskGreaterOrEqual16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskGreaterOrEqualFloat16 [T, U] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskLessThan16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskLessThanFloat16 [T, U] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskLessOrEqual16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn maskLessOrEqualFloat16 [T, U] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn moveMask16 [T] (value: NativeVector[T; 16]) u32 @public @simd;
+fn reduceAdd16 [T] (value: NativeVector[T; 16]) T @public @simd;
+fn reduceMul16 [T] (value: NativeVector[T; 16]) T @public @simd;
+fn reduceMin16 [T] (value: NativeVector[T; 16]) T @public @simd;
+fn reduceMax16 [T] (value: NativeVector[T; 16]) T @public @simd;
+fn reduceAnd16 [T] (value: NativeVector[T; 16]) T @public @simd;
+fn reduceOr16 [T] (value: NativeVector[T; 16]) T @public @simd;
+fn reduceXor16 [T] (value: NativeVector[T; 16]) T @public @simd;
+fn saturatingAddSigned16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn saturatingAddUnsigned16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn saturatingSubSigned16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn saturatingSubUnsigned16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn averageUnsigned16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn select16 [T] (mask: NativeVector[T; 16], thenValue: NativeVector[T; 16], elseValue: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn shuffle16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16], mask: ptr[u32]) NativeVector[T; 16] @public @simd;
+fn convert16 [T, U] (value: NativeVector[T; 16]) NativeVector[U; 16] @public @simd;
+fn unpackLow16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn unpackHigh16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn propagateAcross32 [T] (value: T) NativeVector[T; 32] @public @simd;
+fn loadUnaligned32 [T] (data: ptr) NativeVector[T; 32] @public @simd;
+fn storeUnaligned32 [T] (data: ptr, value: NativeVector[T; 32]) void @public @simd;
+fn bitcast32 [T, U] (value: NativeVector[T; 32]) NativeVector[U; 32] @public @simd;
+fn maskEqual32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskEqualFloat32 [T, U] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskNotEqual32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskNotEqualFloat32 [T, U] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskGreaterThan32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskGreaterThanFloat32 [T, U] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskGreaterOrEqual32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskGreaterOrEqualFloat32 [T, U] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskLessThan32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskLessThanFloat32 [T, U] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskLessOrEqual32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn maskLessOrEqualFloat32 [T, U] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn moveMask32 [T] (value: NativeVector[T; 32]) u32 @public @simd;
+fn reduceAdd32 [T] (value: NativeVector[T; 32]) T @public @simd;
+fn reduceMul32 [T] (value: NativeVector[T; 32]) T @public @simd;
+fn reduceMin32 [T] (value: NativeVector[T; 32]) T @public @simd;
+fn reduceMax32 [T] (value: NativeVector[T; 32]) T @public @simd;
+fn reduceAnd32 [T] (value: NativeVector[T; 32]) T @public @simd;
+fn reduceOr32 [T] (value: NativeVector[T; 32]) T @public @simd;
+fn reduceXor32 [T] (value: NativeVector[T; 32]) T @public @simd;
+fn saturatingAddSigned32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn saturatingAddUnsigned32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn saturatingSubSigned32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn saturatingSubUnsigned32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn averageUnsigned32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn select32 [T] (mask: NativeVector[T; 32], thenValue: NativeVector[T; 32], elseValue: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn shuffle32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32], mask: ptr[u32]) NativeVector[T; 32] @public @simd;
+fn convert32 [T, U] (value: NativeVector[T; 32]) NativeVector[U; 32] @public @simd;
+fn unpackLow32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn unpackHigh32 [T] (left: NativeVector[T; 32], right: NativeVector[T; 32]) NativeVector[T; 32] @public @simd;
+fn fma2 [T] (left: NativeVector[T; 2], right: NativeVector[T; 2], addend: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn floor2 [T] (value: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn ceiling2 [T] (value: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn truncate2 [T] (value: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn round2 [T] (value: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn fma4 [T] (left: NativeVector[T; 4], right: NativeVector[T; 4], addend: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn floor4 [T] (value: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn ceiling4 [T] (value: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn truncate4 [T] (value: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn round4 [T] (value: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn fma8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8], addend: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn floor8 [T] (value: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn ceiling8 [T] (value: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn truncate8 [T] (value: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn round8 [T] (value: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn multiplyHighSigned8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn multiplyHighUnsigned8 [T] (left: NativeVector[T; 8], right: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;
+fn multiplyHighSigned16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn multiplyHighUnsigned16 [T] (left: NativeVector[T; 16], right: NativeVector[T; 16]) NativeVector[T; 16] @public @simd;
+fn packSignedInt16x8ToInt8x16(left: S16x8, right: S16x8) S8x16 @public @simd;
+fn packUnsignedInt16x8ToUint8x16(left: U16x8, right: U16x8) U8x16 @public @simd;
+fn packSignedInt16x16ToInt8x32(left: S16x16, right: S16x16) S8x32 @public @simd;
+fn packUnsignedInt16x16ToUint8x32(left: U16x16, right: U16x16) U8x32 @public @simd;
+fn moveMaskFloat2 [T, U] (value: NativeVector[T; 2]) u32 @public @simd;
+fn moveMaskFloat4 [T, U] (value: NativeVector[T; 4]) u32 @public @simd;
+fn moveMaskFloat8 [T, U] (value: NativeVector[T; 8]) u32 @public @simd;
+fn moveMaskFloat16 [T, U] (value: NativeVector[T; 16]) u32 @public @simd;
+fn moveMaskFloat32 [T, U] (value: NativeVector[T; 32]) u32 @public @simd;
+fn selectFloat2 [T, U] (mask: NativeVector[T; 2], thenValue: NativeVector[T; 2], elseValue: NativeVector[T; 2]) NativeVector[T; 2] @public @simd;
+fn selectFloat4 [T, U] (mask: NativeVector[T; 4], thenValue: NativeVector[T; 4], elseValue: NativeVector[T; 4]) NativeVector[T; 4] @public @simd;
+fn selectFloat8 [T, U] (mask: NativeVector[T; 8], thenValue: NativeVector[T; 8], elseValue: NativeVector[T; 8]) NativeVector[T; 8] @public @simd;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::simd::x86_64;
+
+fn lanes() s32 @public {
+    return 4;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

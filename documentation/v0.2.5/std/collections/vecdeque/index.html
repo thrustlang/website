@@ -45,7 +45,7 @@
       <div class="docs-version-row">
         <label for="docs-version-v0.2.5">Version</label>
         <select id="docs-version-v0.2.5" class="docs-version-select" data-docs-version-select></select>
-        <span class="doc-badge">Latest</span>
+        <span class="doc-badge">Archived</span>
       </div>
     </section>
 
@@ -59,8 +59,8 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">const VECDEQUE_INITIAL_CAPACITY: usize @public = 4
-struct VecDeque [T] @public
+      <pre class="code-thrust"><code class="language-thrust">const VECDEQUE_INITIAL_CAPACITY: usize @public = 4;
+struct VecDeque [T] @public;
 fn pushFront [T] (deque: ptr[VecDeque[T]], value: T) void @public;
 fn withCapacity [T] (capacity: usize) VecDeque[T] @public;
 fn ensureCapacity [T] (deque: ptr[VecDeque[T]], minimum: usize) void @public;

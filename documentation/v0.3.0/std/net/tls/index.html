@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::net::tls v0.3.0 | Thrust</title>
+  <meta name="description" content="TLS connections over TCP streams with verify policy.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/net/tls/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::net::tls | Thrust">
+  <meta property="og:description" content="TLS connections over TCP streams with verify policy.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/net-tls.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/net/tls/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::net::tls | Thrust">
+  <meta name="twitter:description" content="TLS connections over TCP streams with verify policy.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/net-tls.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::net::tls (v0.3.0)</h1>
+      <p>TLS connections over TCP streams with verify policy.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::net::tls module runs TLS over an adopted TcpStream. connectTls dials with host, port, server name, CA file, verify flag, and timeout.</p>
+      <p>Use acceptTlsWithContext on the server side and dropTlsConnection plus dropServerContext to release resources.</p>
+      <p>Results carry TlsConnection with error::Error.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/net/tls.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">struct TlsConnection @public;
+fn newTlsConnection(stream: tcp::TcpStream, ssl: ptr, active: bool) TlsConnection @public;
+fn dropTlsConnection(connection: ptr[TlsConnection]) void @public @deallocator;
+fn dropServerContext(context: ptr) void @public;
+fn connectTls(host: CString, port: u16, serverName: CString, caFile: CString, verifyPeer: bool, timeoutMs: u32) result::Result[TlsConnection, error::Error] @public;
+fn acceptTlsWithContext(stream: tcp::TcpStream, context: ptr, timeoutMs: u32) result::Result[TlsConnection, error::Error] @public;
+fn createServerContext(certificate: CString, privateKey: CString) result::Result[ptr, error::Error] @public;
+fn readTls(connection: ptr[TlsConnection], buffer: ptr[u8], length: usize) result::Result[usize, error::Error] @public;
+fn acceptServerTls(stream: tcp::TcpStream, certificate: CString, privateKey: CString, timeoutMs: u32) result::Result[TlsConnection, error::Error] @public;
+fn writeTls(connection: ptr[TlsConnection], buffer: ptr[u8], length: usize) result::Result[usize, error::Error] @public;
+fn closeTls(connection: ptr[TlsConnection]) void @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::net::tls;
+import std::net::tcp;
+
+fn adoptTls(handle: s64) tls::TlsConnection @public {
+    var s := tcp::newTcpStream(handle);
+    return tls::newTlsConnection(s, nullptr, false);
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Timeouts are milliseconds; verifyPeer selects certificate verification.</p>
+      <p>Connections own both the TLS session and the underlying stream.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Drop every connection and server context exactly once.</li>
+        <li>Check Result status before using the connection.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

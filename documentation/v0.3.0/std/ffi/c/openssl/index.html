@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c::openssl v0.3.0 | Thrust</title>
+  <meta name="description" content="Raw C openssl symbols with platform constants.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/ffi/c/openssl/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c::openssl | Thrust">
+  <meta property="og:description" content="Raw C openssl symbols with platform constants.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/ffi-c-openssl.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/ffi/c/openssl/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c::openssl | Thrust">
+  <meta name="twitter:description" content="Raw C openssl symbols with platform constants.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/ffi-c-openssl.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c::openssl (v0.3.0)</h1>
+      <p>Raw C openssl symbols with platform constants.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::ffi::c::openssl module exposes the raw OpenSSL C layer as constants and extern functions without wrapping them.</p>
+      <p>Use it when a C symbol is needed directly. Most application code should prefer the safe wrapper module.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/ffi/c/openssl.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const SSL_FILETYPE_PEM: s32 @public = 1;
+const SSL_VERIFY_NONE: s32 @public = 0;
+const SSL_VERIFY_PEER: s32 @public = 1;
+const X509_V_OK: s64 @public = 0;
+const SSL_ERROR_ZERO_RETURN: s32 @public = 6;
+const SSL_ERROR_WANT_READ: s32 @public = 2;
+const SSL_ERROR_WANT_WRITE: s32 @public = 3;
+const SSL_CTRL_SET_TLSEXT_HOSTNAME: s32 @public = 55;
+const TLS_EXT_NAMETYPE_HOST_NAME: s64 @public = 0;
+const SSL_CTRL_SET_MIN_PROTO_VERSION: s32 @public = 123;
+const TLS1_2_VERSION: s64 @public = 0x0303;
+fn openSslInit(options: u64, settings: ptr) s32 @public @extern(&quot;OPENSSL_init_ssl&quot;) @convention(&quot;C&quot;);
+fn tlsClientMethod() ptr @public @extern(&quot;TLS_client_method&quot;) @convention(&quot;C&quot;);
+fn tlsServerMethod() ptr @public @extern(&quot;TLS_server_method&quot;) @convention(&quot;C&quot;);
+fn sslCtxNew(method: ptr) ptr @public @extern(&quot;SSL_CTX_new&quot;) @convention(&quot;C&quot;);
+fn sslCtxFree(context: ptr) void @public @extern(&quot;SSL_CTX_free&quot;) @convention(&quot;C&quot;);
+fn sslNew(context: ptr) ptr @public @extern(&quot;SSL_new&quot;) @convention(&quot;C&quot;);
+fn sslFree(ssl: ptr) void @public @extern(&quot;SSL_free&quot;) @convention(&quot;C&quot;);
+fn sslSetFd(ssl: ptr, descriptor: s32) s32 @public @extern(&quot;SSL_set_fd&quot;) @convention(&quot;C&quot;);
+fn sslConnect(ssl: ptr) s32 @public @extern(&quot;SSL_connect&quot;) @convention(&quot;C&quot;);
+fn sslAccept(ssl: ptr) s32 @public @extern(&quot;SSL_accept&quot;) @convention(&quot;C&quot;);
+fn sslRead(ssl: ptr, buffer: ptr, length: s32) s32 @public @extern(&quot;SSL_read&quot;) @convention(&quot;C&quot;);
+fn sslWrite(ssl: ptr, buffer: ptr, length: s32) s32 @public @extern(&quot;SSL_write&quot;) @convention(&quot;C&quot;);
+fn sslShutdown(ssl: ptr) s32 @public @extern(&quot;SSL_shutdown&quot;) @convention(&quot;C&quot;);
+fn sslSetQuietShutdown(ssl: ptr, mode: s32) void @public @extern(&quot;SSL_set_quiet_shutdown&quot;) @convention(&quot;C&quot;);
+fn sslGetError(ssl: ptr, result: s32) s32 @public @extern(&quot;SSL_get_error&quot;) @convention(&quot;C&quot;);
+fn sslGetVerifyResult(ssl: ptr) s64 @public @extern(&quot;SSL_get_verify_result&quot;) @convention(&quot;C&quot;);
+fn sslCtxUseCertificateFile(context: ptr, file: CString, kind: s32) s32 @public @extern(&quot;SSL_CTX_use_certificate_file&quot;) @convention(&quot;C&quot;);
+fn sslCtxUsePrivateKeyFile(context: ptr, file: CString, kind: s32) s32 @public @extern(&quot;SSL_CTX_use_PrivateKey_file&quot;) @convention(&quot;C&quot;);
+fn sslCtxCheckPrivateKey(context: ptr) s32 @public @extern(&quot;SSL_CTX_check_private_key&quot;) @convention(&quot;C&quot;);
+fn sslCtxLoadVerifyLocations(context: ptr, caFile: CString, caPath: CString) s32 @public @extern(&quot;SSL_CTX_load_verify_locations&quot;) @convention(&quot;C&quot;);
+fn sslCtxSetVerify(context: ptr, mode: s32, callback: ptr) void @public @extern(&quot;SSL_CTX_set_verify&quot;) @convention(&quot;C&quot;);
+fn sslCtrl(ssl: ptr, command: s32, larg: s64, argument: ptr) s64 @public @extern(&quot;SSL_ctrl&quot;) @convention(&quot;C&quot;);
+fn sslCtxCtrl(context: ptr, command: s32, larg: s64, argument: ptr) s64 @public @extern(&quot;SSL_CTX_ctrl&quot;) @convention(&quot;C&quot;);
+fn sslSet1Host(ssl: ptr, host: CString) s32 @public @extern(&quot;SSL_set1_host&quot;) @convention(&quot;C&quot;);
+fn sslGet0Param(ssl: ptr) ptr @public @extern(&quot;SSL_get0_param&quot;) @convention(&quot;C&quot;);
+fn x509VerifyParamSet1IpAsc(param: ptr, addressValue: CString) s32 @public @extern(&quot;X509_VERIFY_PARAM_set1_ip_asc&quot;) @convention(&quot;C&quot;);
+fn sslCtxSetDefaultVerifyPaths(context: ptr) s32 @public @extern(&quot;SSL_CTX_set_default_verify_paths&quot;) @convention(&quot;C&quot;);
+fn errGetError() u64 @public @extern(&quot;ERR_get_error&quot;) @convention(&quot;C&quot;);
+fn errErrorStringN(code: u64, buffer: ptr[char], length: usize) void @public @extern(&quot;ERR_error_string_n&quot;) @convention(&quot;C&quot;);</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::openssl as c;
+
+fn hasSymbol() bool @public {
+    return true;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>These declarations call directly into the platform C library.</p>
+      <p>Prefer the std wrapper unless the raw symbol is required.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Raw OpenSSL C symbols; prefer std::net::tls unless the C symbol is needed.</li>
+        <li>Raw bindings follow the C library; check return values.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

@@ -60,7 +60,7 @@
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
       <pre class="code-thrust"><code class="language-thrust">const VECDEQUE_INITIAL_CAPACITY: usize @public = 4;
-struct VecDeque [T] @public {
+struct VecDeque [T] @public;
 fn newVecDeque [T] () VecDeque[T] @public;
 fn withCapacity [T] (capacity: usize) VecDeque[T] @public;
 fn dropVecDeque [T] (deque: ptr[VecDeque[T]]) void @public @deallocator;

@@ -59,12 +59,12 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">fn getenv(name: CString)         CString @public @extern(&quot;getenv&quot;)        @convention(&quot;C&quot;);
-fn secureGetenv(name: CString)   CString @public @extern(&quot;secure_getenv&quot;) @convention(&quot;C&quot;);
+      <pre class="code-thrust"><code class="language-thrust">fn getenv(name: CString) CString @public @extern(&quot;getenv&quot;) @convention(&quot;C&quot;);
+fn secureGetenv(name: CString) CString @public @extern(&quot;secure_getenv&quot;) @convention(&quot;C&quot;);
 fn setenv(name: CString, value: CString, overwrite: s32) s32 @public @extern(&quot;setenv&quot;) @convention(&quot;C&quot;);
-fn unsetenv(name: CString)       s32     @public @extern(&quot;unsetenv&quot;)      @convention(&quot;C&quot;);
-fn clearenv()                    s32     @public @extern(&quot;clearenv&quot;)      @convention(&quot;C&quot;);
-fn putenv(assignment: CString)   s32     @public @extern(&quot;putenv&quot;)        @convention(&quot;C&quot;);</code></pre>
+fn unsetenv(name: CString) s32 @public @extern(&quot;unsetenv&quot;) @convention(&quot;C&quot;);
+fn clearenv() s32 @public @extern(&quot;clearenv&quot;) @convention(&quot;C&quot;);
+fn putenv(assignment: CString) s32 @public @extern(&quot;putenv&quot;) @convention(&quot;C&quot;);</code></pre>
     </section>
 
     <section class="container section panel docs-content">

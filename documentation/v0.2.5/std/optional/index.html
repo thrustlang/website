@@ -45,7 +45,7 @@
       <div class="docs-version-row">
         <label for="docs-version-v0.2.5">Version</label>
         <select id="docs-version-v0.2.5" class="docs-version-select" data-docs-version-select></select>
-        <span class="doc-badge">Latest</span>
+        <span class="doc-badge">Archived</span>
       </div>
     </section>
 
@@ -59,7 +59,7 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">struct Optional [T] @public
+      <pre class="code-thrust"><code class="language-thrust">struct Optional [T] @public;
 fn some [T] (item: T) Optional[T] @public;
 fn none [T] () Optional[T] @public;
 fn unwrapOr [T] (optional: ptr[Optional[T]], fallback: T) T @public;
@@ -144,6 +144,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.5/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

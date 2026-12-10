@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::json::json_value v0.3.0 | Thrust</title>
+  <meta name="description" content="Typed JSON node readers returning optionals or child handles.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/json/json_value/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::json::json_value | Thrust">
+  <meta property="og:description" content="Typed JSON node readers returning optionals or child handles.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/json-json_value.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/json/json_value/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::json::json_value | Thrust">
+  <meta name="twitter:description" content="Typed JSON node readers returning optionals or child handles.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/json-json_value.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::json::json_value (v0.3.0)</h1>
+      <p>Typed JSON node readers returning optionals or child handles.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::json::json_value module reads scalars and children from a JsonFile. Numeric readers return optionals; object and array readers return child node handles.</p>
+      <p>Use numberAt, integerAt, or unsignedAt for numbers, atKey or atKeyTString for object members, and childAt or arrayLast for arrays.</p>
+      <p>JSON_NONE marks a missing node.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/json/json_value.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const JSON_NONE: u32 @public = 0xFFFFFFFF;
+enum JsonKind @public;
+enum JsonNumberKind @public;
+fn numberAt(file: ptr[json_file::JsonFile], node: u32) optional::Optional[f64] @public;
+fn unsignedAt(file: ptr[json_file::JsonFile], node: u32) optional::Optional[u64] @public;
+fn arrayLast(file: ptr[json_file::JsonFile], node: u32) u32 @public;
+fn atKeyTString(file: ptr[json_file::JsonFile], object: u32, key: ptr[tstring::TString]) u32 @public;
+fn atKey(file: ptr[json_file::JsonFile], object: u32, key: CString) u32 @public;
+fn childAt(file: ptr[json_file::JsonFile], node: u32, index: usize) u32 @public;
+fn integerAt(file: ptr[json_file::JsonFile], node: u32) optional::Optional[s64] @public;
+fn childCount(file: ptr[json_file::JsonFile], node: u32) usize @public;
+fn boolAt(file: ptr[json_file::JsonFile], node: u32) optional::Optional[bool] @public;
+fn objectKeyAt(file: ptr[json_file::JsonFile], object: u32, index: usize) ptr[tstring::TString] @public;
+fn isValidNode(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn nodeCount(file: ptr[json_file::JsonFile]) usize @public;
+fn kind(file: ptr[json_file::JsonFile], node: u32) u8 @public;
+fn numberKind(file: ptr[json_file::JsonFile], node: u32) u8 @public;
+fn firstChild(file: ptr[json_file::JsonFile], node: u32) u32 @public;
+fn nextSibling(file: ptr[json_file::JsonFile], node: u32) u32 @public;
+fn isOk(file: ptr[json_file::JsonFile]) bool @public;
+fn hasError(file: ptr[json_file::JsonFile]) bool @public;
+fn errorKind(file: ptr[json_file::JsonFile]) u8 @public;
+fn errorOffset(file: ptr[json_file::JsonFile]) usize @public;
+fn errorLine(file: ptr[json_file::JsonFile]) u32 @public;
+fn errorColumn(file: ptr[json_file::JsonFile]) u32 @public;
+fn root(file: ptr[json_file::JsonFile]) u32 @public;
+fn isJsonInteger(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn isJsonUnsignedNumber(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn isJsonFloat(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn stringAt(file: ptr[json_file::JsonFile], node: u32) optional::Optional[ptr[tstring::TString]] @public;
+fn rawNumberAt(file: ptr[json_file::JsonFile], node: u32) optional::Optional[ptr[tstring::TString]] @public;
+fn arrayLengthAt(file: ptr[json_file::JsonFile], node: u32) optional::Optional[usize] @public;
+fn objectLengthAt(file: ptr[json_file::JsonFile], node: u32) optional::Optional[usize] @public;
+fn arrayGet(file: ptr[json_file::JsonFile], node: u32, index: usize) u32 @public;
+fn arrayFirst(file: ptr[json_file::JsonFile], node: u32) u32 @public;
+fn objectValueAt(file: ptr[json_file::JsonFile], object: u32, index: usize) u32 @public;
+fn isJsonNull(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn isJsonBool(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn isJsonNumber(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn isJsonString(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn isJsonArray(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn isJsonObject(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn hasKey(file: ptr[json_file::JsonFile], object: u32, key: CString) bool @public;
+fn hasKeyTString(file: ptr[json_file::JsonFile], object: u32, key: ptr[tstring::TString]) bool @public;
+fn keyOf(file: ptr[json_file::JsonFile], node: u32) ptr[tstring::TString] @public;
+fn textOf(file: ptr[json_file::JsonFile], node: u32) ptr[tstring::TString] @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::json::json_value;
+import std::json::json_parser;
+import std::json::json_file;
+
+fn main() s32 @public {
+    var text: array[char; 5] = fixed[&#x27;[&#x27;, &#x27;1&#x27;, &#x27;,&#x27;, &#x27;2&#x27;, &#x27;]&#x27;];
+    var f := json_parser::parseBytesStrict((ref text) as ptr[char], 5);
+
+    var n: u32 = json_value::arrayLast(ref f, 0);
+    var ok: bool = n != json_value::JSON_NONE;
+
+    json_file::dropJsonFile(ref f);
+    if ok {
+        return 0;
+    }
+    return 1;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Optional readers are empty when the node is absent or has the wrong type.</p>
+      <p>Child handles are borrowed from the file.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Check optionals and JSON_NONE before reading values.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

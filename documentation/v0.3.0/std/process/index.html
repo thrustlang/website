@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::process v0.3.0 | Thrust</title>
+  <meta name="description" content="Child process status, stdio policy, and exit helpers.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/process/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::process | Thrust">
+  <meta property="og:description" content="Child process status, stdio policy, and exit helpers.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/process.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/process/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::process | Thrust">
+  <meta name="twitter:description" content="Child process status, stdio policy, and exit helpers.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/process.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::process (v0.3.0)</h1>
+      <p>Child process status, stdio policy, and exit helpers.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::process module exposes child state constants, stdio policy bytes, and the ExitStatus family used to report termination.</p>
+      <p>Use CHILD_RUNNING, CHILD_EXITED, CHILD_WAITED, and CHILD_FAILED to interpret state, and STDIO_INHERIT, STDIO_NULL, STDIO_PIPED, or STDIO_RAW to describe each stream.</p>
+      <p>Handles use INVALID_HANDLE and descriptors use INVALID_DESCRIPTOR as sentinels.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/process.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const CHILD_RUNNING: u32 @public = 0;
+const CHILD_EXITED: u32 @public = 1;
+const CHILD_WAITED: u32 @public = 2;
+const CHILD_FAILED: u32 @public = 3;
+const INVALID_HANDLE: s64 @public = -1;
+const INVALID_DESCRIPTOR: s32 @public = -1;
+const STDIO_INHERIT: u8 @public = 0;
+const STDIO_NULL: u8 @public = 1;
+const STDIO_PIPED: u8 @public = 2;
+const STDIO_RAW: u8 @public = 3;
+enum ProcessErrorKind @public;
+struct ProcessError @public;
+struct ExitStatus @public;
+struct ExitStatusError @public;
+struct Stdio @public;
+struct ChildStdin @public;
+struct ChildStdout @public;
+struct ChildStderr @public;
+struct Command @public;
+struct Child @public;
+struct Output @public;
+fn newProcessError(kind: u32, code: s32) ProcessError @public;
+fn newExitStatus() ExitStatus @public;
+fn exitedStatus(code: s32) ExitStatus @public;
+fn signaledStatus(signal: s32) ExitStatus @public;
+fn newStdio() Stdio @public;
+fn inherit() Stdio @public;
+fn nullStdio() Stdio @public;
+fn piped() Stdio @public;
+fn fromRaw(handle: s64) Stdio @public;
+fn newChildStdin() ChildStdin @public;
+fn newChildStdout() ChildStdout @public;
+fn newChildStderr() ChildStderr @public;
+fn newChild() Child @public;
+fn newOutput() Output @public;
+fn newCommandEmpty() Command @public;
+fn newCommand(program: CString) Command @public;
+fn newCommandFromTString(program: ptr[tstring::TString]) Command @public;
+fn processSuccess [T] (value: T) result::Result[T, ProcessError] @public;
+fn processFailure [T] (value: T, error: ProcessError) result::Result[T, ProcessError] @public;
+fn clearProcessError(error: ptr[ProcessError]) void @public;
+fn isProcessErrorSet(error: ptr[ProcessError]) bool @public;
+fn dropExitStatus(status: ptr[ExitStatus]) void @public @deallocator;
+fn dropStdio(stdio: ptr[Stdio]) void @public @deallocator;
+fn dropChildStdin(stream: ptr[ChildStdin]) void @public @deallocator;
+fn dropChildStdout(stream: ptr[ChildStdout]) void @public @deallocator;
+fn dropChildStderr(stream: ptr[ChildStderr]) void @public @deallocator;
+fn dropOutput(output: ptr[Output]) void @public @deallocator;
+fn dropChild(child: ptr[Child]) void @public @deallocator;
+fn dropCommand(command: ptr[Command]) void @public @deallocator;
+fn arg(command: ptr[Command], value: CString) void @public;
+fn argTString(command: ptr[Command], value: ptr[tstring::TString]) void @public;
+fn args(command: ptr[Command], values: ptr[vec::Vector[tstring::TString]]) void @public;
+fn env(command: ptr[Command], key: CString, value: CString) void @public;
+fn envTString(command: ptr[Command], key: ptr[tstring::TString], value: ptr[tstring::TString]) void @public;
+fn envs(command: ptr[Command], values: ptr[vec::Vector[tstring::TString]]) void @public;
+fn envClear(command: ptr[Command]) void @public;
+fn envRemove(command: ptr[Command], key: CString) void @public;
+fn currentDir(command: ptr[Command], value: CString) void @public;
+fn currentDirPath(command: ptr[Command], value: ptr[path::Path]) void @public;
+fn stdin(command: ptr[Command], mode: Stdio) void @public;
+fn stdout(command: ptr[Command], mode: Stdio) void @public;
+fn stderr(command: ptr[Command], mode: Stdio) void @public;
+fn program(command: ptr[Command]) ptr[tstring::TString] @public;
+fn argumentCount(command: ptr[Command]) usize @public;
+fn argumentAt(command: ptr[Command], index: usize) ptr[tstring::TString] @public;
+fn success(status: ptr[ExitStatus]) bool @public;
+fn isExited(status: ptr[ExitStatus]) bool @public;
+fn isSignaled(status: ptr[ExitStatus]) bool @public;
+fn code(status: ptr[ExitStatus]) optional::Optional[s32] @public;
+fn signal(status: ptr[ExitStatus]) optional::Optional[s32] @public;
+fn exitOk(status: ptr[ExitStatus]) result::Result[bool, ExitStatusError] @public;
+fn id() u32 @public;
+fn exit(codeValue: s32) void @public @noReturn;
+fn abort() void @public @noReturn;
+fn childId(child: ptr[Child]) u32 @public;
+fn getChildId(child: ptr[Child]) u32 @public;
+fn isRunning(child: ptr[Child]) bool @public;
+fn hasExited(child: ptr[Child]) bool @public;
+fn hasWaited(child: ptr[Child]) bool @public;
+fn stdioKind(stdio: ptr[Stdio]) u8 @public;
+fn isInherit(stdio: ptr[Stdio]) bool @public;
+fn isNull(stdio: ptr[Stdio]) bool @public;
+fn isPiped(stdio: ptr[Stdio]) bool @public;
+fn isRaw(stdio: ptr[Stdio]) bool @public;
+fn rawHandle(stdio: ptr[Stdio]) s64 @public;
+fn closeChildStdin(stream: ptr[ChildStdin]) bool @public;
+fn closeChildStdout(stream: ptr[ChildStdout]) bool @public;
+fn closeChildStderr(stream: ptr[ChildStderr]) bool @public;
+fn closeChild(child: ptr[Child]) void @public;
+fn spawn(command: ptr[Command]) result::Result[Child, ProcessError] @public;
+fn wait(child: ptr[Child]) result::Result[ExitStatus, ProcessError] @public;
+fn tryWait(child: ptr[Child]) result::Result[optional::Optional[ExitStatus], ProcessError] @public;
+fn kill(child: ptr[Child]) result::Result[bool, ProcessError] @public;
+fn waitWithOutput(child: ptr[Child]) result::Result[Output, ProcessError] @public;
+fn output(command: ptr[Command]) result::Result[Output, ProcessError] @public;
+fn status(command: ptr[Command]) result::Result[ExitStatus, ProcessError] @public;
+fn takeStdin(child: ptr[Child]) optional::Optional[ChildStdin] @public;
+fn takeStdout(child: ptr[Child]) optional::Optional[ChildStdout] @public;
+fn takeStderr(child: ptr[Child]) optional::Optional[ChildStderr] @public;
+fn writeAllBytes(stream: ptr[ChildStdin], buffer: ptr[u8], length: usize) result::Result[usize, ProcessError] @public;
+fn flushStdin(stream: ptr[ChildStdin]) result::Result[bool, ProcessError] @public;
+fn readStdout(stream: ptr[ChildStdout], buffer: ptr[u8], length: usize) result::Result[usize, ProcessError] @public;
+fn readStderr(stream: ptr[ChildStderr], buffer: ptr[u8], length: usize) result::Result[usize, ProcessError] @public;
+fn readAllStdoutBytes(stream: ptr[ChildStdout]) result::Result[vec::Vector[u8], ProcessError] @public;
+fn readAllStderrBytes(stream: ptr[ChildStderr]) result::Result[vec::Vector[u8], ProcessError] @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::process;
+
+fn isRunning(state: u32) bool @public {
+    return state == process::CHILD_RUNNING;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>ExitStatus and ExitStatusError separate a clean exit from a wait or spawn failure.</p>
+      <p>Stdio policy is selected per stream before spawning.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Child handles are OS resources; wait for or release them explicitly.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

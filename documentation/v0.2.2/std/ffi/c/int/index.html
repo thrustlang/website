@@ -59,13 +59,13 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">fn atoi(text: CString)                                  s32 @public @extern(&quot;atoi&quot;)    @convention(&quot;C&quot;);
-fn atol(text: CString)                                  s64 @public @extern(&quot;atol&quot;)    @convention(&quot;C&quot;);
-fn atoll(text: CString)                                 s64 @public @extern(&quot;atoll&quot;)   @convention(&quot;C&quot;);
-fn strtol(text: CString, end: ptr[ptr], base: s32)      s64 @public @extern(&quot;strtol&quot;)  @convention(&quot;C&quot;);
-fn strtoll(text: CString, end: ptr[ptr], base: s32)     s64 @public @extern(&quot;strtoll&quot;) @convention(&quot;C&quot;);
-fn strtoul(text: CString, end: ptr[ptr], base: s32)     u64 @public @extern(&quot;strtoul&quot;) @convention(&quot;C&quot;);
-fn strtoull(text: CString, end: ptr[ptr], base: s32)    u64 @public @extern(&quot;strtoull&quot;) @convention(&quot;C&quot;);</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">fn atoi(text: CString) s32 @public @extern(&quot;atoi&quot;) @convention(&quot;C&quot;);
+fn atol(text: CString) s64 @public @extern(&quot;atol&quot;) @convention(&quot;C&quot;);
+fn atoll(text: CString) s64 @public @extern(&quot;atoll&quot;) @convention(&quot;C&quot;);
+fn strtol(text: CString, end: ptr[ptr], base: s32) s64 @public @extern(&quot;strtol&quot;) @convention(&quot;C&quot;);
+fn strtoll(text: CString, end: ptr[ptr], base: s32) s64 @public @extern(&quot;strtoll&quot;) @convention(&quot;C&quot;);
+fn strtoul(text: CString, end: ptr[ptr], base: s32) u64 @public @extern(&quot;strtoul&quot;) @convention(&quot;C&quot;);
+fn strtoull(text: CString, end: ptr[ptr], base: s32) u64 @public @extern(&quot;strtoull&quot;) @convention(&quot;C&quot;);</code></pre>
     </section>
 
     <section class="container section panel docs-content">
@@ -137,6 +137,7 @@ fn parseColorChannel(text: CString) u32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.2/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

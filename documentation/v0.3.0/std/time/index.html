@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::time v0.3.0 | Thrust</title>
+  <meta name="description" content="Duration, instant, and system-time helpers with explicit units.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/time/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::time | Thrust">
+  <meta property="og:description" content="Duration, instant, and system-time helpers with explicit units.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/time.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/time/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::time | Thrust">
+  <meta name="twitter:description" content="Duration, instant, and system-time helpers with explicit units.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/time.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::time (v0.3.0)</h1>
+      <p>Duration, instant, and system-time helpers with explicit units.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::time module defines Duration, Instant, and SystemTime plus nanosecond and second constants such as NANOS_PER_SEC and SECS_PER_DAY.</p>
+      <p>Use newDuration for seconds plus nanos, TryDurationFromSecsF64 for float input, and the SystemTime helpers to read the wall clock.</p>
+      <p>Units are explicit in every constructor; there is no implicit millisecond default.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/time.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const NANOS_PER_SEC: u64 @public = 1000000000;
+const NANOS_PER_MILLI: u64 @public = 1000000;
+const NANOS_PER_MICRO: u64 @public = 1000;
+const MICROS_PER_SEC: u64 @public = 1000000;
+const MILLIS_PER_SEC: u64 @public = 1000;
+const SECS_PER_MINUTE: u64 @public = 60;
+const SECS_PER_HOUR: u64 @public = 3600;
+const SECS_PER_DAY: u64 @public = 86400;
+struct Duration @public;
+struct SystemTime @public;
+struct Instant @public;
+struct SystemTimeError @public;
+fn TryDurationFromSecsF64(seconds: f64) optional::Optional[Duration] @public;
+fn newDuration(secs: u64, nanos: u32) Duration @public;
+fn zeroDuration() Duration @public;
+fn maxDuration() Duration @public;
+fn newSystemTimeError(duration: Duration) SystemTimeError @public;
+fn fromSecs(secs: u64) Duration @public;
+fn fromMillis(millis: u64) Duration @public;
+fn fromMicros(micros: u64) Duration @public;
+fn fromNanos(nanos: u64) Duration @public;
+fn unixEpoch() SystemTime @public;
+fn sleep(duration: Duration) void @public;
+fn instantNow() Instant @public;
+fn systemTimeCheckedAdd(time: SystemTime, duration: Duration) optional::Optional[SystemTime] @public;
+fn instantCheckedAdd(time: Instant, duration: Duration) optional::Optional[Instant] @public;
+fn systemTimeCheckedSub(time: SystemTime, duration: Duration) optional::Optional[SystemTime] @public;
+fn instantCheckedSub(time: Instant, duration: Duration) optional::Optional[Instant] @public;
+fn systemTimeNow() SystemTime @public;
+fn durationCheckedMul(value: Duration, factor: u32) optional::Optional[Duration] @public;
+fn durationCheckedSub(left: Duration, right: Duration) optional::Optional[Duration] @public;
+fn durationCheckedAdd(left: Duration, right: Duration) optional::Optional[Duration] @public;
+fn durationCompare(left: Duration, right: Duration) s32 @public;
+fn systemTimeDurationSince(time: SystemTime, earlier: SystemTime) result::Result[Duration, SystemTimeError] @public;
+fn instantDurationSince(time: Instant, earlier: Instant) result::Result[Duration, SystemTimeError] @public;
+fn durationCheckedDiv(value: Duration, divisor: u32) optional::Optional[Duration] @public;
+fn durationSaturatingDiv(value: Duration, divisor: u32) Duration @public;
+fn durationAsMillis(value: Duration) u64 @public;
+fn durationAsMicros(value: Duration) u64 @public;
+fn durationAsNanos(value: Duration) u64 @public;
+fn durationSaturatingAdd(left: Duration, right: Duration) Duration @public;
+fn durationSaturatingSub(left: Duration, right: Duration) Duration @public;
+fn durationSaturatingMul(value: Duration, factor: u32) Duration @public;
+fn instantElapsed(time: Instant) Duration @public;
+fn durationMin(left: Duration, right: Duration) Duration @public;
+fn durationMax(left: Duration, right: Duration) Duration @public;
+fn durationEquals(left: Duration, right: Duration) bool @public;
+fn durationAsSecs(value: Duration) u64 @public;
+fn durationSubsecNanos(value: Duration) u32 @public;
+fn durationSubsecMillis(value: Duration) u32 @public;
+fn durationSubsecMicros(value: Duration) u32 @public;
+fn durationAsSecsF64(value: Duration) f64 @public;
+fn isDurationZero(value: Duration) bool @public;
+fn systemTimeElapsed(time: SystemTime) result::Result[Duration, SystemTimeError] @public;
+fn systemTimeCompare(left: SystemTime, right: SystemTime) s32 @public;
+fn systemTimeEquals(left: SystemTime, right: SystemTime) bool @public;
+fn systemTimeErrorDuration(error: SystemTimeError) Duration @public;
+fn instantCompare(left: Instant, right: Instant) s32 @public;
+fn instantEquals(left: Instant, right: Instant) bool @public;
+fn sleepMillis(milliseconds: u64) void @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::time;
+
+fn main() s32 @public {
+    var d := time::newDuration(1, 500000000);
+    var ok: bool = time::durationAsNanos(d) == 1500000000;
+    if ok {
+        return 0;
+    }
+    return 1;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>TryDurationFromSecsF64 returns an optional because negative or out-of-range input has no duration.</p>
+      <p>Instant is monotonic for measuring spans; SystemTime reports wall-clock time and can carry an error.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

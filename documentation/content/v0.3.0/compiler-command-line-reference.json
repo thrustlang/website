@@ -1,0 +1,1433 @@
+{
+  "title": "Compiler Command Line Reference",
+  "summary": "Detailed reference for the Thrust compiler command line flags.",
+  "source": "thrustc/thrustc_cli/src/help.rs",
+  "overview": [
+    "This section explains the command line flags available in the Thrust Compiler and what each group of options is for in normal workflows.",
+    "Use it as a practical reference when you need to choose a target, tune optimization, inspect compiler output, configure linking, or control diagnostics.",
+    "Each category groups together the public flags shown by the compiler help and includes accepted values, examples, and short usage notes."
+  ],
+  "usage": [
+    "thrustc main.thrust -opt O2 -emit llvm-ir",
+    "thrustc main.thrust -target-triple x86_64-pc-linux-gnu -abi webassembly",
+    "thrustc main.thrust --help emit"
+  ],
+  "categories": [
+    {
+      "slug": "general",
+      "title": "General Commands",
+      "summary": "Entry-point commands for help, version, and diagnostic explanations.",
+      "intro": "These commands are the top-level CLI entry points for getting help text, checking the compiler version, or reading a diagnostic explanation.",
+      "flags": [
+        {
+          "name": "-h",
+          "aliases": [
+            "--help"
+          ],
+          "takes_value": true,
+          "value_syntax": "optional help topic",
+          "allowed_values": [
+            "opt",
+            "emit",
+            "print",
+            "code-model",
+            "reloc-model",
+            "sanitizer",
+            "symbol-linkage-strategy",
+            "denormal-floating-point-behavior",
+            "denormal-floating-point-32-bits-behavior"
+          ],
+          "description": "Show the compiler help message.",
+          "details": [
+            "Without a topic, it prints the full command line help. With a supported topic, it prints the focused help for that flag family."
+          ],
+          "examples": [
+            "thrustc --help",
+            "thrustc --help emit"
+          ],
+          "notes": [
+            "Topics are optional. Unsupported topics fall back to the general help output.",
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-v",
+          "aliases": [
+            "--version"
+          ],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Print the compiler version and exit.",
+          "details": [
+            "Prints the compiler version string and exits without starting a compilation."
+          ],
+          "examples": [
+            "thrustc --version"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--explain",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "diagnostic code",
+          "allowed_values": [
+            "E0001",
+            "W0001"
+          ],
+          "description": "Show the explanation for a compiler error or warning code.",
+          "details": [
+            "Prints the longer explanation for a compiler error or warning code."
+          ],
+          "examples": [
+            "thrustc --explain E0001"
+          ],
+          "notes": [
+            "The exact available codes depend on the compiler version.",
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "linkage",
+      "title": "Linkage Flags",
+      "summary": "Flags that select or configure the external linker toolchain.",
+      "intro": "These flags control which external C or C++ compiler participates in the linking stage and what raw arguments it receives.",
+      "flags": [
+        {
+          "name": "-link-with-clang",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "path/to/clang",
+          "allowed_values": [],
+          "description": "Specify the external Clang binary used for the linking stage.",
+          "details": [
+            "Forces the linker driver to use the given Clang binary instead of detecting one automatically."
+          ],
+          "examples": [
+            "thrustc main.thrust -link-with-clang /usr/bin/clang"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-link-with-gcc",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "path/to/gcc",
+          "allowed_values": [],
+          "description": "Specify the external GCC binary used for the linking stage.",
+          "details": [
+            "Forces the linker driver to use the given GCC binary."
+          ],
+          "examples": [
+            "thrustc main.thrust -link-with-gcc /usr/bin/gcc"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-cc-args",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "\"-lm;-lz\"",
+          "allowed_values": [],
+          "description": "Forward raw arguments to the active external C or C++ linking compiler.",
+          "details": [
+            "Passes raw arguments to the external C or C++ linker. Separate multiple arguments with spaces or semicolons."
+          ],
+          "examples": [
+            "thrustc main.thrust -cc-args \"-lm;-lz\""
+          ],
+          "notes": [
+            "This value is treated as a raw argument list and is split by the CLI preprocessor.",
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "compiler-flags",
+      "title": "Compiler Flags",
+      "summary": "Core compilation, backend, target, JIT, ABI, std, and debug flags.",
+      "intro": "These flags shape the compilation pipeline itself: targets, emitted representations, JIT execution, ABI decisions, standard library resolution, and debug information.",
+      "flags": [
+        {
+          "name": "-build-dir",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "path/to/build",
+          "allowed_values": [],
+          "description": "Set the directory used for generated compiler artifacts.",
+          "details": [
+            "Sets the directory where the compiler writes emitted files, intermediates, and temporary build outputs."
+          ],
+          "examples": [
+            "thrustc main.thrust -build-dir build/"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-tools-dir",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "path/to/tools",
+          "allowed_values": [],
+          "description": "Set the compiler tools directory used to find external helper tools.",
+          "details": [
+            "Sets the root directory where the compiler looks for external helper tools."
+          ],
+          "examples": [
+            "thrustc main.thrust -tools-dir ./tools"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-target",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "architecture name",
+          "allowed_values": [
+            "x86_64"
+          ],
+          "description": "Set the target architecture.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust -target x86_64"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-target-triple",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "target triple",
+          "allowed_values": [
+            "x86_64-pc-linux-gnu",
+            "x86_64-pc-windows-msvc"
+          ],
+          "description": "Set the full target triple used for code generation and linking decisions.",
+          "details": [
+            "Sets the operating system, architecture, vendor, and ABI assumptions used for code generation and linking."
+          ],
+          "examples": [
+            "thrustc main.thrust -target-triple x86_64-pc-linux-gnu"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-cpu",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "cpu name",
+          "allowed_values": [
+            "haswell",
+            "alderlake",
+            "ivybridge",
+            "pentium",
+            "pantherlake"
+          ],
+          "description": "Select the CPU model used for optimization and code generation tuning.",
+          "details": [
+            "Selects the CPU model used for instruction selection and optimization tuning."
+          ],
+          "examples": [
+            "thrustc main.thrust -cpu haswell"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-cpu-enable-features",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "feature;feature",
+          "allowed_values": [
+            "sse2",
+            "cx16",
+            "sahf",
+            "tbm"
+          ],
+          "description": "Enable specific CPU features in addition to the CPU baseline.",
+          "details": [
+            "Adds the listed CPU features to the active CPU baseline."
+          ],
+          "examples": [
+            "thrustc main.thrust -cpu-enable-features sse2;cx16"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-cpu-disable-features",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "feature;feature",
+          "allowed_values": [
+            "sse2",
+            "cx16",
+            "sahf",
+            "tbm"
+          ],
+          "description": "Disable specific CPU features from the active configuration.",
+          "details": [
+            "Removes the listed CPU features from the active CPU configuration."
+          ],
+          "examples": [
+            "thrustc main.thrust -cpu-disable-features tbm"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-cpu-features",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "+feature,-feature",
+          "allowed_values": [
+            "+sse2",
+            "+cx16",
+            "+sahf",
+            "-tbm"
+          ],
+          "description": "Replace the CPU feature set with an explicit signed list.",
+          "details": [
+            "Replaces the active CPU feature set with an explicit signed list."
+          ],
+          "examples": [
+            "thrustc main.thrust -cpu-features +sse2,+cx16,-tbm"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-emit",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "artifact kind",
+          "allowed_values": [
+            "llvm-bc",
+            "llvm-ir",
+            "asm",
+            "unopt-llvm-ir",
+            "unopt-llvm-bc",
+            "unopt-asm",
+            "obj",
+            "unchecked-pretty-ast",
+            "unchecked-ast",
+            "pretty-ast",
+            "ast",
+            "pretty-tokens",
+            "tokens"
+          ],
+          "description": "Emit one selected compilation artifact instead of performing only the default end-to-end flow.",
+          "details": [
+            "Writes the selected compilation artifact to a file instead of running only the default end-to-end flow."
+          ],
+          "examples": [
+            "thrustc main.thrust -emit llvm-ir"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-print",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "printable unit",
+          "allowed_values": [
+            "llvm-ir",
+            "unopt-llvm-ir",
+            "asm",
+            "unopt-asm",
+            "unchecked-pretty-ast",
+            "unchecked-ast",
+            "pretty-ast",
+            "ast",
+            "pretty-tokens",
+            "tokens"
+          ],
+          "description": "Print one selected compilation representation to standard output.",
+          "details": [
+            "Writes the selected compilation representation to standard output."
+          ],
+          "examples": [
+            "thrustc main.thrust -print tokens"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-opt",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "optimization level",
+          "allowed_values": [
+            "O0",
+            "O1",
+            "O2",
+            "O3",
+            "Os",
+            "Oz"
+          ],
+          "description": "Choose the optimization level.",
+          "details": [
+            "Sets the optimization level: O0 disables optimization, O1 to O3 increase it, and Os or Oz favor smaller output."
+          ],
+          "examples": [
+            "thrustc main.thrust -opt O2"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-stop-at",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "pipeline stage",
+          "allowed_values": [
+            "lexing",
+            "parsing",
+            "scope-analysis",
+            "ast-verification",
+            "type-checking",
+            "general-analysis",
+            "attribute-checking",
+            "linter",
+            "compiler-intrinsic-checking",
+            "compiler-callconventions-checking",
+            "codegen"
+          ],
+          "description": "Stop the pipeline after a selected compiler stage.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust -stop-at parsing"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-reloc-model",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "relocation model",
+          "allowed_values": [
+            "static",
+            "pic",
+            "dynamic-no-pic"
+          ],
+          "description": "Select how the backend handles relocations and external symbol references.",
+          "details": [
+            "Selects the relocation model used for addresses and external symbol references."
+          ],
+          "examples": [
+            "thrustc main.thrust -reloc-model pic"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-code-model",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "code model",
+          "allowed_values": [
+            "small",
+            "medium",
+            "large",
+            "kernel"
+          ],
+          "description": "Choose the backend code model.",
+          "details": [
+            "Selects the code model, which sets assumptions about code and data placement in the address space."
+          ],
+          "examples": [
+            "thrustc main.thrust -code-model small"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-macos-version",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "version",
+          "allowed_values": [
+            "15.0.0"
+          ],
+          "description": "Set the macOS SDK or deployment version used for Apple targets.",
+          "details": [
+            "Sets the macOS deployment version used for Apple targets."
+          ],
+          "examples": [
+            "thrustc main.thrust -macos-version 15.0.0"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-ios-version",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "version",
+          "allowed_values": [
+            "17.4.0"
+          ],
+          "description": "Set the iOS SDK or deployment version used for Apple mobile targets.",
+          "details": [
+            "Sets the iOS deployment version used for Apple mobile targets."
+          ],
+          "examples": [
+            "thrustc main.thrust -ios-version 17.4.0"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-cuda-version",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "version",
+          "allowed_values": [
+            "2.0"
+          ],
+          "description": "Set the NVIDIA CUDA version used for CUDA-oriented compilation flows.",
+          "details": [
+            "Sets the CUDA version used for CUDA-specific ABI and backend decisions."
+          ],
+          "examples": [
+            "thrustc kernel.thrust -cuda-version 2.0"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-jit",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Enable the JIT execution mode.",
+          "details": [
+            "Prepares the program for in-process execution through the JIT instead of only writing output files."
+          ],
+          "examples": [
+            "thrustc main.thrust -jit"
+          ],
+          "notes": [
+            "Some other JIT flags only make sense when this flag is already active."
+          ]
+        },
+        {
+          "name": "-jit-libc",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "path/to/libc.so",
+          "allowed_values": [],
+          "description": "Set the C runtime used by the JIT execution flow.",
+          "details": [
+            "Selects the C runtime library used by the JIT execution flow."
+          ],
+          "examples": [
+            "thrustc main.thrust -jit -jit-libc /usr/lib/libc.so"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-jit-link",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "path/to/library.so",
+          "allowed_values": [],
+          "description": "Add an extra shared library for JIT execution.",
+          "details": [
+            "Adds a shared library that the JIT loader uses to resolve external symbols."
+          ],
+          "examples": [
+            "thrustc main.thrust -jit -jit-link /usr/lib/libraylib.so"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-jit-entry",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "symbol name",
+          "allowed_values": [],
+          "description": "Set the entry point symbol used by JIT execution.",
+          "details": [
+            "Sets the function that the JIT runtime calls as the entry point."
+          ],
+          "examples": [
+            "thrustc main.thrust -jit -jit-entry run"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-jit-args",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "\"--foo;bar\"",
+          "allowed_values": [],
+          "description": "Pass arguments to the program executed through the JIT runtime.",
+          "details": [
+            "Passes arguments to the program executed by the JIT runtime."
+          ],
+          "examples": [
+            "thrustc main.thrust -jit -jit-args \"--name;demo\""
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-abi",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "ABI name",
+          "allowed_values": [
+            "system-v",
+            "nvidia-cuda",
+            "webassembly"
+          ],
+          "description": "Select the ABI used for code generation.",
+          "details": [
+            "Selects the ABI used for calling conventions, data passing, and interoperability with external code."
+          ],
+          "examples": [
+            "thrustc main.thrust -abi system-v",
+            "thrustc main.thrust -abi webassembly"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-mode",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "feature mode",
+          "allowed_values": [
+            "stable",
+            "unstable"
+          ],
+          "description": "Select the compiler features mode.",
+          "details": [
+            "Stable mode limits the language to stable features. Unstable mode enables experimental features."
+          ],
+          "examples": [
+            "thrustc main.thrust -mode stable"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-std",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "path/to/std",
+          "allowed_values": [],
+          "description": "Set the standard library root path.",
+          "details": [
+            "Sets the standard library root path used for module resolution."
+          ],
+          "examples": [
+            "thrustc main.thrust -std ./std"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-std-version",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "x.x.x",
+          "allowed_values": [],
+          "description": "Set the standard library version to use.",
+          "details": [
+            "Selects the versioned standard library snapshot used for resolution."
+          ],
+          "examples": [
+            "thrustc main.thrust -std-version 0.2.0"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "-dbg",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Enable generation of debug information.",
+          "details": [
+            "Enables backend debug information such as DWARF where the target supports it."
+          ],
+          "examples": [
+            "thrustc main.thrust -dbg"
+          ],
+          "notes": []
+        },
+        {
+          "name": "-dbg-for-inlining",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Emit debug information optimized for inlined functions.",
+          "details": [
+            "Emits location data that remains useful when functions are inlined."
+          ],
+          "examples": [
+            "thrustc main.thrust -dbg -dbg-for-inlining"
+          ],
+          "notes": []
+        },
+        {
+          "name": "-dbg-for-profiling",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Emit extra debug information for source-level profiling tools.",
+          "details": [
+            "Emits source mapping data for profiling tools."
+          ],
+          "examples": [
+            "thrustc main.thrust -dbg-for-profiling"
+          ],
+          "notes": []
+        },
+        {
+          "name": "-dbg-dwarf-version",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "DWARF version",
+          "allowed_values": [
+            "v4",
+            "v5"
+          ],
+          "description": "Set the DWARF version used for debug information.",
+          "details": [
+            "Selects the DWARF version used for debug information."
+          ],
+          "examples": [
+            "thrustc main.thrust -dbg-dwarf-version v5"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--disable-abi",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Disable ABI detection and ABI-specific code generation behavior.",
+          "details": [
+            "Turns off automatic ABI detection and ABI-specific code generation."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-abi"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--denormal-floating-point-behavior",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "mode list",
+          "allowed_values": [
+            "IEEE",
+            "preserve-sign-signature",
+            "transform-to-positive-zero",
+            "dynamic"
+          ],
+          "description": "Control how denormal floating-point values are handled for general floating-point operations.",
+          "details": [
+            "Sets how the backend handles denormal values in general floating-point operations."
+          ],
+          "examples": [
+            "thrustc main.thrust --denormal-floating-point-behavior IEEE"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--denormal-floating-point-32-bits-behavior",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "mode list",
+          "allowed_values": [
+            "IEEE",
+            "preserve-sign-signature",
+            "transform-to-positive-zero",
+            "dynamic"
+          ],
+          "description": "Control how denormal 32-bit floating-point values are handled.",
+          "details": [
+            "Sets denormal handling for 32-bit floating-point operations."
+          ],
+          "examples": [
+            "thrustc main.thrust --denormal-floating-point-32-bits-behavior IEEE"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--symbol-linkage-strategy",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "strategy",
+          "allowed_values": [
+            "any",
+            "exact",
+            "large",
+            "samesize",
+            "noduplicates"
+          ],
+          "description": "Choose the strategy used when symbol linkages need to be merged or reconciled.",
+          "details": [
+            "Selects how the backend reconciles multiple declarations of the same symbol."
+          ],
+          "examples": [
+            "thrustc main.thrust --symbol-linkage-strategy exact"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--stack-protector",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Enable stack protection instrumentation.",
+          "details": [
+            "Adds stack protection instrumentation to functions."
+          ],
+          "examples": [
+            "thrustc main.thrust --stack-protector"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--sanitizer",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "sanitizer",
+          "allowed_values": [
+            "address",
+            "hwaddress",
+            "memory",
+            "thread",
+            "memtag"
+          ],
+          "description": "Enable one selected sanitizer runtime and its instrumentation.",
+          "details": [
+            "Enables the selected sanitizer runtime and its instrumentation."
+          ],
+          "examples": [
+            "thrustc main.thrust --sanitizer address"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--no-sanitize",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "setting;setting",
+          "allowed_values": [
+            "bounds",
+            "coverage"
+          ],
+          "description": "Disable specific sanitizer subfeatures or code emission details.",
+          "details": [
+            "Disables selected sanitizer subfeatures or instrumentation."
+          ],
+          "examples": [
+            "thrustc main.thrust --sanitizer address --no-sanitize bounds"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--opt-passes",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "-p{passname,passname}",
+          "allowed_values": [],
+          "description": "Pass a custom LLVM optimization pass list.",
+          "details": [
+            "Replaces the default LLVM optimization pass list with the supplied list."
+          ],
+          "examples": [
+            "thrustc main.thrust --opt-passes -p{instcombine,sroa}"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--modificator-opt-passes",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "pass[=cap];pass[=cap]",
+          "allowed_values": [
+            "loopvectorization",
+            "loopunroll",
+            "loopinterleaving",
+            "loopsimplifyvectorization",
+            "mergefunctions",
+            "callgraphprofile",
+            "forgetallscevinloopunroll",
+            "licmmssaaccpromcap=0",
+            "licmmssaoptcap=0"
+          ],
+          "description": "Pass a custom modificator optimization pass list.",
+          "details": [
+            "Accepts a semicolon-separated, case-insensitive pass list. Unknown names produce a warning, and licmmssaaccpromcap or licmmssaoptcap accept a u32 after '='."
+          ],
+          "examples": [
+            "thrustc main.thrust --modificator-opt-passes loopvectorization;loopunroll",
+            "thrustc main.thrust --modificator-opt-passes licmmssaaccpromcap=16;licmmssaoptcap=32"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, '=' or ':'.",
+            "The v0.2.5 --help output still prints the stale name --modificator-passes; the parser only accepts --modificator-opt-passes."
+          ]
+        },
+        {
+          "name": "--target-triple-darwin-variant",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "variant triple",
+          "allowed_values": [
+            "arm64-apple-ios15.0-macabi"
+          ],
+          "description": "Set the Darwin target variant triple.",
+          "details": [
+            "Sets the Darwin variant triple separately from the main target triple."
+          ],
+          "examples": [
+            "thrustc main.thrust --target-triple-darwin-variant arm64-apple-ios15.0-macabi"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--enable-ansi-color",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Enable ANSI color formatting in diagnostics output.",
+          "details": [
+            "Emits ANSI escape sequences in diagnostics output."
+          ],
+          "examples": [
+            "thrustc main.thrust --enable-ansi-color"
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "slug": "disable-flags",
+      "title": "Disable Compiler Flags",
+      "summary": "Flags that switch off selected backend, math, sanitizer, or optimization behaviors.",
+      "intro": "These flags explicitly disable behavior that would otherwise be active or inferred by the compiler.",
+      "flags": [
+        {
+          "name": "--disable-frame-pointer",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Omit frame pointer emission regardless of optimization level.",
+          "details": [
+            "Omits frame pointer emission. This can reduce overhead but makes debugging and stack walking harder."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-frame-pointer"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--disable-uwtable",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Omit unwind table emission.",
+          "details": [
+            "Omits unwind tables. This reduces output size but can hurt exception handling and stack traces."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-uwtable"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--disable-direct-access-external-data",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Force external data references to be accessed indirectly instead of directly.",
+          "details": [
+            "Forces external data references through an indirect access path."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-direct-access-external-data"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--disable-rtlib-got",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Disable the runtime library dependency on the Global Offset Table.",
+          "details": [
+            "Makes runtime library references avoid the Global Offset Table, as needed by some ARM non-PIC configurations."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-rtlib-got"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--disable-safe-trapping-math",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Allow trapping math operations instead of forcing safer behavior.",
+          "details": [
+            "Allows trapping floating-point operations instead of avoiding them."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-safe-trapping-math"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--disable-safe-math",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Disable safe integer math behavior.",
+          "details": [
+            "Relaxes integer math safety checks and allows overflow-oriented behavior."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-safe-math"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--disable-default-optimizations",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Disable the default optimization work that would otherwise happen even without an explicit optimization flag.",
+          "details": [
+            "Disables baseline optimization work that runs even without an explicit -opt level."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-default-optimizations"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--disable-all-sanitizers",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Disable all sanitizers.",
+          "details": [
+            "Disables all sanitizer instrumentation for the current compilation."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-all-sanitizers"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--disable-all-cpu-features",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Disable all CPU feature toggles.",
+          "details": [
+            "Resets the CPU feature set to a minimal baseline."
+          ],
+          "examples": [
+            "thrustc main.thrust --disable-all-cpu-features"
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "slug": "warning-flags",
+      "title": "Warning Compiler Flags",
+      "summary": "Flags that suppress warning diagnostics.",
+      "intro": "These flags change which warnings are shown or suppressed during compilation.",
+      "flags": [
+        {
+          "name": "--disable-warnings",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "W0001;W0005;W0010",
+          "allowed_values": [],
+          "description": "Disable selected warning codes.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --disable-warnings W0001;W0005"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--disable-all-warnings",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Disable all general and specific warnings.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --disable-all-warnings"
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "slug": "other-flags",
+      "title": "Other Compiler Flags",
+      "summary": "Diagnostic, cleanup, export, and discovery flags.",
+      "intro": "These flags help with inspection, cleanup, diagnostic exports, and general compiler discovery tasks.",
+      "flags": [
+        {
+          "name": "--debug-clang-command",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Display the generated Clang command used during linking.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --debug-clang-command"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--debug-gcc-command",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Display the generated GCC command used during linking.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --debug-gcc-command"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--export-compiler-errors",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Export compiler error diagnostics to files.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --export-compiler-errors"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--export-compiler-warnings",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Export compiler warning diagnostics to files.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --export-compiler-warnings"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--export-diagnostics-path",
+          "aliases": [],
+          "takes_value": true,
+          "value_syntax": "diagnostics/",
+          "allowed_values": [],
+          "description": "Set the directory used for exported diagnostics.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --export-compiler-errors --export-diagnostics-path diagnostics/"
+          ],
+          "notes": [
+            "This flag accepts a value separated by a space, `=` or `:`."
+          ]
+        },
+        {
+          "name": "--clean-exported-diagnostics",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Clean the exported diagnostics directory.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --clean-exported-diagnostics"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--clean-build",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Clean the compiler build directory.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --clean-build"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--clean-tokens",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Clean the directory that stores lexical token outputs.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --clean-tokens"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--clean-assembler",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Clean the directory that stores emitted assembler files.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --clean-assembler"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--clean-llvm-ir",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Clean the directory that stores emitted LLVM IR files.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --clean-llvm-ir"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--clean-llvm-bitcode",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Clean the directory that stores emitted LLVM bitcode files.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --clean-llvm-bitcode"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--clean-objects",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Clean the directory that stores emitted object files.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --clean-objects"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--dump-compiler-version",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Write the compiler version into `COMPILER_VERSION.txt`.",
+          "details": [
+            "Writes the version string to COMPILER_VERSION.txt in the working directory."
+          ],
+          "examples": [
+            "thrustc --dump-compiler-version"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--quiet",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Suppress compiler progress and timing output while preserving diagnostics.",
+          "details": [],
+          "examples": [
+            "thrustc main.thrust --quiet"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--no-obfuscate-archive-names",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Disable file-name obfuscation for archive names.",
+          "details": [
+            "Keeps archive names readable. The final build output still uses its normal naming."
+          ],
+          "examples": [
+            "thrustc main.thrust --no-obfuscate-archive-names"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--no-obfuscate-ir",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Disable name obfuscation in emitted IR output.",
+          "details": [
+            "Keeps symbol names readable in emitted IR."
+          ],
+          "examples": [
+            "thrustc main.thrust -emit llvm-ir --no-obfuscate-ir"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--print-targets",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Print the supported targets.",
+          "details": [],
+          "examples": [
+            "thrustc --print-targets"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--print-supported-cpus",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Print the supported CPUs for the current target.",
+          "details": [],
+          "examples": [
+            "thrustc --print-supported-cpus"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--print-host-target-triple",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Print the host target triple.",
+          "details": [],
+          "examples": [
+            "thrustc --print-host-target-triple"
+          ],
+          "notes": []
+        },
+        {
+          "name": "--print-opt-passes",
+          "aliases": [],
+          "takes_value": false,
+          "value_syntax": null,
+          "allowed_values": [],
+          "description": "Print the optimization passes available through `--opt-passes`.",
+          "details": [],
+          "examples": [
+            "thrustc --print-opt-passes"
+          ],
+          "notes": []
+        }
+      ]
+    }
+  ]
+}

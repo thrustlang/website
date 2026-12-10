@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::net::httpx v0.3.0 | Thrust</title>
+  <meta name="description" content="HTTP message builders, URL parsing, and client/server helpers.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/net/httpx/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::net::httpx | Thrust">
+  <meta property="og:description" content="HTTP message builders, URL parsing, and client/server helpers.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/net-httpx.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/net/httpx/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::net::httpx | Thrust">
+  <meta name="twitter:description" content="HTTP message builders, URL parsing, and client/server helpers.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/net-httpx.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::net::httpx (v0.3.0)</h1>
+      <p>HTTP message builders, URL parsing, and client/server helpers.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::net::httpx module builds HTTP requests and responses and drives client and server flows over TCP or TLS.</p>
+      <p>Use newHttpRequest or newHttpResponse for messages, parseHttpRequest or parseHttpResponse for wire bytes, and get or post for one-shot client calls.</p>
+      <p>Connections and servers own their handles; closeHttpConnection and closeHttpServer release them.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/net/httpx.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const HTTP_VERSION_10: CString @public = &quot;HTTP/1.0&quot;;
+const HTTP_VERSION_11: CString @public = &quot;HTTP/1.1&quot;;
+const HTTP_METHOD_GET: CString @public = &quot;GET&quot;;
+const HTTP_METHOD_HEAD: CString @public = &quot;HEAD&quot;;
+const HTTP_METHOD_POST: CString @public = &quot;POST&quot;;
+const HTTP_METHOD_PUT: CString @public = &quot;PUT&quot;;
+const HTTP_METHOD_DELETE: CString @public = &quot;DELETE&quot;;
+const HTTP_METHOD_PATCH: CString @public = &quot;PATCH&quot;;
+const HTTP_METHOD_OPTIONS: CString @public = &quot;OPTIONS&quot;;
+const HTTP_HEADER_HOST: CString @public = &quot;Host&quot;;
+const HTTP_HEADER_CONTENT_LENGTH: CString @public = &quot;Content-Length&quot;;
+const HTTP_HEADER_TRANSFER_ENCODING: CString @public = &quot;Transfer-Encoding&quot;;
+const HTTP_HEADER_CONNECTION: CString @public = &quot;Connection&quot;;
+const HTTPX_NO_HEADER: ssize @public = -1;
+const HTTPX_DEFAULT_MAX_START_LINE: usize @public = 8192;
+const HTTPX_DEFAULT_MAX_HEADER_BYTES: usize @public = 65536;
+const HTTPX_DEFAULT_MAX_HEADERS: usize @public = 128;
+const HTTPX_DEFAULT_MAX_BODY_BYTES: usize @public = 16777216;
+const HTTPX_DEFAULT_MAX_CHUNK_LINE: usize @public = 128;
+const HTTPX_DEFAULT_MAX_CHUNK_BYTES: usize @public = 8388608;
+const HTTPX_DEFAULT_CONNECT_TIMEOUT_MS: u32 @public = 5000;
+const HTTPX_DEFAULT_READ_TIMEOUT_MS: u32 @public = 5000;
+const HTTPX_DEFAULT_WRITE_TIMEOUT_MS: u32 @public = 5000;
+struct HttpError @public;
+struct HttpHeader @public;
+type HttpHeaderList @public = vec::Vector[HttpHeader];
+struct HttpTlsOptions @public;
+struct HttpOptions @public;
+struct HttpUrl @public;
+struct HttpRequest @public;
+struct HttpResponse @public;
+struct HttpRequestParse @public;
+struct HttpResponseParse @public;
+struct HttpChunkedParse @public;
+struct HttpConnection @public;
+struct HttpServer @public;
+fn newHttpError() HttpError @public;
+fn newHttpHeader(name: CString, value: CString) HttpHeader @public;
+fn newHttpHeaderList() HttpHeaderList @public;
+fn newHttpTlsOptions() HttpTlsOptions @public;
+fn newHttpOptions() HttpOptions @public;
+fn newHttpUrl() HttpUrl @public;
+fn newHttpRequestEmpty() HttpRequest @public;
+fn newHttpRequest(method: CString, target: CString) HttpRequest @public;
+fn newHttpRequestParse() HttpRequestParse @public;
+fn newHttpResponseEmpty() HttpResponse @public;
+fn newHttpResponse(status: u16) HttpResponse @public;
+fn newHttpResponseParse() HttpResponseParse @public;
+fn newHttpChunkedParse() HttpChunkedParse @public;
+fn newHttpConnection() HttpConnection @public;
+fn newHttpServer() HttpServer @public;
+fn dropHttpHeader(header: ptr[HttpHeader]) void @public @deallocator;
+fn dropHttpHeaders(headers: ptr[HttpHeaderList]) void @public @deallocator;
+fn dropHttpUrl(url: ptr[HttpUrl]) void @public @deallocator;
+fn dropHttpRequest(request: ptr[HttpRequest]) void @public @deallocator;
+fn dropHttpRequestParse(parsed: ptr[HttpRequestParse]) void @public @deallocator;
+fn dropHttpResponse(response: ptr[HttpResponse]) void @public @deallocator;
+fn dropHttpResponseParse(parsed: ptr[HttpResponseParse]) void @public @deallocator;
+fn dropHttpChunkedParse(parsed: ptr[HttpChunkedParse]) void @public @deallocator;
+fn dropHttpConnection(connection: ptr[HttpConnection]) void @public @deallocator;
+fn dropHttpServer(server: ptr[HttpServer]) void @public @deallocator;
+fn parseHttpResponse(data: ptr[u8], length: usize) result::Result[HttpResponseParse, HttpError] @public;
+fn parseHttpRequest(data: ptr[u8], length: usize) result::Result[HttpRequestParse, HttpError] @public;
+fn parseHttpUrl(text: CString) result::Result[HttpUrl, HttpError] @public;
+fn decodeHttpChunkedBody(data: ptr[u8], length: usize, options: ptr[HttpOptions]) result::Result[HttpChunkedParse, HttpError] @public;
+fn sendHttpRequestUrl(url: CString, request: ptr[HttpRequest], options: HttpOptions) result::Result[HttpResponse, HttpError] @public;
+fn connectHttpUrl(url: CString, options: HttpOptions) result::Result[HttpConnection, HttpError] @public;
+fn acceptHttpConnection(server: ptr[HttpServer]) result::Result[HttpConnection, HttpError] @public;
+fn serializeHttpResponse(response: ptr[HttpResponse]) result::Result[vec::Vector[u8], HttpError] @public;
+fn encodeHttpChunkedBody(data: ptr[u8], length: usize, chunkSize: usize) result::Result[vec::Vector[u8], HttpError] @public;
+fn serializeHttpRequest(request: ptr[HttpRequest]) result::Result[vec::Vector[u8], HttpError] @public;
+fn sendHttpRequest(host: CString, port: u16, request: ptr[HttpRequest], options: HttpOptions) result::Result[HttpResponse, HttpError] @public;
+fn sendHttpsRequest(host: CString, port: u16, serverName: CString, request: ptr[HttpRequest], options: HttpOptions) result::Result[HttpResponse, HttpError] @public;
+fn listenHttps(host: CString, port: u16, certificate: CString, privateKey: CString, options: HttpOptions) result::Result[HttpServer, HttpError] @public;
+fn httpUrlAuthority(url: ptr[HttpUrl]) result::Result[tstring::TString, HttpError] @public;
+fn connectHttps(host: CString, port: u16, serverName: CString, options: HttpOptions) result::Result[HttpConnection, HttpError] @public;
+fn writeHttpRequest(connection: ptr[HttpConnection], request: ptr[HttpRequest]) result::Result[usize, HttpError] @public;
+fn writeHttpResponse(connection: ptr[HttpConnection], response: ptr[HttpResponse]) result::Result[usize, HttpError] @public;
+fn closeHttpConnection(connection: ptr[HttpConnection]) result::Result[bool, HttpError] @public;
+fn connectHttp(host: CString, port: u16, options: HttpOptions) result::Result[HttpConnection, HttpError] @public;
+fn httpErrorMessage(kind: u32) CString @public;
+fn findHeaderIndex(headers: ptr[HttpHeaderList], name: CString) ssize @public;
+fn readHttpRequest(connection: ptr[HttpConnection]) result::Result[HttpRequest, HttpError] @public;
+fn readHttpResponse(connection: ptr[HttpConnection]) result::Result[HttpResponse, HttpError] @public;
+fn listenHttp(host: CString, port: u16, options: HttpOptions) result::Result[HttpServer, HttpError] @public;
+fn closeHttpServer(server: ptr[HttpServer]) result::Result[bool, HttpError] @public;
+fn patch(url: CString, body: ptr[u8], length: usize, contentType: CString, options: HttpOptions) result::Result[HttpResponse, HttpError] @public;
+fn post(url: CString, body: ptr[u8], length: usize, contentType: CString, options: HttpOptions) result::Result[HttpResponse, HttpError] @public;
+fn put(url: CString, body: ptr[u8], length: usize, contentType: CString, options: HttpOptions) result::Result[HttpResponse, HttpError] @public;
+fn httpUrlRequestTarget(url: ptr[HttpUrl]) result::Result[tstring::TString, HttpError] @public;
+fn addHttpHeader(headers: ptr[HttpHeaderList], name: CString, value: CString) result::Result[bool, HttpError] @public;
+fn delete(url: CString, options: HttpOptions) result::Result[HttpResponse, HttpError] @public;
+fn get(url: CString, options: HttpOptions) result::Result[HttpResponse, HttpError] @public;
+fn httpServerPort(server: ptr[HttpServer]) result::Result[u16, HttpError] @public;
+fn httpErrorWithCode(kind: u32, code: s32, offset: usize) HttpError @public;
+fn httpErr [T] (value: T, error: HttpError) result::Result[T, HttpError] @public;
+fn httpOk [T] (value: T) result::Result[T, HttpError] @public;
+fn headerAt(headers: ptr[HttpHeaderList], index: usize) ptr[HttpHeader] @public;
+fn headerCount(headers: ptr[HttpHeaderList]) usize @public;
+fn httpConnectionCanReuse(connection: ptr[HttpConnection]) bool @public;
+fn isHttpConnectionClosed(connection: ptr[HttpConnection]) bool @public;
+fn isHttpServerClosed(server: ptr[HttpServer]) bool @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::net::httpx;
+
+fn main() s32 @public {
+    var req := httpx::newHttpRequest(httpx::HTTP_METHOD_GET, &quot;/&quot;);
+    httpx::dropHttpRequest(ref req);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>One-shot helpers take HttpOptions; repeated traffic should reuse a connection.</p>
+      <p>Responses and connections own resources; close or drop them on every path.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Drop every request, response, connection, and server exactly once.</li>
+        <li>Check Result status before using the payload.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

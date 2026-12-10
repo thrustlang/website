@@ -59,8 +59,8 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">struct ParseSignedResult @public
-struct ParseUnsignedResult @public
+      <pre class="code-thrust"><code class="language-thrust">struct ParseSignedResult @public;
+struct ParseUnsignedResult @public;
 fn parseWithBase [T] (text: CString, base: s32) T @public;
 fn parseSignedWithBase(text: CString, base: s32) ParseSignedResult @public;
 fn parseUnsignedWithBase(text: CString, base: s32) ParseUnsignedResult @public;
@@ -137,6 +137,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.3/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

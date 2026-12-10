@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disable Compiler Flags v0.3.0 | Thrust</title>
+  <meta name="description" content="Flags that switch off selected backend, math, sanitizer, or optimization behaviors.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/compiler-command-line-reference/disable-flags/">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>Disable Compiler Flags (v0.3.0)</h1>
+      <p>Flags that switch off selected backend, math, sanitizer, or optimization behaviors.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>These flags explicitly disable behavior that would otherwise be active or inferred by the compiler.</p>
+      <p class="muted">Reference source: <code>thrustc/thrustc_cli/src/help.rs</code></p>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/compiler-command-line-reference/index.html">Back to command line reference</a></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2><code>--disable-frame-pointer</code></h2>
+      <p>Omit frame pointer emission regardless of optimization level.</p>
+
+      <p><strong>Accepts value:</strong> <code>no</code></p>
+
+
+      <h3>Details</h3>
+      <p>Omits frame pointer emission. This can reduce overhead but makes debugging and stack walking harder.</p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-frame-pointer</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--disable-uwtable</code></h2>
+      <p>Omit unwind table emission.</p>
+
+      <p><strong>Accepts value:</strong> <code>no</code></p>
+
+
+      <h3>Details</h3>
+      <p>Omits unwind tables. This reduces output size but can hurt exception handling and stack traces.</p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-uwtable</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--disable-direct-access-external-data</code></h2>
+      <p>Force external data references to be accessed indirectly instead of directly.</p>
+
+      <p><strong>Accepts value:</strong> <code>no</code></p>
+
+
+      <h3>Details</h3>
+      <p>Forces external data references through an indirect access path.</p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-direct-access-external-data</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--disable-rtlib-got</code></h2>
+      <p>Disable the runtime library dependency on the Global Offset Table.</p>
+
+      <p><strong>Accepts value:</strong> <code>no</code></p>
+
+
+      <h3>Details</h3>
+      <p>Makes runtime library references avoid the Global Offset Table, as needed by some ARM non-PIC configurations.</p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-rtlib-got</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--disable-safe-trapping-math</code></h2>
+      <p>Allow trapping math operations instead of forcing safer behavior.</p>
+
+      <p><strong>Accepts value:</strong> <code>no</code></p>
+
+
+      <h3>Details</h3>
+      <p>Allows trapping floating-point operations instead of avoiding them.</p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-safe-trapping-math</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--disable-safe-math</code></h2>
+      <p>Disable safe integer math behavior.</p>
+
+      <p><strong>Accepts value:</strong> <code>no</code></p>
+
+
+      <h3>Details</h3>
+      <p>Relaxes integer math safety checks and allows overflow-oriented behavior.</p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-safe-math</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--disable-default-optimizations</code></h2>
+      <p>Disable the default optimization work that would otherwise happen even without an explicit optimization flag.</p>
+
+      <p><strong>Accepts value:</strong> <code>no</code></p>
+
+
+      <h3>Details</h3>
+      <p>Disables baseline optimization work that runs even without an explicit -opt level.</p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-default-optimizations</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--disable-all-sanitizers</code></h2>
+      <p>Disable all sanitizers.</p>
+
+      <p><strong>Accepts value:</strong> <code>no</code></p>
+
+
+      <h3>Details</h3>
+      <p>Disables all sanitizer instrumentation for the current compilation.</p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-all-sanitizers</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--disable-all-cpu-features</code></h2>
+      <p>Disable all CPU feature toggles.</p>
+
+      <p><strong>Accepts value:</strong> <code>no</code></p>
+
+
+      <h3>Details</h3>
+      <p>Resets the CPU feature set to a minimal baseline.</p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --disable-all-cpu-features</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

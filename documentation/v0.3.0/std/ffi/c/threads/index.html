@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c::threads v0.3.0 | Thrust</title>
+  <meta name="description" content="Raw C threads symbols with platform constants.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/ffi/c/threads/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c::threads | Thrust">
+  <meta property="og:description" content="Raw C threads symbols with platform constants.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/ffi-c-threads.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/ffi/c/threads/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c::threads | Thrust">
+  <meta name="twitter:description" content="Raw C threads symbols with platform constants.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/ffi-c-threads.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c::threads (v0.3.0)</h1>
+      <p>Raw C threads symbols with platform constants.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::ffi::c::threads module exposes the raw C threads layer. It mirrors platform structs, constants, and extern functions without wrapping them.</p>
+      <p>Use it when a C symbol is needed directly. Most application code should prefer the safe wrapper module.</p>
+      <p>Availability flags such as has* report whether the symbol exists on the target.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/ffi/c/threads.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">struct PthreadAttr @public;
+fn pthreadCreate32(thread: ptr[u32], attr: ptr[PthreadAttr], start: Fn[ptr] -&gt; ptr, arg: ptr) s32 @public @extern(&quot;pthread_create&quot;) @convention(&quot;C&quot;);
+fn pthreadCreatePtr(thread: ptr[ptr], attr: ptr[PthreadAttr], start: Fn[ptr] -&gt; ptr, arg: ptr) s32 @public @extern(&quot;pthread_create&quot;) @convention(&quot;C&quot;);
+const hasPthreadCreate: bool @public = false;
+fn pthreadJoin32(thread: u32, result: ptr[ptr]) s32 @public @extern(&quot;pthread_join&quot;) @convention(&quot;C&quot;);
+fn pthreadJoinPtr(thread: ptr, result: ptr[ptr]) s32 @public @extern(&quot;pthread_join&quot;) @convention(&quot;C&quot;);
+const hasPthreadJoin: bool @public = false;
+fn pthreadForget32(thread: u32) s32 @public @extern(&quot;pthread_detach&quot;) @convention(&quot;C&quot;);
+fn pthreadForgetPtr(thread: ptr) s32 @public @extern(&quot;pthread_detach&quot;) @convention(&quot;C&quot;);
+const hasPthreadForget: bool @public = false;
+fn pthreadSelf32() u32 @public @extern(&quot;pthread_self&quot;) @convention(&quot;C&quot;);
+fn pthreadSelfPtr() ptr @public @extern(&quot;pthread_self&quot;) @convention(&quot;C&quot;);
+const hasPthreadSelf: bool @public = false;
+fn pthreadEqual32(left: u32, right: u32) s32 @public @extern(&quot;pthread_equal&quot;) @convention(&quot;C&quot;);
+fn pthreadEqualPtr(left: ptr, right: ptr) s32 @public @extern(&quot;pthread_equal&quot;) @convention(&quot;C&quot;);
+const hasPthreadEqual: bool @public = false;
+fn pthreadAttrInit(attr: ptr[PthreadAttr]) s32 @public @extern(&quot;pthread_attr_init&quot;) @convention(&quot;C&quot;);
+const hasPthreadAttrInit: bool @public = false;
+fn pthreadAttrDestroy(attr: ptr[PthreadAttr]) s32 @public @extern(&quot;pthread_attr_destroy&quot;) @convention(&quot;C&quot;);
+const hasPthreadAttrDestroy: bool @public = false;
+fn pthreadAttrSetStackSize(attr: ptr[PthreadAttr], size: usize) s32 @public @extern(&quot;pthread_attr_setstacksize&quot;) @convention(&quot;C&quot;);
+const hasPthreadAttrSetStackSize: bool @public = false;
+fn schedYieldNetBSD() s32 @public @extern(&quot;__libc_thr_yield&quot;) @convention(&quot;C&quot;);
+fn schedYield() s32 @public @extern(&quot;sched_yield&quot;) @convention(&quot;C&quot;);
+const hasSchedYield: bool @public = false;
+fn pthreadSetNameThread(thread: ptr, name: CString) s32 @public @extern(&quot;pthread_setname_np&quot;) @convention(&quot;C&quot;);
+fn pthreadSetNameCurrent(name: CString) s32 @public @extern(&quot;pthread_setname_np&quot;) @convention(&quot;C&quot;);
+const hasPthreadSetName: bool @public = false;
+fn winCreateThread(attributes: ptr, stackSize: usize, start: Fn[ptr] -&gt; u32, parameter: ptr, flags: u32, threadId: ptr[u32]) ptr @public @extern(&quot;CreateThread&quot;) @convention(&quot;C&quot;);
+const hasWinCreateThread: bool @public = false;
+fn winWaitForSingleObject(handle: ptr, milliseconds: u32) u32 @public @extern(&quot;WaitForSingleObject&quot;) @convention(&quot;C&quot;);
+const hasWinWaitForSingleObject: bool @public = false;
+fn winCloseHandle(handle: ptr) s32 @public @extern(&quot;CloseHandle&quot;) @convention(&quot;C&quot;);
+const hasWinCloseHandle: bool @public = false;
+fn winGetExitCodeThread(handle: ptr, exitCode: ptr[u32]) s32 @public @extern(&quot;GetExitCodeThread&quot;) @convention(&quot;C&quot;);
+const hasWinGetExitCodeThread: bool @public = false;
+fn winGetCurrentThreadId() u32 @public @extern(&quot;GetCurrentThreadId&quot;) @convention(&quot;C&quot;);
+const hasWinGetCurrentThreadId: bool @public = false;
+fn winSwitchToThread() s32 @public @extern(&quot;SwitchToThread&quot;) @convention(&quot;C&quot;);
+const hasWinSwitchToThread: bool @public = false;
+fn winSleep(milliseconds: u32) void @public @extern(&quot;Sleep&quot;) @convention(&quot;C&quot;);
+const hasWinSleep: bool @public = false;
+fn winGetLastError() u32 @public @extern(&quot;GetLastError&quot;) @convention(&quot;C&quot;);
+const hasWinGetLastError: bool @public = false;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::threads as c;
+
+fn hasSymbol() bool @public {
+    return true;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>These declarations call directly into the platform C library.</p>
+      <p>Prefer the std wrapper unless the raw symbol is required.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Raw pthread C symbols; prefer std::threads unless the C symbol is needed.</li>
+        <li>Raw bindings follow the C library; check return values.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

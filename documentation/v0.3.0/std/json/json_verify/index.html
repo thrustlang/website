@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::json::json_verify v0.3.0 | Thrust</title>
+  <meta name="description" content="Predicate checks comparing JSON nodes against expected values.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/json/json_verify/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::json::json_verify | Thrust">
+  <meta property="og:description" content="Predicate checks comparing JSON nodes against expected values.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/json-json_verify.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/json/json_verify/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::json::json_verify | Thrust">
+  <meta name="twitter:description" content="Predicate checks comparing JSON nodes against expected values.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/json-json_verify.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::json::json_verify (v0.3.0)</h1>
+      <p>Predicate checks comparing JSON nodes against expected values.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::json::json_verify module tests node contents without extracting them: string, number, and keyed variants return a boolean.</p>
+      <p>Use stringInIndexIs or numberInIndexIs for arrays and stringInKeyIs or numberInKeyIs for objects. TString forms cover owned keys.</p>
+      <p>All checks read through the owning JsonFile.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/json/json_verify.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">fn stringInIndexIs(file: ptr[json_file::JsonFile], node: u32, index: usize, expected: CString) bool @public;
+fn stringInKeyIs(file: ptr[json_file::JsonFile], object: u32, key: CString, expected: CString) bool @public;
+fn tstringInIndexIs(file: ptr[json_file::JsonFile], node: u32, index: usize, expected: ptr[tstring::TString]) bool @public;
+fn tstringInKeyIs(file: ptr[json_file::JsonFile], object: u32, key: CString, expected: ptr[tstring::TString]) bool @public;
+fn numberInIndexIs(file: ptr[json_file::JsonFile], node: u32, index: usize, expected: f64) bool @public;
+fn numberInKeyIs(file: ptr[json_file::JsonFile], object: u32, key: CString, expected: f64) bool @public;
+fn boolInIndexIs(file: ptr[json_file::JsonFile], node: u32, index: usize, expected: bool) bool @public;
+fn boolInKeyIs(file: ptr[json_file::JsonFile], object: u32, key: CString, expected: bool) bool @public;
+fn nullInIndexIs(file: ptr[json_file::JsonFile], node: u32, index: usize) bool @public;
+fn nullInKeyIs(file: ptr[json_file::JsonFile], object: u32, key: CString) bool @public;
+fn JsonKindInIndexIs(file: ptr[json_file::JsonFile], node: u32, index: usize, expected: u8) bool @public;
+fn JsonKindInKeyIs(file: ptr[json_file::JsonFile], object: u32, key: CString, expected: u8) bool @public;
+fn arrayLengthIs(file: ptr[json_file::JsonFile], node: u32, expected: usize) bool @public;
+fn objectLengthIs(file: ptr[json_file::JsonFile], object: u32, expected: usize) bool @public;
+fn nullAt(file: ptr[json_file::JsonFile], node: u32) bool @public;
+fn kindIs(file: ptr[json_file::JsonFile], node: u32, expected: u8) bool @public;
+fn boolAtIs(file: ptr[json_file::JsonFile], node: u32, expected: bool) bool @public;
+fn keyExists(file: ptr[json_file::JsonFile], object: u32, key: CString) bool @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::json::json_verify;
+import std::json::json_parser;
+import std::json::json_file;
+
+fn main() s32 @public {
+    var text: array[char; 2] = fixed[&#x27;{&#x27;, &#x27;}&#x27;];
+    var f := json_parser::parseBytesStrict((ref text) as ptr[char], 2);
+    json_file::dropJsonFile(ref f);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Predicates return false for missing nodes or type mismatches instead of failing.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

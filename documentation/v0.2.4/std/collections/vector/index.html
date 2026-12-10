@@ -60,9 +60,9 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">const INITIAL_CAPACITY: usize @public = 4
-struct Vector [T] @public
-struct VectorIterator [T] @public
+      <pre class="code-thrust"><code class="language-thrust">const INITIAL_CAPACITY: usize @public = 4;
+struct Vector [T] @public;
+struct VectorIterator [T] @public;
 fn insertAt [T] (vector: ptr[Vector[T]], index: usize, value: T) void @public;
 fn ensureCapacity [T] (vector: ptr[Vector[T]], minimum: usize) void @public;
 fn filter [T] (vector: ptr[Vector[T]], predicate: Fn[T] -&gt; bool) Vector[T] @public;
@@ -171,6 +171,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.4/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

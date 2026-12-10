@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::intrinsics::x86_64::simd v0.3.0 | Thrust</title>
+  <meta name="description" content="x86_64 SIMD intrinsics over native vector types.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/intrinsics/x86_64/simd/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::intrinsics::x86_64::simd | Thrust">
+  <meta property="og:description" content="x86_64 SIMD intrinsics over native vector types.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/intrinsics-x86_64-simd.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/intrinsics/x86_64/simd/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::intrinsics::x86_64::simd | Thrust">
+  <meta name="twitter:description" content="x86_64 SIMD intrinsics over native vector types.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/intrinsics-x86_64-simd.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::intrinsics::x86_64::simd (v0.3.0)</h1>
+      <p>x86_64 SIMD intrinsics over native vector types.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::intrinsics::x86_64::simd module exposes raw x86_64 SIMD operations over the simd::x86_64 vector types.</p>
+      <p>Use it only when a counted scalar fallback is too slow and the target CPU is known. Prefer std::math and scalar loops otherwise.</p>
+      <p>Operations are target-specific and may be unavailable elsewhere.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/intrinsics/x86_64/simd.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">type F32x4 @public = NativeVector[f32; 4];
+type F64x2 @public = NativeVector[f64; 2];
+type F32x8 @public = NativeVector[f32; 8];
+type F64x4 @public = NativeVector[f64; 4];
+type F32x16 @public = NativeVector[f32; 16];
+type F64x8 @public = NativeVector[f64; 8];
+type S8x16 @public = NativeVector[s8; 16];
+type U8x16 @public = NativeVector[u8; 16];
+type S16x8 @public = NativeVector[s16; 8];
+type U16x8 @public = NativeVector[u16; 8];
+type S32x4 @public = NativeVector[s32; 4];
+type U32x4 @public = NativeVector[u32; 4];
+type S64x2 @public = NativeVector[s64; 2];
+type U64x2 @public = NativeVector[u64; 2];
+type S8x32 @public = NativeVector[s8; 32];
+type U8x32 @public = NativeVector[u8; 32];
+type S16x16 @public = NativeVector[s16; 16];
+type U16x16 @public = NativeVector[u16; 16];
+type S32x8 @public = NativeVector[s32; 8];
+type U32x8 @public = NativeVector[u32; 8];
+type S64x4 @public = NativeVector[s64; 4];
+type U64x4 @public = NativeVector[u64; 4];
+type S8x64 @public = NativeVector[s8; 64];
+type U8x64 @public = NativeVector[u8; 64];
+type S16x32 @public = NativeVector[s16; 32];
+type U16x32 @public = NativeVector[u16; 32];
+type S32x16 @public = NativeVector[s32; 16];
+type U32x16 @public = NativeVector[u32; 16];
+type S64x8 @public = NativeVector[s64; 8];
+type U64x8 @public = NativeVector[u64; 8];
+intrinsic(&quot;llvm.sqrt.v4f32&quot;) sqrtF32x4Native(value: F32x4) F32x4 @public @simd;
+intrinsic(&quot;llvm.fabs.v4f32&quot;) absF32x4Native(value: F32x4) F32x4 @public @simd;
+intrinsic(&quot;llvm.minimum.v4f32&quot;) minF32x4Native(left: F32x4, right: F32x4) F32x4 @public @simd;
+intrinsic(&quot;llvm.maximum.v4f32&quot;) maxF32x4Native(left: F32x4, right: F32x4) F32x4 @public @simd;
+intrinsic(&quot;llvm.sqrt.v2f64&quot;) sqrtF64x2Native(value: F64x2) F64x2 @public @simd;
+intrinsic(&quot;llvm.fabs.v2f64&quot;) absF64x2Native(value: F64x2) F64x2 @public @simd;
+intrinsic(&quot;llvm.minimum.v2f64&quot;) minF64x2Native(left: F64x2, right: F64x2) F64x2 @public @simd;
+intrinsic(&quot;llvm.maximum.v2f64&quot;) maxF64x2Native(left: F64x2, right: F64x2) F64x2 @public @simd;
+intrinsic(&quot;llvm.sqrt.v8f32&quot;) sqrtF32x8Native(value: F32x8) F32x8 @public @simd;
+intrinsic(&quot;llvm.fabs.v8f32&quot;) absF32x8Native(value: F32x8) F32x8 @public @simd;
+intrinsic(&quot;llvm.minimum.v8f32&quot;) minF32x8Native(left: F32x8, right: F32x8) F32x8 @public @simd;
+intrinsic(&quot;llvm.maximum.v8f32&quot;) maxF32x8Native(left: F32x8, right: F32x8) F32x8 @public @simd;
+intrinsic(&quot;llvm.sqrt.v4f64&quot;) sqrtF64x4Native(value: F64x4) F64x4 @public @simd;
+intrinsic(&quot;llvm.fabs.v4f64&quot;) absF64x4Native(value: F64x4) F64x4 @public @simd;
+intrinsic(&quot;llvm.minimum.v4f64&quot;) minF64x4Native(left: F64x4, right: F64x4) F64x4 @public @simd;
+intrinsic(&quot;llvm.maximum.v4f64&quot;) maxF64x4Native(left: F64x4, right: F64x4) F64x4 @public @simd;
+intrinsic(&quot;llvm.sqrt.v16f32&quot;) sqrtF32x16Native(value: F32x16) F32x16 @public @simd;
+intrinsic(&quot;llvm.fabs.v16f32&quot;) absF32x16Native(value: F32x16) F32x16 @public @simd;
+intrinsic(&quot;llvm.minimum.v16f32&quot;) minF32x16Native(left: F32x16, right: F32x16) F32x16 @public @simd;
+intrinsic(&quot;llvm.maximum.v16f32&quot;) maxF32x16Native(left: F32x16, right: F32x16) F32x16 @public @simd;
+intrinsic(&quot;llvm.sqrt.v8f64&quot;) sqrtF64x8Native(value: F64x8) F64x8 @public @simd;
+intrinsic(&quot;llvm.fabs.v8f64&quot;) absF64x8Native(value: F64x8) F64x8 @public @simd;
+intrinsic(&quot;llvm.minimum.v8f64&quot;) minF64x8Native(left: F64x8, right: F64x8) F64x8 @public @simd;
+intrinsic(&quot;llvm.maximum.v8f64&quot;) maxF64x8Native(left: F64x8, right: F64x8) F64x8 @public @simd;
+intrinsic(&quot;llvm.smin.v16i8&quot;) minS8x16Native(left: S8x16, right: S8x16) S8x16 @public @simd;
+intrinsic(&quot;llvm.smax.v16i8&quot;) maxS8x16Native(left: S8x16, right: S8x16) S8x16 @public @simd;
+intrinsic(&quot;llvm.abs.v16i8&quot;) absS8x16Native(value: S8x16, poison: bool) S8x16 @public @simd;
+intrinsic(&quot;llvm.umin.v16i8&quot;) minU8x16Native(left: U8x16, right: U8x16) U8x16 @public @simd;
+intrinsic(&quot;llvm.umax.v16i8&quot;) maxU8x16Native(left: U8x16, right: U8x16) U8x16 @public @simd;
+intrinsic(&quot;llvm.smin.v8i16&quot;) minS16x8Native(left: S16x8, right: S16x8) S16x8 @public @simd;
+intrinsic(&quot;llvm.smax.v8i16&quot;) maxS16x8Native(left: S16x8, right: S16x8) S16x8 @public @simd;
+intrinsic(&quot;llvm.abs.v8i16&quot;) absS16x8Native(value: S16x8, poison: bool) S16x8 @public @simd;
+intrinsic(&quot;llvm.umin.v8i16&quot;) minU16x8Native(left: U16x8, right: U16x8) U16x8 @public @simd;
+intrinsic(&quot;llvm.umax.v8i16&quot;) maxU16x8Native(left: U16x8, right: U16x8) U16x8 @public @simd;
+intrinsic(&quot;llvm.smin.v4i32&quot;) minS32x4Native(left: S32x4, right: S32x4) S32x4 @public @simd;
+intrinsic(&quot;llvm.smax.v4i32&quot;) maxS32x4Native(left: S32x4, right: S32x4) S32x4 @public @simd;
+intrinsic(&quot;llvm.abs.v4i32&quot;) absS32x4Native(value: S32x4, poison: bool) S32x4 @public @simd;
+intrinsic(&quot;llvm.umin.v4i32&quot;) minU32x4Native(left: U32x4, right: U32x4) U32x4 @public @simd;
+intrinsic(&quot;llvm.umax.v4i32&quot;) maxU32x4Native(left: U32x4, right: U32x4) U32x4 @public @simd;
+intrinsic(&quot;llvm.smin.v2i64&quot;) minS64x2Native(left: S64x2, right: S64x2) S64x2 @public @simd;
+intrinsic(&quot;llvm.smax.v2i64&quot;) maxS64x2Native(left: S64x2, right: S64x2) S64x2 @public @simd;
+intrinsic(&quot;llvm.abs.v2i64&quot;) absS64x2Native(value: S64x2, poison: bool) S64x2 @public @simd;
+intrinsic(&quot;llvm.umin.v2i64&quot;) minU64x2Native(left: U64x2, right: U64x2) U64x2 @public @simd;
+intrinsic(&quot;llvm.umax.v2i64&quot;) maxU64x2Native(left: U64x2, right: U64x2) U64x2 @public @simd;
+intrinsic(&quot;llvm.smin.v32i8&quot;) minS8x32Native(left: S8x32, right: S8x32) S8x32 @public @simd;
+intrinsic(&quot;llvm.smax.v32i8&quot;) maxS8x32Native(left: S8x32, right: S8x32) S8x32 @public @simd;
+intrinsic(&quot;llvm.abs.v32i8&quot;) absS8x32Native(value: S8x32, poison: bool) S8x32 @public @simd;
+intrinsic(&quot;llvm.umin.v32i8&quot;) minU8x32Native(left: U8x32, right: U8x32) U8x32 @public @simd;
+intrinsic(&quot;llvm.umax.v32i8&quot;) maxU8x32Native(left: U8x32, right: U8x32) U8x32 @public @simd;
+intrinsic(&quot;llvm.smin.v16i16&quot;) minS16x16Native(left: S16x16, right: S16x16) S16x16 @public @simd;
+intrinsic(&quot;llvm.smax.v16i16&quot;) maxS16x16Native(left: S16x16, right: S16x16) S16x16 @public @simd;
+intrinsic(&quot;llvm.abs.v16i16&quot;) absS16x16Native(value: S16x16, poison: bool) S16x16 @public @simd;
+intrinsic(&quot;llvm.umin.v16i16&quot;) minU16x16Native(left: U16x16, right: U16x16) U16x16 @public @simd;
+intrinsic(&quot;llvm.umax.v16i16&quot;) maxU16x16Native(left: U16x16, right: U16x16) U16x16 @public @simd;
+intrinsic(&quot;llvm.smin.v8i32&quot;) minS32x8Native(left: S32x8, right: S32x8) S32x8 @public @simd;
+intrinsic(&quot;llvm.smax.v8i32&quot;) maxS32x8Native(left: S32x8, right: S32x8) S32x8 @public @simd;
+intrinsic(&quot;llvm.abs.v8i32&quot;) absS32x8Native(value: S32x8, poison: bool) S32x8 @public @simd;
+intrinsic(&quot;llvm.umin.v8i32&quot;) minU32x8Native(left: U32x8, right: U32x8) U32x8 @public @simd;
+intrinsic(&quot;llvm.umax.v8i32&quot;) maxU32x8Native(left: U32x8, right: U32x8) U32x8 @public @simd;
+intrinsic(&quot;llvm.smin.v4i64&quot;) minS64x4Native(left: S64x4, right: S64x4) S64x4 @public @simd;
+intrinsic(&quot;llvm.smax.v4i64&quot;) maxS64x4Native(left: S64x4, right: S64x4) S64x4 @public @simd;
+intrinsic(&quot;llvm.abs.v4i64&quot;) absS64x4Native(value: S64x4, poison: bool) S64x4 @public @simd;
+intrinsic(&quot;llvm.umin.v4i64&quot;) minU64x4Native(left: U64x4, right: U64x4) U64x4 @public @simd;
+intrinsic(&quot;llvm.umax.v4i64&quot;) maxU64x4Native(left: U64x4, right: U64x4) U64x4 @public @simd;
+intrinsic(&quot;llvm.smin.v64i8&quot;) minS8x64Native(left: S8x64, right: S8x64) S8x64 @public @simd;
+intrinsic(&quot;llvm.smax.v64i8&quot;) maxS8x64Native(left: S8x64, right: S8x64) S8x64 @public @simd;
+intrinsic(&quot;llvm.abs.v64i8&quot;) absS8x64Native(value: S8x64, poison: bool) S8x64 @public @simd;
+intrinsic(&quot;llvm.umin.v64i8&quot;) minU8x64Native(left: U8x64, right: U8x64) U8x64 @public @simd;
+intrinsic(&quot;llvm.umax.v64i8&quot;) maxU8x64Native(left: U8x64, right: U8x64) U8x64 @public @simd;
+intrinsic(&quot;llvm.smin.v32i16&quot;) minS16x32Native(left: S16x32, right: S16x32) S16x32 @public @simd;
+intrinsic(&quot;llvm.smax.v32i16&quot;) maxS16x32Native(left: S16x32, right: S16x32) S16x32 @public @simd;
+intrinsic(&quot;llvm.abs.v32i16&quot;) absS16x32Native(value: S16x32, poison: bool) S16x32 @public @simd;
+intrinsic(&quot;llvm.umin.v32i16&quot;) minU16x32Native(left: U16x32, right: U16x32) U16x32 @public @simd;
+intrinsic(&quot;llvm.umax.v32i16&quot;) maxU16x32Native(left: U16x32, right: U16x32) U16x32 @public @simd;
+intrinsic(&quot;llvm.smin.v16i32&quot;) minS32x16Native(left: S32x16, right: S32x16) S32x16 @public @simd;
+intrinsic(&quot;llvm.smax.v16i32&quot;) maxS32x16Native(left: S32x16, right: S32x16) S32x16 @public @simd;
+intrinsic(&quot;llvm.abs.v16i32&quot;) absS32x16Native(value: S32x16, poison: bool) S32x16 @public @simd;
+intrinsic(&quot;llvm.umin.v16i32&quot;) minU32x16Native(left: U32x16, right: U32x16) U32x16 @public @simd;
+intrinsic(&quot;llvm.umax.v16i32&quot;) maxU32x16Native(left: U32x16, right: U32x16) U32x16 @public @simd;
+intrinsic(&quot;llvm.smin.v8i64&quot;) minS64x8Native(left: S64x8, right: S64x8) S64x8 @public @simd;
+intrinsic(&quot;llvm.smax.v8i64&quot;) maxS64x8Native(left: S64x8, right: S64x8) S64x8 @public @simd;
+intrinsic(&quot;llvm.abs.v8i64&quot;) absS64x8Native(value: S64x8, poison: bool) S64x8 @public @simd;
+intrinsic(&quot;llvm.umin.v8i64&quot;) minU64x8Native(left: U64x8, right: U64x8) U64x8 @public @simd;
+intrinsic(&quot;llvm.umax.v8i64&quot;) maxU64x8Native(left: U64x8, right: U64x8) U64x8 @public @simd;
+intrinsic(&quot;llvm.x86.sse3.ldu.dq&quot;) loadUnalignedU8x16Native(data: ptr) U8x16 @public @simd;
+intrinsic(&quot;llvm.x86.avx.ldu.dq.256&quot;) loadUnalignedU8x32Native(data: ptr) U8x32 @public @simd;
+intrinsic(&quot;llvm.x86.sse2.pmovmskb.128&quot;) moveMaskU8x16Native(value: U8x16) u32 @public @simd;
+intrinsic(&quot;llvm.x86.avx2.pmovmskb&quot;) moveMaskU8x32Native(value: U8x32) u32 @public @simd;
+fn addF32x4(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn subF32x4(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn mulF32x4(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn divF32x4(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn sqrtF32x4(value: F32x4) F32x4 @public @simd;
+fn absF32x4(value: F32x4) F32x4 @public @simd;
+fn minF32x4(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn maxF32x4(left: F32x4, right: F32x4) F32x4 @public @simd;
+fn addF64x2(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn subF64x2(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn mulF64x2(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn divF64x2(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn sqrtF64x2(value: F64x2) F64x2 @public @simd;
+fn absF64x2(value: F64x2) F64x2 @public @simd;
+fn minF64x2(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn maxF64x2(left: F64x2, right: F64x2) F64x2 @public @simd;
+fn addF32x8(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn subF32x8(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn mulF32x8(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn divF32x8(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn sqrtF32x8(value: F32x8) F32x8 @public @simd;
+fn absF32x8(value: F32x8) F32x8 @public @simd;
+fn minF32x8(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn maxF32x8(left: F32x8, right: F32x8) F32x8 @public @simd;
+fn addF64x4(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn subF64x4(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn mulF64x4(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn divF64x4(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn sqrtF64x4(value: F64x4) F64x4 @public @simd;
+fn absF64x4(value: F64x4) F64x4 @public @simd;
+fn minF64x4(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn maxF64x4(left: F64x4, right: F64x4) F64x4 @public @simd;
+fn addF32x16(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn subF32x16(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn mulF32x16(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn divF32x16(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn sqrtF32x16(value: F32x16) F32x16 @public @simd;
+fn absF32x16(value: F32x16) F32x16 @public @simd;
+fn minF32x16(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn maxF32x16(left: F32x16, right: F32x16) F32x16 @public @simd;
+fn addF64x8(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn subF64x8(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn mulF64x8(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn divF64x8(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn sqrtF64x8(value: F64x8) F64x8 @public @simd;
+fn absF64x8(value: F64x8) F64x8 @public @simd;
+fn minF64x8(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn maxF64x8(left: F64x8, right: F64x8) F64x8 @public @simd;
+fn addS8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn subS8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn mulS8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn divS8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn andS8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn orS8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn xorS8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn notS8x16(value: S8x16) S8x16 @public @simd;
+fn negS8x16(value: S8x16) S8x16 @public @simd;
+fn shlS8x16(value: S8x16, amount: u32) S8x16 @public @simd;
+fn shrS8x16(value: S8x16, amount: u32) S8x16 @public @simd;
+fn minS8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn maxS8x16(left: S8x16, right: S8x16) S8x16 @public @simd;
+fn absS8x16(value: S8x16) S8x16 @public @simd;
+fn addU8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn subU8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn mulU8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn divU8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn andU8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn orU8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn xorU8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn notU8x16(value: U8x16) U8x16 @public @simd;
+fn negU8x16(value: U8x16) U8x16 @public @simd;
+fn shlU8x16(value: U8x16, amount: u32) U8x16 @public @simd;
+fn shrU8x16(value: U8x16, amount: u32) U8x16 @public @simd;
+fn minU8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn maxU8x16(left: U8x16, right: U8x16) U8x16 @public @simd;
+fn addS16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn subS16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn mulS16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn divS16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn andS16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn orS16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn xorS16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn notS16x8(value: S16x8) S16x8 @public @simd;
+fn negS16x8(value: S16x8) S16x8 @public @simd;
+fn shlS16x8(value: S16x8, amount: u32) S16x8 @public @simd;
+fn shrS16x8(value: S16x8, amount: u32) S16x8 @public @simd;
+fn minS16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn maxS16x8(left: S16x8, right: S16x8) S16x8 @public @simd;
+fn absS16x8(value: S16x8) S16x8 @public @simd;
+fn addU16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn subU16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn mulU16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn divU16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn andU16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn orU16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn xorU16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn notU16x8(value: U16x8) U16x8 @public @simd;
+fn negU16x8(value: U16x8) U16x8 @public @simd;
+fn shlU16x8(value: U16x8, amount: u32) U16x8 @public @simd;
+fn shrU16x8(value: U16x8, amount: u32) U16x8 @public @simd;
+fn minU16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn maxU16x8(left: U16x8, right: U16x8) U16x8 @public @simd;
+fn addS32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn subS32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn mulS32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn divS32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn andS32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn orS32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn xorS32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn notS32x4(value: S32x4) S32x4 @public @simd;
+fn negS32x4(value: S32x4) S32x4 @public @simd;
+fn shlS32x4(value: S32x4, amount: u32) S32x4 @public @simd;
+fn shrS32x4(value: S32x4, amount: u32) S32x4 @public @simd;
+fn minS32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn maxS32x4(left: S32x4, right: S32x4) S32x4 @public @simd;
+fn absS32x4(value: S32x4) S32x4 @public @simd;
+fn addU32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn subU32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn mulU32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn divU32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn andU32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn orU32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn xorU32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn notU32x4(value: U32x4) U32x4 @public @simd;
+fn negU32x4(value: U32x4) U32x4 @public @simd;
+fn shlU32x4(value: U32x4, amount: u32) U32x4 @public @simd;
+fn shrU32x4(value: U32x4, amount: u32) U32x4 @public @simd;
+fn minU32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn maxU32x4(left: U32x4, right: U32x4) U32x4 @public @simd;
+fn addS64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn subS64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn mulS64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn divS64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn andS64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn orS64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn xorS64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn notS64x2(value: S64x2) S64x2 @public @simd;
+fn negS64x2(value: S64x2) S64x2 @public @simd;
+fn shlS64x2(value: S64x2, amount: u32) S64x2 @public @simd;
+fn shrS64x2(value: S64x2, amount: u32) S64x2 @public @simd;
+fn minS64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn maxS64x2(left: S64x2, right: S64x2) S64x2 @public @simd;
+fn absS64x2(value: S64x2) S64x2 @public @simd;
+fn addU64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn subU64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn mulU64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn divU64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn andU64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn orU64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn xorU64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn notU64x2(value: U64x2) U64x2 @public @simd;
+fn negU64x2(value: U64x2) U64x2 @public @simd;
+fn shlU64x2(value: U64x2, amount: u32) U64x2 @public @simd;
+fn shrU64x2(value: U64x2, amount: u32) U64x2 @public @simd;
+fn minU64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn maxU64x2(left: U64x2, right: U64x2) U64x2 @public @simd;
+fn addS8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn subS8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn mulS8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn divS8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn andS8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn orS8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn xorS8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn notS8x32(value: S8x32) S8x32 @public @simd;
+fn negS8x32(value: S8x32) S8x32 @public @simd;
+fn shlS8x32(value: S8x32, amount: u32) S8x32 @public @simd;
+fn shrS8x32(value: S8x32, amount: u32) S8x32 @public @simd;
+fn minS8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn maxS8x32(left: S8x32, right: S8x32) S8x32 @public @simd;
+fn absS8x32(value: S8x32) S8x32 @public @simd;
+fn addU8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn subU8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn mulU8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn divU8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn andU8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn orU8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn xorU8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn notU8x32(value: U8x32) U8x32 @public @simd;
+fn negU8x32(value: U8x32) U8x32 @public @simd;
+fn shlU8x32(value: U8x32, amount: u32) U8x32 @public @simd;
+fn shrU8x32(value: U8x32, amount: u32) U8x32 @public @simd;
+fn minU8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn maxU8x32(left: U8x32, right: U8x32) U8x32 @public @simd;
+fn addS16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn subS16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn mulS16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn divS16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn andS16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn orS16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn xorS16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn notS16x16(value: S16x16) S16x16 @public @simd;
+fn negS16x16(value: S16x16) S16x16 @public @simd;
+fn shlS16x16(value: S16x16, amount: u32) S16x16 @public @simd;
+fn shrS16x16(value: S16x16, amount: u32) S16x16 @public @simd;
+fn minS16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn maxS16x16(left: S16x16, right: S16x16) S16x16 @public @simd;
+fn absS16x16(value: S16x16) S16x16 @public @simd;
+fn addU16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn subU16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn mulU16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn divU16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn andU16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn orU16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn xorU16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn notU16x16(value: U16x16) U16x16 @public @simd;
+fn negU16x16(value: U16x16) U16x16 @public @simd;
+fn shlU16x16(value: U16x16, amount: u32) U16x16 @public @simd;
+fn shrU16x16(value: U16x16, amount: u32) U16x16 @public @simd;
+fn minU16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn maxU16x16(left: U16x16, right: U16x16) U16x16 @public @simd;
+fn addS32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn subS32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn mulS32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn divS32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn andS32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn orS32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn xorS32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn notS32x8(value: S32x8) S32x8 @public @simd;
+fn negS32x8(value: S32x8) S32x8 @public @simd;
+fn shlS32x8(value: S32x8, amount: u32) S32x8 @public @simd;
+fn shrS32x8(value: S32x8, amount: u32) S32x8 @public @simd;
+fn minS32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn maxS32x8(left: S32x8, right: S32x8) S32x8 @public @simd;
+fn absS32x8(value: S32x8) S32x8 @public @simd;
+fn addU32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn subU32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn mulU32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn divU32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn andU32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn orU32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn xorU32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn notU32x8(value: U32x8) U32x8 @public @simd;
+fn negU32x8(value: U32x8) U32x8 @public @simd;
+fn shlU32x8(value: U32x8, amount: u32) U32x8 @public @simd;
+fn shrU32x8(value: U32x8, amount: u32) U32x8 @public @simd;
+fn minU32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn maxU32x8(left: U32x8, right: U32x8) U32x8 @public @simd;
+fn addS64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn subS64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn mulS64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn divS64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn andS64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn orS64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn xorS64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn notS64x4(value: S64x4) S64x4 @public @simd;
+fn negS64x4(value: S64x4) S64x4 @public @simd;
+fn shlS64x4(value: S64x4, amount: u32) S64x4 @public @simd;
+fn shrS64x4(value: S64x4, amount: u32) S64x4 @public @simd;
+fn minS64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn maxS64x4(left: S64x4, right: S64x4) S64x4 @public @simd;
+fn absS64x4(value: S64x4) S64x4 @public @simd;
+fn addU64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn subU64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn mulU64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn divU64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn andU64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn orU64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn xorU64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn notU64x4(value: U64x4) U64x4 @public @simd;
+fn negU64x4(value: U64x4) U64x4 @public @simd;
+fn shlU64x4(value: U64x4, amount: u32) U64x4 @public @simd;
+fn shrU64x4(value: U64x4, amount: u32) U64x4 @public @simd;
+fn minU64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn maxU64x4(left: U64x4, right: U64x4) U64x4 @public @simd;
+fn addS8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn subS8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn mulS8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn divS8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn andS8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn orS8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn xorS8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn notS8x64(value: S8x64) S8x64 @public @simd;
+fn negS8x64(value: S8x64) S8x64 @public @simd;
+fn shlS8x64(value: S8x64, amount: u32) S8x64 @public @simd;
+fn shrS8x64(value: S8x64, amount: u32) S8x64 @public @simd;
+fn minS8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn maxS8x64(left: S8x64, right: S8x64) S8x64 @public @simd;
+fn absS8x64(value: S8x64) S8x64 @public @simd;
+fn addU8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn subU8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn mulU8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn divU8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn andU8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn orU8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn xorU8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn notU8x64(value: U8x64) U8x64 @public @simd;
+fn negU8x64(value: U8x64) U8x64 @public @simd;
+fn shlU8x64(value: U8x64, amount: u32) U8x64 @public @simd;
+fn shrU8x64(value: U8x64, amount: u32) U8x64 @public @simd;
+fn minU8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn maxU8x64(left: U8x64, right: U8x64) U8x64 @public @simd;
+fn addS16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn subS16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn mulS16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn divS16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn andS16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn orS16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn xorS16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn notS16x32(value: S16x32) S16x32 @public @simd;
+fn negS16x32(value: S16x32) S16x32 @public @simd;
+fn shlS16x32(value: S16x32, amount: u32) S16x32 @public @simd;
+fn shrS16x32(value: S16x32, amount: u32) S16x32 @public @simd;
+fn minS16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn maxS16x32(left: S16x32, right: S16x32) S16x32 @public @simd;
+fn absS16x32(value: S16x32) S16x32 @public @simd;
+fn addU16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn subU16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn mulU16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn divU16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn andU16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn orU16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn xorU16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn notU16x32(value: U16x32) U16x32 @public @simd;
+fn negU16x32(value: U16x32) U16x32 @public @simd;
+fn shlU16x32(value: U16x32, amount: u32) U16x32 @public @simd;
+fn shrU16x32(value: U16x32, amount: u32) U16x32 @public @simd;
+fn minU16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn maxU16x32(left: U16x32, right: U16x32) U16x32 @public @simd;
+fn addS32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn subS32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn mulS32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn divS32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn andS32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn orS32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn xorS32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn notS32x16(value: S32x16) S32x16 @public @simd;
+fn negS32x16(value: S32x16) S32x16 @public @simd;
+fn shlS32x16(value: S32x16, amount: u32) S32x16 @public @simd;
+fn shrS32x16(value: S32x16, amount: u32) S32x16 @public @simd;
+fn minS32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn maxS32x16(left: S32x16, right: S32x16) S32x16 @public @simd;
+fn absS32x16(value: S32x16) S32x16 @public @simd;
+fn addU32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn subU32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn mulU32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn divU32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn andU32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn orU32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn xorU32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn notU32x16(value: U32x16) U32x16 @public @simd;
+fn negU32x16(value: U32x16) U32x16 @public @simd;
+fn shlU32x16(value: U32x16, amount: u32) U32x16 @public @simd;
+fn shrU32x16(value: U32x16, amount: u32) U32x16 @public @simd;
+fn minU32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn maxU32x16(left: U32x16, right: U32x16) U32x16 @public @simd;
+fn addS64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn subS64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn mulS64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn divS64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn andS64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn orS64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn xorS64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn notS64x8(value: S64x8) S64x8 @public @simd;
+fn negS64x8(value: S64x8) S64x8 @public @simd;
+fn shlS64x8(value: S64x8, amount: u32) S64x8 @public @simd;
+fn shrS64x8(value: S64x8, amount: u32) S64x8 @public @simd;
+fn minS64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn maxS64x8(left: S64x8, right: S64x8) S64x8 @public @simd;
+fn absS64x8(value: S64x8) S64x8 @public @simd;
+fn addU64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn subU64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn mulU64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn divU64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn andU64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn orU64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn xorU64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn notU64x8(value: U64x8) U64x8 @public @simd;
+fn negU64x8(value: U64x8) U64x8 @public @simd;
+fn shlU64x8(value: U64x8, amount: u32) U64x8 @public @simd;
+fn shrU64x8(value: U64x8, amount: u32) U64x8 @public @simd;
+fn minU64x8(left: U64x8, right: U64x8) U64x8 @public @simd;
+fn maxU64x8(left: U64x8, right: U64x8) U64x8 @public @simd;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::intrinsics::x86_64::simd;
+
+fn useLanes() bool @public {
+    return true;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>Availability follows CPU features; guard faster paths with a scalar fallback.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

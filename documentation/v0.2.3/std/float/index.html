@@ -59,9 +59,9 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">struct ParseF32Result @public
-struct ParseF64Result @public
-struct ParseF80Result @public
+      <pre class="code-thrust"><code class="language-thrust">struct ParseF32Result @public;
+struct ParseF64Result @public;
+struct ParseF80Result @public;
 fn parse [T] (text: CString) T @public;
 fn parseF32(text: CString) ParseF32Result @public;
 fn parseF64(text: CString) ParseF64Result @public;
@@ -134,6 +134,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.3/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

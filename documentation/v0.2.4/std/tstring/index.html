@@ -60,8 +60,8 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">type UnicodeCodePoint @public = u32
-struct TString @public
+      <pre class="code-thrust"><code class="language-thrust">type UnicodeCodePoint @public = u32;
+struct TString @public;
 fn indexOf(text: ptr[TString], value: CString) usize @public;
 fn split(text: ptr[TString], delimiter: CString) vec::Vector[TString] @public;
 fn splitLines(text: ptr[TString]) vec::Vector[TString] @public;
@@ -223,6 +223,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.4/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

@@ -61,7 +61,7 @@
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
       <pre class="code-thrust"><code class="language-thrust">type UnicodeCodePoint @public = u32;
-struct TString @public {
+struct TString @public;
 fn newTString() TString @public;
 fn withCapacity(capacity: usize) TString @public;
 fn fromCString(text: CString) TString @public;
@@ -205,6 +205,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.1/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

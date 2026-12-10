@@ -59,10 +59,10 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">fn atof(text: CString)                             f64 @public @extern(&quot;atof&quot;)    @convention(&quot;C&quot;);
-fn strtof(text: CString, end: ptr[ptr])            f32 @public @extern(&quot;strtof&quot;)  @convention(&quot;C&quot;);
-fn strtod(text: CString, end: ptr[ptr])            f64 @public @extern(&quot;strtod&quot;)  @convention(&quot;C&quot;);
-fn strtold(text: CString, end: ptr[ptr])           f80 @public @extern(&quot;strtold&quot;) @convention(&quot;C&quot;);</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">fn atof(text: CString) f64 @public @extern(&quot;atof&quot;) @convention(&quot;C&quot;);
+fn strtof(text: CString, end: ptr[ptr]) f32 @public @extern(&quot;strtof&quot;) @convention(&quot;C&quot;);
+fn strtod(text: CString, end: ptr[ptr]) f64 @public @extern(&quot;strtod&quot;) @convention(&quot;C&quot;);
+fn strtold(text: CString, end: ptr[ptr]) f80 @public @extern(&quot;strtold&quot;) @convention(&quot;C&quot;);</code></pre>
     </section>
 
     <section class="container section panel docs-content">
@@ -133,6 +133,7 @@ fn parseGain(text: CString) f32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.2/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

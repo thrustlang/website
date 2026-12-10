@@ -59,9 +59,9 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">const HASHSET_INITIAL_CAPACITY: usize @public = 8
-struct HashSetEntry @public
-struct HashSet [K] @public
+      <pre class="code-thrust"><code class="language-thrust">const HASHSET_INITIAL_CAPACITY: usize @public = 8;
+struct HashSetEntry @public;
+struct HashSet [K] @public;
 fn insert [K] (set: ptr[HashSet[K]], key: ptr) bool @public;
 fn remove [K] (set: ptr[HashSet[K]], key: ptr) bool @public;
 fn contains [K] (set: ptr[HashSet[K]], key: ptr) bool @public;
@@ -151,6 +151,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.3/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

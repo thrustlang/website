@@ -59,40 +59,40 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">intrinsic(&quot;llvm.fabs.f32&quot;) absF32(value: f32) f32 @public
-intrinsic(&quot;llvm.fabs.f64&quot;) absF64(value: f64) f64 @public
-intrinsic(&quot;llvm.copysign.f32&quot;) copySignF32(magnitude: f32, sign: f32) f32 @public
-intrinsic(&quot;llvm.copysign.f64&quot;) copySignF64(magnitude: f64, sign: f64) f64 @public
-intrinsic(&quot;llvm.minimum.f32&quot;) minimumF32(left: f32, right: f32) f32 @public
-intrinsic(&quot;llvm.minimum.f64&quot;) minimumF64(left: f64, right: f64) f64 @public
-intrinsic(&quot;llvm.maximum.f32&quot;) maximumF32(left: f32, right: f32) f32 @public
-intrinsic(&quot;llvm.maximum.f64&quot;) maximumF64(left: f64, right: f64) f64 @public
-intrinsic(&quot;llvm.minnum.f32&quot;) minNumF32(left: f32, right: f32) f32 @public
-intrinsic(&quot;llvm.minnum.f64&quot;) minNumF64(left: f64, right: f64) f64 @public
-intrinsic(&quot;llvm.maxnum.f32&quot;) maxNumF32(left: f32, right: f32) f32 @public
-intrinsic(&quot;llvm.maxnum.f64&quot;) maxNumF64(left: f64, right: f64) f64 @public
-intrinsic(&quot;llvm.sqrt.f32&quot;) sqrtF32(value: f32) f32 @public
-intrinsic(&quot;llvm.sqrt.f64&quot;) sqrtF64(value: f64) f64 @public
-intrinsic(&quot;llvm.fma.f32&quot;) fmaF32(left: f32, right: f32, addend: f32) f32 @public
-intrinsic(&quot;llvm.fma.f64&quot;) fmaF64(left: f64, right: f64, addend: f64) f64 @public
-intrinsic(&quot;llvm.fmuladd.f32&quot;) mulAddF32(left: f32, right: f32, addend: f32) f32 @public
-intrinsic(&quot;llvm.fmuladd.f64&quot;) mulAddF64(left: f64, right: f64, addend: f64) f64 @public
-intrinsic(&quot;llvm.floor.f32&quot;) floorF32(value: f32) f32 @public
-intrinsic(&quot;llvm.floor.f64&quot;) floorF64(value: f64) f64 @public
-intrinsic(&quot;llvm.ceil.f32&quot;) ceilF32(value: f32) f32 @public
-intrinsic(&quot;llvm.ceil.f64&quot;) ceilF64(value: f64) f64 @public
-intrinsic(&quot;llvm.trunc.f32&quot;) truncateF32(value: f32) f32 @public
-intrinsic(&quot;llvm.trunc.f64&quot;) truncateF64(value: f64) f64 @public
-intrinsic(&quot;llvm.round.f32&quot;) roundF32(value: f32) f32 @public
-intrinsic(&quot;llvm.round.f64&quot;) roundF64(value: f64) f64 @public
-intrinsic(&quot;llvm.roundeven.f32&quot;) roundEvenF32(value: f32) f32 @public
-intrinsic(&quot;llvm.roundeven.f64&quot;) roundEvenF64(value: f64) f64 @public
-intrinsic(&quot;llvm.rint.f32&quot;) rintF32(value: f32) f32 @public
-intrinsic(&quot;llvm.rint.f64&quot;) rintF64(value: f64) f64 @public
-intrinsic(&quot;llvm.nearbyint.f32&quot;) nearbyIntF32(value: f32) f32 @public
-intrinsic(&quot;llvm.nearbyint.f64&quot;) nearbyIntF64(value: f64) f64 @public
-intrinsic(&quot;llvm.canonicalize.f32&quot;) canonicalizeF32(value: f32) f32 @public
-intrinsic(&quot;llvm.canonicalize.f64&quot;) canonicalizeF64(value: f64) f64 @public
+      <pre class="code-thrust"><code class="language-thrust">intrinsic(&quot;llvm.fabs.f32&quot;) absF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.fabs.f64&quot;) absF64(value: f64) f64 @public;
+intrinsic(&quot;llvm.copysign.f32&quot;) copySignF32(magnitude: f32, sign: f32) f32 @public;
+intrinsic(&quot;llvm.copysign.f64&quot;) copySignF64(magnitude: f64, sign: f64) f64 @public;
+intrinsic(&quot;llvm.minimum.f32&quot;) minimumF32(left: f32, right: f32) f32 @public;
+intrinsic(&quot;llvm.minimum.f64&quot;) minimumF64(left: f64, right: f64) f64 @public;
+intrinsic(&quot;llvm.maximum.f32&quot;) maximumF32(left: f32, right: f32) f32 @public;
+intrinsic(&quot;llvm.maximum.f64&quot;) maximumF64(left: f64, right: f64) f64 @public;
+intrinsic(&quot;llvm.minnum.f32&quot;) minNumF32(left: f32, right: f32) f32 @public;
+intrinsic(&quot;llvm.minnum.f64&quot;) minNumF64(left: f64, right: f64) f64 @public;
+intrinsic(&quot;llvm.maxnum.f32&quot;) maxNumF32(left: f32, right: f32) f32 @public;
+intrinsic(&quot;llvm.maxnum.f64&quot;) maxNumF64(left: f64, right: f64) f64 @public;
+intrinsic(&quot;llvm.sqrt.f32&quot;) sqrtF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.sqrt.f64&quot;) sqrtF64(value: f64) f64 @public;
+intrinsic(&quot;llvm.fma.f32&quot;) fmaF32(left: f32, right: f32, addend: f32) f32 @public;
+intrinsic(&quot;llvm.fma.f64&quot;) fmaF64(left: f64, right: f64, addend: f64) f64 @public;
+intrinsic(&quot;llvm.fmuladd.f32&quot;) mulAddF32(left: f32, right: f32, addend: f32) f32 @public;
+intrinsic(&quot;llvm.fmuladd.f64&quot;) mulAddF64(left: f64, right: f64, addend: f64) f64 @public;
+intrinsic(&quot;llvm.floor.f32&quot;) floorF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.floor.f64&quot;) floorF64(value: f64) f64 @public;
+intrinsic(&quot;llvm.ceil.f32&quot;) ceilF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.ceil.f64&quot;) ceilF64(value: f64) f64 @public;
+intrinsic(&quot;llvm.trunc.f32&quot;) truncateF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.trunc.f64&quot;) truncateF64(value: f64) f64 @public;
+intrinsic(&quot;llvm.round.f32&quot;) roundF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.round.f64&quot;) roundF64(value: f64) f64 @public;
+intrinsic(&quot;llvm.roundeven.f32&quot;) roundEvenF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.roundeven.f64&quot;) roundEvenF64(value: f64) f64 @public;
+intrinsic(&quot;llvm.rint.f32&quot;) rintF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.rint.f64&quot;) rintF64(value: f64) f64 @public;
+intrinsic(&quot;llvm.nearbyint.f32&quot;) nearbyIntF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.nearbyint.f64&quot;) nearbyIntF64(value: f64) f64 @public;
+intrinsic(&quot;llvm.canonicalize.f32&quot;) canonicalizeF32(value: f32) f32 @public;
+intrinsic(&quot;llvm.canonicalize.f64&quot;) canonicalizeF64(value: f64) f64 @public;
 fn absolute [T] (value: T) T @public;
 fn copySign [T] (magnitude: T, sign: T) T @public;
 fn minimum [T] (left: T, right: T) T @public;

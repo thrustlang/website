@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c::primitives v0.3.0 | Thrust</title>
+  <meta name="description" content="C primitive type aliases and constants used by the raw bindings.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/ffi/c/primitives/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c::primitives | Thrust">
+  <meta property="og:description" content="C primitive type aliases and constants used by the raw bindings.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/ffi-c-primitives.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/ffi/c/primitives/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c::primitives | Thrust">
+  <meta name="twitter:description" content="C primitive type aliases and constants used by the raw bindings.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/ffi-c-primitives.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c::primitives (v0.3.0)</h1>
+      <p>C primitive type aliases and constants used by the raw bindings.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::ffi::c::primitives names the C primitive types used by the raw bindings. It covers c_Char, c_Int, c_Long, fixed-width types such as c_Int32, floating-point types such as c_Double, and size types such as c_SizeT.</p>
+      <p>Each alias maps a C type name to the Thrust type used in this snapshot. c_Int is s32 and c_Double is f64. Writing bindings with these names keeps the signature close to the header it mirrors.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/ffi/c/primitives.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">type c_Char @public = s8;
+type c_SignedChar @public = s8;
+type c_UnsignedChar @public = u8;
+type c_Short @public = s16;
+type c_UnsignedShort @public = u16;
+type c_Int @public = s32;
+type c_UnsignedInt @public = u32;
+type c_Long @public = s64;
+type c_UnsignedLong @public = u64;
+type c_LongLong @public = s64;
+type c_UnsignedLongLong @public = u64;
+type c_Int8 @public = s8;
+type c_Uint8 @public = u8;
+type c_Int16 @public = s16;
+type c_Uint16 @public = u16;
+type c_Int32 @public = s32;
+type c_Uint32 @public = u32;
+type c_Int64 @public = s64;
+type c_Uint64 @public = u64;
+type c_Float @public = f32;
+type c_Double @public = f64;
+type c_LongDouble @public = f80;
+type c_Bool @public = bool;
+type c_SizeT @public = usize;
+type c_SsizeT @public = ssize;
+type c_PtrdiffT @public = ssize;
+type c_WcharT @public = s32;
+type c_IntPtrT @public = ssize;
+type c_UintPtrT @public = usize;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::primitives as c;
+
+// Keep a C-flavored name at the boundary while using a Thrust value.
+fn doubleValue(value: c::c_Int) c::c_Int @public {
+    return value * 2;
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::primitives as c;
+
+// Read a length parameter as the C size type callers expect.
+fn hasBytes(length: c::c_SizeT) bool @public {
+    return length &gt; 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>c_Long is s64 and c_LongDouble is f80 in this snapshot. c_Bool is bool; check the target ABI before assuming it matches C _Bool.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>The 64-bit c_Long and c_UnsignedLong follow this snapshot&#x27;s data model. Verify the target ABI before relying on LP64 everywhere.</li>
+        <li>Application code should use std::io, std::mem, or std::math. These aliases are for declarations at the C boundary.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

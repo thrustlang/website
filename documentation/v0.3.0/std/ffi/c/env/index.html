@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c::env v0.3.0 | Thrust</title>
+  <meta name="description" content="Raw C bindings for environment access.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/ffi/c/env/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c::env | Thrust">
+  <meta property="og:description" content="Raw C bindings for environment access.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/ffi-c-env.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/ffi/c/env/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c::env | Thrust">
+  <meta name="twitter:description" content="Raw C bindings for environment access.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/ffi-c-env.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c::env (v0.3.0)</h1>
+      <p>Raw C bindings for environment access.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::ffi::c::env declares the C environment functions, including getenv, secureGetenv, putenv, setenv, unsetenv, and clearenv.</p>
+      <p>Application code normally uses std::env. Use this module when a raw C environment symbol is required.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/ffi/c/env.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">fn getenv(name: CString) CString @public @extern(&quot;getenv&quot;) @convention(&quot;C&quot;);
+fn putenvS(name: CString, value: CString) s32 @public @extern(&quot;_putenv_s&quot;) @convention(&quot;C&quot;);
+const hasPutenvS: bool @public = false;
+fn setEnvironmentVariable(name: CString, value: ptr) s32 @public @extern(&quot;SetEnvironmentVariableA&quot;) @convention(&quot;C&quot;);
+const hasSetEnvironmentVariable: bool @public = false;
+fn getEnvironmentStrings() ptr[char] @public @extern(&quot;GetEnvironmentStringsA&quot;) @convention(&quot;C&quot;);
+const hasGetEnvironmentStrings: bool @public = false;
+fn freeEnvironmentStrings(block: ptr[char]) s32 @public @extern(&quot;FreeEnvironmentStringsA&quot;) @convention(&quot;C&quot;);
+const hasFreeEnvironmentStrings: bool @public = false;
+fn getComputerName(buffer: ptr, size: ptr[u32]) s32 @public @extern(&quot;GetComputerNameA&quot;) @convention(&quot;C&quot;);
+const hasGetComputerName: bool @public = false;
+fn getTempPath(buffer: ptr, size: u32) u32 @public @extern(&quot;GetTempPathA&quot;) @convention(&quot;C&quot;);
+const hasGetTempPath: bool @public = false;
+fn getCurrentDirectoryWindows(buffer: ptr, size: s32) CString @public @extern(&quot;_getcwd&quot;) @convention(&quot;C&quot;);
+const hasGetCurrentDirectoryWindows: bool @public = false;
+const hasGetCurrentDirectoryPosix: bool @public = false;
+fn getCurrentDirectoryPosix(buffer: ptr, size: usize) CString @public @extern(&quot;getcwd&quot;) @convention(&quot;C&quot;);
+fn secureGetenv(name: CString) CString @public @extern(&quot;secure_getenv&quot;) @convention(&quot;C&quot;);
+const hasSecureGetenv: bool @public = false;
+const hasSetenv: bool @public = false;
+fn setenv(name: CString, value: CString, overwrite: s32) s32 @public @extern(&quot;setenv&quot;) @convention(&quot;C&quot;);
+const hasUnsetenv: bool @public = false;
+fn unsetenv(name: CString) s32 @public @extern(&quot;unsetenv&quot;) @convention(&quot;C&quot;);
+fn clearenv() s32 @public @extern(&quot;clearenv&quot;) @convention(&quot;C&quot;);
+const hasClearenv: bool @public = false;
+const hasPutenv: bool @public = false;
+fn putenv(assignment: CString) s32 @public @extern(&quot;putenv&quot;) @convention(&quot;C&quot;);
+const hasGethostname: bool @public = false;
+fn gethostname(name: ptr, length: usize) s32 @public @extern(&quot;gethostname&quot;) @convention(&quot;C&quot;);
+fn getBaseEnvironment() ptr[ptr[ptr[char]]] @public @extern(&quot;_NSGetEnviron&quot;) @convention(&quot;C&quot;);
+const hasBaseEnvironment: bool @public = false;
+static mut environ: ptr[ptr[char]] @public @extern(&quot;environ&quot;);</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::env as c;
+
+// Keep raw getenv behind a small helper so the rest of the program does not
+// have to deal with null C pointers directly.
+fn pathOrDefault() CString @public {
+    var value: ptr[char] = c::getenv(&quot;PATH&quot;) as ptr[char];
+
+    if value == nullptr {
+        return &quot;/usr/bin&quot;;
+    }
+
+    return value as CString;
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::env as c;
+
+// This writes process-wide state. Prefer std::env in application code unless
+// the raw C behavior is exactly what you need.
+fn enableLocalMode() bool @public {
+    return c::setenv(&quot;THRUST_MODE&quot;, &quot;local&quot;, 1) == 0;
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::env as c;
+
+// A tiny cleanup wrapper keeps the raw unsetenv result visible to callers.
+fn clearLocalMode() s32 @public {
+    return c::unsetenv(&quot;THRUST_MODE&quot;);
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>These functions call directly into the platform C library environment helpers.</p>
+      <p>Prefer std::env unless you specifically need the raw C symbols.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

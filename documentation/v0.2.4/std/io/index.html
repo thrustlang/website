@@ -60,17 +60,17 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">const EOF: s32 @public @extern(&quot;EOF&quot;) = -1
-const SEEK_SET: s32 @public @extern(&quot;SEEK_SET&quot;) = 0
-const SEEK_CUR: s32 @public @extern(&quot;SEEK_CUR&quot;) = 1
-const SEEK_END: s32 @public @extern(&quot;SEEK_END&quot;) = 2
-const BUFSIZ: usize @public @extern(&quot;BUFSIZ&quot;) = 8192
-const IOFBF: s32 @public @extern(&quot;IOFBF&quot;) = 0
-const IOLBF: s32 @public @extern(&quot;IOLBF&quot;) = 1
-const IONBF: s32 @public @extern(&quot;IONBF&quot;) = 2
-static mut stdin: File @public @extern(&quot;stdin&quot;)
-static mut stdout: File @public @extern(&quot;stdout&quot;)
-static mut stderr: File @public @extern(&quot;stderr&quot;)
+      <pre class="code-thrust"><code class="language-thrust">const EOF: s32 @public @extern(&quot;EOF&quot;) = -1;
+const SEEK_SET: s32 @public @extern(&quot;SEEK_SET&quot;) = 0;
+const SEEK_CUR: s32 @public @extern(&quot;SEEK_CUR&quot;) = 1;
+const SEEK_END: s32 @public @extern(&quot;SEEK_END&quot;) = 2;
+const BUFSIZ: usize @public @extern(&quot;BUFSIZ&quot;) = 8192;
+const IOFBF: s32 @public @extern(&quot;IOFBF&quot;) = 0;
+const IOLBF: s32 @public @extern(&quot;IOLBF&quot;) = 1;
+const IONBF: s32 @public @extern(&quot;IONBF&quot;) = 2;
+static mut stdin: File @public @extern(&quot;stdin&quot;);
+static mut stdout: File @public @extern(&quot;stdout&quot;);
+static mut stderr: File @public @extern(&quot;stderr&quot;);
 fn print(fmt: CString) s32 @public @arbitraryArgs @noArgCount;
 fn printTo(stream: File, fmt: CString) s32 @public @arbitraryArgs @noArgCount;
 fn printToBuffer(buffer: ptr, size: usize, fmt: CString) s32 @public @arbitraryArgs @noArgCount;
@@ -185,6 +185,7 @@ fn main() s32 @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.4/std/index.html">Back to std index</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

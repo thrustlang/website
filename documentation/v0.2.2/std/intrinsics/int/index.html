@@ -59,20 +59,115 @@
     <section class="container section panel docs-content">
       <h2>Public Signatures</h2>
       <p class="muted">Exported declarations for this module snapshot.</p>
-      <pre class="code-thrust"><code class="language-thrust">struct S8OverflowResult @public { value: s8, overflow: bool }
-struct S16OverflowResult @public { value: s16, overflow: bool }
-struct S32OverflowResult @public { value: s32, overflow: bool }
-struct S64OverflowResult @public { value: s64, overflow: bool }
-struct U8OverflowResult @public { value: u8, overflow: bool }
-struct U16OverflowResult @public { value: u16, overflow: bool }
-struct U32OverflowResult @public { value: u32, overflow: bool }
-struct U64OverflowResult @public { value: u64, overflow: bool }
-fn wrappingAddS32(left: s32, right: s32) s32 @public { return signedAddWithOverflowS32(left, right)-&gt;value; }
-fn wrappingAddU32(left: u32, right: u32) u32 @public { return unsignedAddWithOverflowU32(left, right)-&gt;value; }
-fn wrappingSubS32(left: s32, right: s32) s32 @public { return signedSubWithOverflowS32(left, right)-&gt;value; }
-fn wrappingSubU32(left: u32, right: u32) u32 @public { return unsignedSubWithOverflowU32(left, right)-&gt;value; }
-fn wrappingMulS32(left: s32, right: s32) s32 @public { return signedMulWithOverflowS32(left, right)-&gt;value; }
-fn wrappingMulU32(left: u32, right: u32) u32 @public { return unsignedMulWithOverflowU32(left, right)-&gt;value; }
+      <pre class="code-thrust"><code class="language-thrust">struct S8OverflowResult @public;
+struct S16OverflowResult @public;
+struct S32OverflowResult @public;
+struct S64OverflowResult @public;
+struct U8OverflowResult @public;
+struct U16OverflowResult @public;
+struct U32OverflowResult @public;
+struct U64OverflowResult @public;
+intrinsic(&quot;llvm.sadd.with.overflow.i8&quot;) signedAddWithOverflowS8(left: s8, right: s8) S8OverflowResult @public;
+intrinsic(&quot;llvm.sadd.with.overflow.i16&quot;) signedAddWithOverflowS16(left: s16, right: s16) S16OverflowResult @public;
+intrinsic(&quot;llvm.sadd.with.overflow.i32&quot;) signedAddWithOverflowS32(left: s32, right: s32) S32OverflowResult @public;
+intrinsic(&quot;llvm.sadd.with.overflow.i64&quot;) signedAddWithOverflowS64(left: s64, right: s64) S64OverflowResult @public;
+intrinsic(&quot;llvm.uadd.with.overflow.i8&quot;) unsignedAddWithOverflowU8(left: u8, right: u8) U8OverflowResult @public;
+intrinsic(&quot;llvm.uadd.with.overflow.i16&quot;) unsignedAddWithOverflowU16(left: u16, right: u16) U16OverflowResult @public;
+intrinsic(&quot;llvm.uadd.with.overflow.i32&quot;) unsignedAddWithOverflowU32(left: u32, right: u32) U32OverflowResult @public;
+intrinsic(&quot;llvm.uadd.with.overflow.i64&quot;) unsignedAddWithOverflowU64(left: u64, right: u64) U64OverflowResult @public;
+intrinsic(&quot;llvm.ssub.with.overflow.i8&quot;) signedSubWithOverflowS8(left: s8, right: s8) S8OverflowResult @public;
+intrinsic(&quot;llvm.ssub.with.overflow.i16&quot;) signedSubWithOverflowS16(left: s16, right: s16) S16OverflowResult @public;
+intrinsic(&quot;llvm.ssub.with.overflow.i32&quot;) signedSubWithOverflowS32(left: s32, right: s32) S32OverflowResult @public;
+intrinsic(&quot;llvm.ssub.with.overflow.i64&quot;) signedSubWithOverflowS64(left: s64, right: s64) S64OverflowResult @public;
+intrinsic(&quot;llvm.usub.with.overflow.i8&quot;) unsignedSubWithOverflowU8(left: u8, right: u8) U8OverflowResult @public;
+intrinsic(&quot;llvm.usub.with.overflow.i16&quot;) unsignedSubWithOverflowU16(left: u16, right: u16) U16OverflowResult @public;
+intrinsic(&quot;llvm.usub.with.overflow.i32&quot;) unsignedSubWithOverflowU32(left: u32, right: u32) U32OverflowResult @public;
+intrinsic(&quot;llvm.usub.with.overflow.i64&quot;) unsignedSubWithOverflowU64(left: u64, right: u64) U64OverflowResult @public;
+intrinsic(&quot;llvm.smul.with.overflow.i8&quot;) signedMulWithOverflowS8(left: s8, right: s8) S8OverflowResult @public;
+intrinsic(&quot;llvm.smul.with.overflow.i16&quot;) signedMulWithOverflowS16(left: s16, right: s16) S16OverflowResult @public;
+intrinsic(&quot;llvm.smul.with.overflow.i32&quot;) signedMulWithOverflowS32(left: s32, right: s32) S32OverflowResult @public;
+intrinsic(&quot;llvm.smul.with.overflow.i64&quot;) signedMulWithOverflowS64(left: s64, right: s64) S64OverflowResult @public;
+intrinsic(&quot;llvm.umul.with.overflow.i8&quot;) unsignedMulWithOverflowU8(left: u8, right: u8) U8OverflowResult @public;
+intrinsic(&quot;llvm.umul.with.overflow.i16&quot;) unsignedMulWithOverflowU16(left: u16, right: u16) U16OverflowResult @public;
+intrinsic(&quot;llvm.umul.with.overflow.i32&quot;) unsignedMulWithOverflowU32(left: u32, right: u32) U32OverflowResult @public;
+intrinsic(&quot;llvm.umul.with.overflow.i64&quot;) unsignedMulWithOverflowU64(left: u64, right: u64) U64OverflowResult @public;
+intrinsic(&quot;llvm.sadd.sat.i8&quot;) signedSaturatingAddS8(left: s8, right: s8) s8 @public;
+intrinsic(&quot;llvm.sadd.sat.i16&quot;) signedSaturatingAddS16(left: s16, right: s16) s16 @public;
+intrinsic(&quot;llvm.sadd.sat.i32&quot;) signedSaturatingAddS32(left: s32, right: s32) s32 @public;
+intrinsic(&quot;llvm.sadd.sat.i64&quot;) signedSaturatingAddS64(left: s64, right: s64) s64 @public;
+intrinsic(&quot;llvm.uadd.sat.i8&quot;) unsignedSaturatingAddU8(left: u8, right: u8) u8 @public;
+intrinsic(&quot;llvm.uadd.sat.i16&quot;) unsignedSaturatingAddU16(left: u16, right: u16) u16 @public;
+intrinsic(&quot;llvm.uadd.sat.i32&quot;) unsignedSaturatingAddU32(left: u32, right: u32) u32 @public;
+intrinsic(&quot;llvm.uadd.sat.i64&quot;) unsignedSaturatingAddU64(left: u64, right: u64) u64 @public;
+intrinsic(&quot;llvm.ssub.sat.i8&quot;) signedSaturatingSubS8(left: s8, right: s8) s8 @public;
+intrinsic(&quot;llvm.ssub.sat.i16&quot;) signedSaturatingSubS16(left: s16, right: s16) s16 @public;
+intrinsic(&quot;llvm.ssub.sat.i32&quot;) signedSaturatingSubS32(left: s32, right: s32) s32 @public;
+intrinsic(&quot;llvm.ssub.sat.i64&quot;) signedSaturatingSubS64(left: s64, right: s64) s64 @public;
+intrinsic(&quot;llvm.usub.sat.i8&quot;) unsignedSaturatingSubU8(left: u8, right: u8) u8 @public;
+intrinsic(&quot;llvm.usub.sat.i16&quot;) unsignedSaturatingSubU16(left: u16, right: u16) u16 @public;
+intrinsic(&quot;llvm.usub.sat.i32&quot;) unsignedSaturatingSubU32(left: u32, right: u32) u32 @public;
+intrinsic(&quot;llvm.usub.sat.i64&quot;) unsignedSaturatingSubU64(left: u64, right: u64) u64 @public;
+intrinsic(&quot;llvm.sshl.sat.i8&quot;) signedSaturatingShiftLeftS8(value: s8, amount: s8) s8 @public;
+intrinsic(&quot;llvm.sshl.sat.i16&quot;) signedSaturatingShiftLeftS16(value: s16, amount: s16) s16 @public;
+intrinsic(&quot;llvm.sshl.sat.i32&quot;) signedSaturatingShiftLeftS32(value: s32, amount: s32) s32 @public;
+intrinsic(&quot;llvm.sshl.sat.i64&quot;) signedSaturatingShiftLeftS64(value: s64, amount: s64) s64 @public;
+intrinsic(&quot;llvm.ushl.sat.i8&quot;) unsignedSaturatingShiftLeftU8(value: u8, amount: u8) u8 @public;
+intrinsic(&quot;llvm.ushl.sat.i16&quot;) unsignedSaturatingShiftLeftU16(value: u16, amount: u16) u16 @public;
+intrinsic(&quot;llvm.ushl.sat.i32&quot;) unsignedSaturatingShiftLeftU32(value: u32, amount: u32) u32 @public;
+intrinsic(&quot;llvm.ushl.sat.i64&quot;) unsignedSaturatingShiftLeftU64(value: u64, amount: u64) u64 @public;
+intrinsic(&quot;llvm.abs.i8&quot;) absS8(value: s8, intMinIsPoison: bool) s8 @public;
+intrinsic(&quot;llvm.abs.i16&quot;) absS16(value: s16, intMinIsPoison: bool) s16 @public;
+intrinsic(&quot;llvm.abs.i32&quot;) absS32(value: s32, intMinIsPoison: bool) s32 @public;
+intrinsic(&quot;llvm.abs.i64&quot;) absS64(value: s64, intMinIsPoison: bool) s64 @public;
+intrinsic(&quot;llvm.smax.i8&quot;) signedMaxS8(left: s8, right: s8) s8 @public;
+intrinsic(&quot;llvm.smax.i16&quot;) signedMaxS16(left: s16, right: s16) s16 @public;
+intrinsic(&quot;llvm.smax.i32&quot;) signedMaxS32(left: s32, right: s32) s32 @public;
+intrinsic(&quot;llvm.smax.i64&quot;) signedMaxS64(left: s64, right: s64) s64 @public;
+intrinsic(&quot;llvm.smin.i8&quot;) signedMinS8(left: s8, right: s8) s8 @public;
+intrinsic(&quot;llvm.smin.i16&quot;) signedMinS16(left: s16, right: s16) s16 @public;
+intrinsic(&quot;llvm.smin.i32&quot;) signedMinS32(left: s32, right: s32) s32 @public;
+intrinsic(&quot;llvm.smin.i64&quot;) signedMinS64(left: s64, right: s64) s64 @public;
+intrinsic(&quot;llvm.umax.i8&quot;) unsignedMaxU8(left: u8, right: u8) u8 @public;
+intrinsic(&quot;llvm.umax.i16&quot;) unsignedMaxU16(left: u16, right: u16) u16 @public;
+intrinsic(&quot;llvm.umax.i32&quot;) unsignedMaxU32(left: u32, right: u32) u32 @public;
+intrinsic(&quot;llvm.umax.i64&quot;) unsignedMaxU64(left: u64, right: u64) u64 @public;
+intrinsic(&quot;llvm.umin.i8&quot;) unsignedMinU8(left: u8, right: u8) u8 @public;
+intrinsic(&quot;llvm.umin.i16&quot;) unsignedMinU16(left: u16, right: u16) u16 @public;
+intrinsic(&quot;llvm.umin.i32&quot;) unsignedMinU32(left: u32, right: u32) u32 @public;
+intrinsic(&quot;llvm.umin.i64&quot;) unsignedMinU64(left: u64, right: u64) u64 @public;
+intrinsic(&quot;llvm.ctpop.i8&quot;) countOnesU8(value: u8) u8 @public;
+intrinsic(&quot;llvm.ctpop.i16&quot;) countOnesU16(value: u16) u16 @public;
+intrinsic(&quot;llvm.ctpop.i32&quot;) countOnesU32(value: u32) u32 @public;
+intrinsic(&quot;llvm.ctpop.i64&quot;) countOnesU64(value: u64) u64 @public;
+intrinsic(&quot;llvm.ctlz.i8&quot;) countLeadingZerosU8(value: u8, zeroIsPoison: bool) u8 @public;
+intrinsic(&quot;llvm.ctlz.i16&quot;) countLeadingZerosU16(value: u16, zeroIsPoison: bool) u16 @public;
+intrinsic(&quot;llvm.ctlz.i32&quot;) countLeadingZerosU32(value: u32, zeroIsPoison: bool) u32 @public;
+intrinsic(&quot;llvm.ctlz.i64&quot;) countLeadingZerosU64(value: u64, zeroIsPoison: bool) u64 @public;
+intrinsic(&quot;llvm.cttz.i8&quot;) countTrailingZerosU8(value: u8, zeroIsPoison: bool) u8 @public;
+intrinsic(&quot;llvm.cttz.i16&quot;) countTrailingZerosU16(value: u16, zeroIsPoison: bool) u16 @public;
+intrinsic(&quot;llvm.cttz.i32&quot;) countTrailingZerosU32(value: u32, zeroIsPoison: bool) u32 @public;
+intrinsic(&quot;llvm.cttz.i64&quot;) countTrailingZerosU64(value: u64, zeroIsPoison: bool) u64 @public;
+intrinsic(&quot;llvm.bitreverse.i8&quot;) bitReverseU8(value: u8) u8 @public;
+intrinsic(&quot;llvm.bitreverse.i16&quot;) bitReverseU16(value: u16) u16 @public;
+intrinsic(&quot;llvm.bitreverse.i32&quot;) bitReverseU32(value: u32) u32 @public;
+intrinsic(&quot;llvm.bitreverse.i64&quot;) bitReverseU64(value: u64) u64 @public;
+intrinsic(&quot;llvm.bswap.i16&quot;) byteSwapU16(value: u16) u16 @public;
+intrinsic(&quot;llvm.bswap.i32&quot;) byteSwapU32(value: u32) u32 @public;
+intrinsic(&quot;llvm.bswap.i64&quot;) byteSwapU64(value: u64) u64 @public;
+intrinsic(&quot;llvm.fshl.i8&quot;) funnelShiftLeftU8(left: u8, right: u8, amount: u8) u8 @public;
+intrinsic(&quot;llvm.fshl.i16&quot;) funnelShiftLeftU16(left: u16, right: u16, amount: u16) u16 @public;
+intrinsic(&quot;llvm.fshl.i32&quot;) funnelShiftLeftU32(left: u32, right: u32, amount: u32) u32 @public;
+intrinsic(&quot;llvm.fshl.i64&quot;) funnelShiftLeftU64(left: u64, right: u64, amount: u64) u64 @public;
+intrinsic(&quot;llvm.fshr.i8&quot;) funnelShiftRightU8(left: u8, right: u8, amount: u8) u8 @public;
+intrinsic(&quot;llvm.fshr.i16&quot;) funnelShiftRightU16(left: u16, right: u16, amount: u16) u16 @public;
+intrinsic(&quot;llvm.fshr.i32&quot;) funnelShiftRightU32(left: u32, right: u32, amount: u32) u32 @public;
+intrinsic(&quot;llvm.fshr.i64&quot;) funnelShiftRightU64(left: u64, right: u64, amount: u64) u64 @public;
+fn wrappingAddS32(left: s32, right: s32) s32 @public;
+fn wrappingAddU32(left: u32, right: u32) u32 @public;
+fn wrappingSubS32(left: s32, right: s32) s32 @public;
+fn wrappingSubU32(left: u32, right: u32) u32 @public;
+fn wrappingMulS32(left: s32, right: s32) s32 @public;
+fn wrappingMulU32(left: u32, right: u32) u32 @public;
 fn saturatingAdd [T] (left: T, right: T) T @public;
 fn saturatingSub [T] (left: T, right: T) T @public;
 fn max [T] (left: T, right: T) T @public;

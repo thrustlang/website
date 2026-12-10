@@ -236,6 +236,7 @@ fn verify() void @public {
     staticAssert(PTR_BITS == 64 or PTR_BITS == 32, &quot;unsupported pointer width&quot;);
 }</code></pre>
     </section>
+
     <section class="container section panel docs-content">
       <h2>Behavior and Use</h2>
       <p>Compile-time builtins are evaluated while the compiler processes the program, and memory and ABI builtins lower directly to low-level memory operations, ABI queries, or compiler-managed variadic argument access.</p>
@@ -249,7 +250,6 @@ fn verify() void @public {
       </ul>
       <p class="docs-back-link"><a class="btn" href="/documentation/v0.2.1/language-reference/index.html">Back to language reference</a></p>
     </section>
-
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

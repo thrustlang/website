@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c v0.3.0 | Thrust</title>
+  <meta name="description" content="Type aliases, constants, and C ABI signatures used by standard wrappers.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/ffi/c/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c | Thrust">
+  <meta property="og:description" content="Type aliases, constants, and C ABI signatures used by standard wrappers.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/ffi-c.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/ffi/c/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c | Thrust">
+  <meta name="twitter:description" content="Type aliases, constants, and C ABI signatures used by standard wrappers.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/ffi-c.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c (v0.3.0)</h1>
+      <p>Type aliases, constants, and C ABI signatures used by standard wrappers.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::ffi::c contains the raw C bindings used by the standard library. The declarations are grouped by area, such as I/O, memory, math, and primitive C types.</p>
+      <p>Most application code should prefer std::io, std::mem, or std::math. Those modules use clearer Thrust names while still relying on the same C symbols underneath.</p>
+      <p>Use the raw FFI layer when you need a C symbol directly or when writing a wrapper for a library that is not yet covered by std.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/ffi/c/*.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">fn getenv(name: CString) CString @public @extern(&quot;getenv&quot;) @convention(&quot;C&quot;);
+fn putenvS(name: CString, value: CString) s32 @public @extern(&quot;_putenv_s&quot;) @convention(&quot;C&quot;);
+const hasPutenvS: bool @public = false;
+fn setEnvironmentVariable(name: CString, value: ptr) s32 @public @extern(&quot;SetEnvironmentVariableA&quot;) @convention(&quot;C&quot;);
+const hasSetEnvironmentVariable: bool @public = false;
+fn getEnvironmentStrings() ptr[char] @public @extern(&quot;GetEnvironmentStringsA&quot;) @convention(&quot;C&quot;);
+const hasGetEnvironmentStrings: bool @public = false;
+fn freeEnvironmentStrings(block: ptr[char]) s32 @public @extern(&quot;FreeEnvironmentStringsA&quot;) @convention(&quot;C&quot;);
+const hasFreeEnvironmentStrings: bool @public = false;
+fn getComputerName(buffer: ptr, size: ptr[u32]) s32 @public @extern(&quot;GetComputerNameA&quot;) @convention(&quot;C&quot;);
+const hasGetComputerName: bool @public = false;
+fn getTempPath(buffer: ptr, size: u32) u32 @public @extern(&quot;GetTempPathA&quot;) @convention(&quot;C&quot;);
+const hasGetTempPath: bool @public = false;
+fn getCurrentDirectoryWindows(buffer: ptr, size: s32) CString @public @extern(&quot;_getcwd&quot;) @convention(&quot;C&quot;);
+const hasGetCurrentDirectoryWindows: bool @public = false;
+const hasGetCurrentDirectoryPosix: bool @public = false;
+fn getCurrentDirectoryPosix(buffer: ptr, size: usize) CString @public @extern(&quot;getcwd&quot;) @convention(&quot;C&quot;);
+fn secureGetenv(name: CString) CString @public @extern(&quot;secure_getenv&quot;) @convention(&quot;C&quot;);
+const hasSecureGetenv: bool @public = false;
+const hasSetenv: bool @public = false;
+fn setenv(name: CString, value: CString, overwrite: s32) s32 @public @extern(&quot;setenv&quot;) @convention(&quot;C&quot;);
+const hasUnsetenv: bool @public = false;
+fn unsetenv(name: CString) s32 @public @extern(&quot;unsetenv&quot;) @convention(&quot;C&quot;);
+fn clearenv() s32 @public @extern(&quot;clearenv&quot;) @convention(&quot;C&quot;);
+const hasClearenv: bool @public = false;
+const hasPutenv: bool @public = false;
+fn putenv(assignment: CString) s32 @public @extern(&quot;putenv&quot;) @convention(&quot;C&quot;);
+const hasGethostname: bool @public = false;
+fn gethostname(name: ptr, length: usize) s32 @public @extern(&quot;gethostname&quot;) @convention(&quot;C&quot;);
+fn getBaseEnvironment() ptr[ptr[ptr[char]]] @public @extern(&quot;_NSGetEnviron&quot;) @convention(&quot;C&quot;);
+const hasBaseEnvironment: bool @public = false;
+static mut environ: ptr[ptr[char]] @public @extern(&quot;environ&quot;);
+fn atof(text: CString) f64 @public @extern(&quot;atof&quot;) @convention(&quot;C&quot;);
+fn strtof(text: CString, end: ptr[ptr]) f32 @public @extern(&quot;strtof&quot;) @convention(&quot;C&quot;);
+fn strtod(text: CString, end: ptr[ptr]) f64 @public @extern(&quot;strtod&quot;) @convention(&quot;C&quot;);
+fn strtold(text: CString, end: ptr[ptr]) f80 @public @extern(&quot;strtold&quot;) @convention(&quot;C&quot;);
+struct Timespec @public;
+struct StatxTimestamp @public;
+struct LinuxStatx @public;
+struct LinuxDirent @public;
+struct DarwinStat @public;
+struct DarwinDirent @public;
+struct FileTime @public;
+struct Win32FindDataW @public;
+struct ByHandleFileInformation @public;
+const SEEK_SET: s32 @public = 0;
+const SEEK_CUR: s32 @public = 1;
+const SEEK_END: s32 @public = 2;
+const ACCESS_F_OK: s32 @public = 0;
+const ACCESS_X_OK: s32 @public = 1;
+const ACCESS_W_OK: s32 @public = 2;
+const ACCESS_R_OK: s32 @public = 4;
+const DT_UNKNOWN: u8 @public = 0;
+const DT_FIFO: u8 @public = 1;
+const DT_CHR: u8 @public = 2;
+const DT_DIR: u8 @public = 4;
+const DT_BLK: u8 @public = 6;
+const DT_REG: u8 @public = 8;
+const DT_LNK: u8 @public = 10;
+const DT_SOCK: u8 @public = 12;
+const S_IFMT: u32 @public = 0xF000;
+const S_IFSOCK: u32 @public = 0xC000;
+const S_IFLNK: u32 @public = 0xA000;
+const S_IFREG: u32 @public = 0x8000;
+const S_IFBLK: u32 @public = 0x6000;
+const S_IFDIR: u32 @public = 0x4000;
+const S_IFCHR: u32 @public = 0x2000;
+const S_IFIFO: u32 @public = 0x1000;
+const LINUX_O_RDONLY: s32 @public = 0x0000;
+const LINUX_O_WRONLY: s32 @public = 0x0001;
+const LINUX_O_RDWR: s32 @public = 0x0002;
+const LINUX_O_CREAT: s32 @public = 0x0040;
+const LINUX_O_EXCL: s32 @public = 0x0080;
+const LINUX_O_TRUNC: s32 @public = 0x0200;
+const LINUX_O_APPEND: s32 @public = 0x0400;
+const LINUX_O_CLOEXEC: s32 @public = 0x080000;
+const DARWIN_O_RDONLY: s32 @public = 0x0000;
+const DARWIN_O_WRONLY: s32 @public = 0x0001;
+const DARWIN_O_RDWR: s32 @public = 0x0002;
+const DARWIN_O_CREAT: s32 @public = 0x0200;
+const DARWIN_O_EXCL: s32 @public = 0x0800;
+const DARWIN_O_TRUNC: s32 @public = 0x0400;
+const DARWIN_O_APPEND: s32 @public = 0x0008;
+const DARWIN_O_CLOEXEC: s32 @public = 0x1000000;
+const WIN_O_RDONLY: s32 @public = 0x0000;
+const WIN_O_WRONLY: s32 @public = 0x0001;
+const WIN_O_RDWR: s32 @public = 0x0002;
+const WIN_O_APPEND: s32 @public = 0x0008;
+const WIN_O_CREAT: s32 @public = 0x0100;
+const WIN_O_TRUNC: s32 @public = 0x0200;
+const WIN_O_EXCL: s32 @public = 0x0400;
+const WIN_O_BINARY: s32 @public = 0x8000;
+const WIN_S_IREAD: s32 @public = 0x0100;
+const WIN_S_IWRITE: s32 @public = 0x0080;
+const WIN_GENERIC_READ: u32 @public = 0x80000000;
+const WIN_GENERIC_WRITE: u32 @public = 0x40000000;
+const WIN_FILE_SHARE_READ: u32 @public = 0x00000001;
+const WIN_FILE_SHARE_WRITE: u32 @public = 0x00000002;
+const WIN_FILE_SHARE_DELETE: u32 @public = 0x00000004;
+const WIN_FILE_READ_ATTRIBUTES: u32 @public = 0x00000080;
+const WIN_CREATE_NEW: u32 @public = 1;
+const WIN_CREATE_ALWAYS: u32 @public = 2;
+const WIN_OPEN_EXISTING: u32 @public = 3;
+const WIN_OPEN_ALWAYS: u32 @public = 4;
+const WIN_TRUNCATE_EXISTING: u32 @public = 5;
+const WIN_FILE_ATTRIBUTE_READONLY: u32 @public = 0x00000001;
+const WIN_FILE_ATTRIBUTE_DIRECTORY: u32 @public = 0x00000010;
+const WIN_FILE_ATTRIBUTE_NORMAL: u32 @public = 0x00000080;
+const WIN_FILE_ATTRIBUTE_REPARSE_POINT: u32 @public = 0x00000400;
+const WIN_FILE_FLAG_BACKUP_SEMANTICS: u32 @public = 0x02000000;
+const WIN_FILE_FLAG_OPEN_REPARSE_POINT: u32 @public = 0x00200000;
+const WIN_MOVEFILE_REPLACE_EXISTING: u32 @public = 0x00000001;
+const WIN_MOVEFILE_WRITE_THROUGH: u32 @public = 0x00000008;
+const WIN_CP_UTF8: u32 @public = 65001;
+const WIN_MB_ERR_INVALID_CHARS: u32 @public = 0x00000008;
+const WIN_WC_ERR_INVALID_CHARS: u32 @public = 0x00000080;
+const WIN_INVALID_FILE_ATTRIBUTES: u32 @public = 0xFFFFFFFF;
+const WIN_INVALID_HANDLE_VALUE: s64 @public = -1;
+const AT_SYMLINK_NOFOLLOW: s32 @public = 0x100;
+const STATX_BASIC_STATS: u32 @public = 0x7FF;
+const WIN_FILE_WRITE_ATTRIBUTES: u32 @public = 0x00000100;
+const WIN_SYMBOLIC_LINK_FLAG_DIRECTORY: u32 @public = 0x00000001;
+const WIN_SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE: u32 @public = 0x00000002;
+const WIN_FSCTL_GET_REPARSE_POINT: u32 @public = 0x000900A8;
+const WIN_IO_REPARSE_TAG_SYMLINK: u32 @public = 0xA000000C;
+const WIN_IO_REPARSE_TAG_MOUNT_POINT: u32 @public = 0xA0000003;
+const WIN_MAX_REPARSE_DATA_BUFFER_SIZE: usize @public = 16384;
+const AT_FDCWD: s32 @public = -100;
+const LINUX_ENOENT: s32 @public = 2;
+const LINUX_EPERM: s32 @public = 1;
+const LINUX_EACCES: s32 @public = 13;
+const LINUX_EEXIST: s32 @public = 17;
+const LINUX_ENOTDIR: s32 @public = 20;
+const LINUX_EISDIR: s32 @public = 21;
+const LINUX_EINVAL: s32 @public = 22;
+const LINUX_ENFILE: s32 @public = 23;
+const LINUX_EMFILE: s32 @public = 24;
+const LINUX_ENOSPC: s32 @public = 28;
+const LINUX_EROFS: s32 @public = 30;
+const LINUX_ENAMETOOLONG: s32 @public = 36;
+const LINUX_ENOTEMPTY: s32 @public = 39;
+const LINUX_ELOOP: s32 @public = 40;
+const LINUX_EXDEV: s32 @public = 18;
+const LINUX_EBUSY: s32 @public = 16;
+const DARWIN_ENOENT: s32 @public = 2;
+const DARWIN_EPERM: s32 @public = 1;
+const DARWIN_EACCES: s32 @public = 13;
+const DARWIN_EEXIST: s32 @public = 17;
+const DARWIN_ENOTDIR: s32 @public = 20;
+const DARWIN_EISDIR: s32 @public = 21;
+const DARWIN_EINVAL: s32 @public = 22;
+const DARWIN_ENFILE: s32 @public = 23;
+const DARWIN_EMFILE: s32 @public = 24;
+const DARWIN_ENOSPC: s32 @public = 28;
+const DARWIN_EROFS: s32 @public = 30;
+const DARWIN_ENAMETOOLONG: s32 @public = 63;
+const DARWIN_ENOTEMPTY: s32 @public = 66;
+const DARWIN_ELOOP: s32 @public = 62;
+const DARWIN_EXDEV: s32 @public = 18;
+const DARWIN_EBUSY: s32 @public = 16;
+const WIN_ERROR_FILE_NOT_FOUND: s32 @public = 2;
+const WIN_ERROR_PATH_NOT_FOUND: s32 @public = 3;
+const WIN_ERROR_TOO_MANY_OPEN_FILES: s32 @public = 4;
+const WIN_ERROR_ACCESS_DENIED: s32 @public = 5;
+const WIN_ERROR_NOT_SAME_DEVICE: s32 @public = 17;
+const WIN_ERROR_WRITE_PROTECT: s32 @public = 19;
+const WIN_ERROR_SHARING_VIOLATION: s32 @public = 32;
+const WIN_ERROR_FILE_EXISTS: s32 @public = 80;
+const WIN_ERROR_INVALID_PARAMETER: s32 @public = 87;
+const WIN_ERROR_DISK_FULL: s32 @public = 112;
+const WIN_ERROR_INVALID_NAME: s32 @public = 123;
+const WIN_ERROR_DIR_NOT_EMPTY: s32 @public = 145;
+const WIN_ERROR_ALREADY_EXISTS: s32 @public = 183;
+const WIN_ERROR_DIRECTORY: s32 @public = 267;
+fn statx(dirfd: s32, path: CString, flags: s32, mask: u32, buffer: ptr) s32 @public @extern(&quot;statx&quot;) @convention(&quot;C&quot;);
+fn linuxErrnoLocation() ptr[s32] @public @extern(&quot;__errno_location&quot;) @convention(&quot;C&quot;);
+fn darwinErrnoLocation() ptr[s32] @public @extern(&quot;__error&quot;) @convention(&quot;C&quot;);
+fn windowsErrnoLocation() ptr[s32] @public @extern(&quot;_errno&quot;) @convention(&quot;C&quot;);
+fn statPath64(path: CString, buffer: ptr) s32 @public @extern(&quot;stat$INODE64&quot;) @convention(&quot;C&quot;);
+fn statPathPlain(path: CString, buffer: ptr) s32 @public @extern(&quot;stat&quot;) @convention(&quot;C&quot;);
+fn lstatPath64(path: CString, buffer: ptr) s32 @public @extern(&quot;lstat$INODE64&quot;) @convention(&quot;C&quot;);
+fn lstatPathPlain(path: CString, buffer: ptr) s32 @public @extern(&quot;lstat&quot;) @convention(&quot;C&quot;);
+fn readDirEntry64(directory: ptr) ptr @public @extern(&quot;readdir$INODE64&quot;) @convention(&quot;C&quot;);
+fn readDirEntryPlain(directory: ptr) ptr @public @extern(&quot;readdir&quot;) @convention(&quot;C&quot;);
+fn realPath64(path: CString, resolved: ptr) ptr @public @extern(&quot;realpath$DARWIN_EXTSN&quot;) @convention(&quot;C&quot;);
+fn realPathPlain(path: CString, resolved: ptr) ptr @public @extern(&quot;realpath&quot;) @convention(&quot;C&quot;);
+fn openPath(path: CString, flags: s32, mode: u32) s32 @public @extern(&quot;open&quot;) @convention(&quot;C&quot;);
+fn closeDescriptor(descriptor: s32) s32 @public @extern(&quot;close&quot;) @convention(&quot;C&quot;);
+fn readDescriptor(descriptor: s32, buffer: ptr, count: usize) ssize @public @extern(&quot;read&quot;) @convention(&quot;C&quot;);
+fn writeDescriptor(descriptor: s32, buffer: ptr, count: usize) ssize @public @extern(&quot;write&quot;) @convention(&quot;C&quot;);
+fn seekDescriptor(descriptor: s32, offset: s64, whence: s32) s64 @public @extern(&quot;lseek&quot;) @convention(&quot;C&quot;);
+fn truncateDescriptor(descriptor: s32, length: s64) s32 @public @extern(&quot;ftruncate&quot;) @convention(&quot;C&quot;);
+fn syncDescriptor(descriptor: s32) s32 @public @extern(&quot;fsync&quot;) @convention(&quot;C&quot;);
+fn openStream(descriptor: s32, mode: CString) ptr @public @extern(&quot;fdopen&quot;) @convention(&quot;C&quot;);
+fn fileDescriptor(stream: ptr) s32 @public @extern(&quot;fileno&quot;) @convention(&quot;C&quot;);
+fn seekStream(stream: ptr, offset: s64, whence: s32) s32 @public @extern(&quot;fseeko&quot;) @convention(&quot;C&quot;);
+fn tellStream(stream: ptr) s64 @public @extern(&quot;ftello&quot;) @convention(&quot;C&quot;);
+fn makeDirectory(path: CString, mode: u32) s32 @public @extern(&quot;mkdir&quot;) @convention(&quot;C&quot;);
+fn removeDirectory(path: CString) s32 @public @extern(&quot;rmdir&quot;) @convention(&quot;C&quot;);
+fn removeFile(path: CString) s32 @public @extern(&quot;unlink&quot;) @convention(&quot;C&quot;);
+fn renamePath(oldPath: CString, newPath: CString) s32 @public @extern(&quot;rename&quot;) @convention(&quot;C&quot;);
+fn changeDirectory(path: CString) s32 @public @extern(&quot;chdir&quot;) @convention(&quot;C&quot;);
+fn currentDirectory(buffer: ptr, size: usize) ptr @public @extern(&quot;getcwd&quot;) @convention(&quot;C&quot;);
+fn openDirectory(path: CString) ptr @public @extern(&quot;opendir&quot;) @convention(&quot;C&quot;);
+fn closeDirectory(directory: ptr) s32 @public @extern(&quot;closedir&quot;) @convention(&quot;C&quot;);
+fn accessPath(path: CString, mode: s32) s32 @public @extern(&quot;access&quot;) @convention(&quot;C&quot;);
+fn updateTimes(dirfd: s32, path: CString, times: ptr, flags: s32) s32 @public @extern(&quot;utimensat&quot;) @convention(&quot;C&quot;);
+fn changeMode(path: CString, mode: u32) s32 @public @extern(&quot;chmod&quot;) @convention(&quot;C&quot;);
+fn createSymbolicLink(target: CString, linkPath: CString) s32 @public @extern(&quot;symlink&quot;) @convention(&quot;C&quot;);
+fn readSymbolicLink(path: CString, buffer: ptr, size: usize) ssize @public @extern(&quot;readlink&quot;) @convention(&quot;C&quot;);
+fn errorString(code: s32) CString @public @extern(&quot;strerror&quot;) @convention(&quot;C&quot;);
+fn winOpen(path: ptr[u16], flags: s32, mode: s32) s32 @public @extern(&quot;_wopen&quot;) @convention(&quot;C&quot;);
+fn winFdopen(descriptor: s32, mode: CString) ptr @public @extern(&quot;_fdopen&quot;) @convention(&quot;C&quot;);
+fn winCloseDescriptor(descriptor: s32) s32 @public @extern(&quot;_close&quot;) @convention(&quot;C&quot;);
+fn winCommitDescriptor(descriptor: s32) s32 @public @extern(&quot;_commit&quot;) @convention(&quot;C&quot;);
+fn winChangeSize(descriptor: s32, size: s64) s32 @public @extern(&quot;_chsize_s&quot;) @convention(&quot;C&quot;);
+fn winFileDescriptor(stream: ptr) s32 @public @extern(&quot;_fileno&quot;) @convention(&quot;C&quot;);
+fn winSeekStream(stream: ptr, offset: s64, whence: s32) s32 @public @extern(&quot;_fseeki64&quot;) @convention(&quot;C&quot;);
+fn winTellStream(stream: ptr) s64 @public @extern(&quot;_ftelli64&quot;) @convention(&quot;C&quot;);
+fn createFile(path: ptr[u16], access: u32, share: u32, security: ptr, creation: u32, flags: u32, templateFile: ptr) ptr @public @extern(&quot;CreateFileW&quot;) @convention(&quot;C&quot;);
+fn closeHandle(handle: ptr) s32 @public @extern(&quot;CloseHandle&quot;) @convention(&quot;C&quot;);
+fn getFileInformation(handle: ptr, information: ptr) s32 @public @extern(&quot;GetFileInformationByHandle&quot;) @convention(&quot;C&quot;);
+fn getFileSize(handle: ptr, size: ptr[s64]) s32 @public @extern(&quot;GetFileSizeEx&quot;) @convention(&quot;C&quot;);
+fn setFilePointer(handle: ptr, distance: s64, newPosition: ptr[s64], method: u32) s32 @public @extern(&quot;SetFilePointerEx&quot;) @convention(&quot;C&quot;);
+fn setEndOfFile(handle: ptr) s32 @public @extern(&quot;SetEndOfFile&quot;) @convention(&quot;C&quot;);
+fn flushFileBuffers(handle: ptr) s32 @public @extern(&quot;FlushFileBuffers&quot;) @convention(&quot;C&quot;);
+fn deleteFile(path: ptr[u16]) s32 @public @extern(&quot;DeleteFileW&quot;) @convention(&quot;C&quot;);
+fn winCreateDirectory(path: ptr[u16], security: ptr) s32 @public @extern(&quot;CreateDirectoryW&quot;) @convention(&quot;C&quot;);
+fn winRemoveDirectory(path: ptr[u16]) s32 @public @extern(&quot;RemoveDirectoryW&quot;) @convention(&quot;C&quot;);
+fn moveFile(oldPath: ptr[u16], newPath: ptr[u16], flags: u32) s32 @public @extern(&quot;MoveFileExW&quot;) @convention(&quot;C&quot;);
+fn getFileAttributes(path: ptr[u16]) u32 @public @extern(&quot;GetFileAttributesW&quot;) @convention(&quot;C&quot;);
+fn findFirstFile(pattern: ptr[u16], data: ptr) ptr @public @extern(&quot;FindFirstFileW&quot;) @convention(&quot;C&quot;);
+fn findNextFile(handle: ptr, data: ptr) s32 @public @extern(&quot;FindNextFileW&quot;) @convention(&quot;C&quot;);
+fn findClose(handle: ptr) s32 @public @extern(&quot;FindClose&quot;) @convention(&quot;C&quot;);
+fn getCurrentDirectory(size: u32, buffer: ptr[u16]) u32 @public @extern(&quot;GetCurrentDirectoryW&quot;) @convention(&quot;C&quot;);
+fn setFileAttributes(path: ptr[u16], attributes: u32) s32 @public @extern(&quot;SetFileAttributesW&quot;) @convention(&quot;C&quot;);
+fn winCreateSymbolicLink(linkPath: ptr[u16], targetPath: ptr[u16], flags: u32) u8 @public @extern(&quot;CreateSymbolicLinkW&quot;) @convention(&quot;C&quot;);
+fn deviceIoControl(handle: ptr, code: u32, input: ptr, inputSize: u32, output: ptr, outputSize: u32, returned: ptr[u32], overlapped: ptr) s32 @public @extern(&quot;DeviceIoControl&quot;) @convention(&quot;C&quot;);
+fn setFileTime(handle: ptr, creation: ptr, access: ptr, writeTime: ptr) s32 @public @extern(&quot;SetFileTime&quot;) @convention(&quot;C&quot;);
+fn setCurrentDirectory(path: ptr[u16]) s32 @public @extern(&quot;SetCurrentDirectoryW&quot;) @convention(&quot;C&quot;);
+fn getFullPathName(path: ptr[u16], size: u32, buffer: ptr[u16], filePart: ptr) u32 @public @extern(&quot;GetFullPathNameW&quot;) @convention(&quot;C&quot;);
+fn getFinalPathNameByHandle(handle: ptr, buffer: ptr[u16], size: u32, flags: u32) u32 @public @extern(&quot;GetFinalPathNameByHandleW&quot;) @convention(&quot;C&quot;);
+fn multiByteToWideChar(codePage: u32, flags: u32, source: ptr[char], sourceLength: s32, destination: ptr[u16], destinationLength: s32) s32 @public @extern(&quot;MultiByteToWideChar&quot;) @convention(&quot;C&quot;);
+fn wideCharToMultiByte(codePage: u32, flags: u32, source: ptr[u16], sourceLength: s32, destination: ptr[char], destinationLength: s32, defaultChar: ptr[char], usedDefaultChar: ptr[s32]) s32 @public @extern(&quot;WideCharToMultiByte&quot;) @convention(&quot;C&quot;);
+fn getLastError() u32 @public @extern(&quot;GetLastError&quot;) @convention(&quot;C&quot;);
+fn errnoLocation() ptr[s32] @public @extern(&quot;_errno&quot;) @convention(&quot;C&quot;);
+fn atoi(text: CString) s32 @public @extern(&quot;atoi&quot;) @convention(&quot;C&quot;);
+fn atol(text: CString) s64 @public @extern(&quot;atol&quot;) @convention(&quot;C&quot;);
+fn atoll(text: CString) s64 @public @extern(&quot;atoll&quot;) @convention(&quot;C&quot;);
+fn strtol(text: CString, end: ptr[ptr], base: s32) s64 @public @extern(&quot;strtol&quot;) @convention(&quot;C&quot;);
+fn strtoll(text: CString, end: ptr[ptr], base: s32) s64 @public @extern(&quot;strtoll&quot;) @convention(&quot;C&quot;);
+fn strtoul(text: CString, end: ptr[ptr], base: s32) u64 @public @extern(&quot;strtoul&quot;) @convention(&quot;C&quot;);
+fn strtoull(text: CString, end: ptr[ptr], base: s32) u64 @public @extern(&quot;strtoull&quot;) @convention(&quot;C&quot;);
+static mut stdin: ptr @public @extern(&quot;stdin&quot;);
+static mut stdout: ptr @public @extern(&quot;stdout&quot;);
+static mut stderr: ptr @public @extern(&quot;stderr&quot;);
+fn vprintf(fmt: CString, ap: ptr) s32 @public @extern(&quot;vprintf&quot;) @convention(&quot;C&quot;);
+fn vfprintf(stream: ptr, fmt: CString, ap: ptr) s32 @public @extern(&quot;vfprintf&quot;) @convention(&quot;C&quot;);
+fn vsprintf(buffer: ptr, fmt: CString, ap: ptr) s32 @public @extern(&quot;vsprintf&quot;) @convention(&quot;C&quot;);
+fn vsnprintf(buffer: ptr, size: usize, fmt: CString, ap: ptr) s32 @public @extern(&quot;vsnprintf&quot;) @convention(&quot;C&quot;);
+fn vscanf(fmt: CString, ap: ptr) s32 @public @extern(&quot;vscanf&quot;) @convention(&quot;C&quot;);
+fn vfscanf(stream: ptr, fmt: CString, ap: ptr) s32 @public @extern(&quot;vfscanf&quot;) @convention(&quot;C&quot;);
+fn vsscanf(text: CString, fmt: CString, ap: ptr) s32 @public @extern(&quot;vsscanf&quot;) @convention(&quot;C&quot;);
+fn fopen(filename: CString, mode: CString) ptr @public @extern(&quot;fopen&quot;) @convention(&quot;C&quot;);
+fn freopen(filename: CString, mode: CString, stream: ptr) ptr @public @extern(&quot;freopen&quot;) @convention(&quot;C&quot;);
+fn fclose(stream: ptr) s32 @public @extern(&quot;fclose&quot;) @convention(&quot;C&quot;);
+fn fflush(stream: ptr) s32 @public @extern(&quot;fflush&quot;) @convention(&quot;C&quot;);
+fn fread(buffer: ptr, size: usize, count: usize, stream: ptr) usize @public @extern(&quot;fread&quot;) @convention(&quot;C&quot;);
+fn fwrite(buffer: ptr, size: usize, count: usize, stream: ptr) usize @public @extern(&quot;fwrite&quot;) @convention(&quot;C&quot;);
+fn fseek(stream: ptr, offset: s64, whence: s32) s32 @public @extern(&quot;fseek&quot;) @convention(&quot;C&quot;);
+fn ftell(stream: ptr) s64 @public @extern(&quot;ftell&quot;) @convention(&quot;C&quot;);
+fn rewind(stream: ptr) void @public @extern(&quot;rewind&quot;) @convention(&quot;C&quot;);
+fn fgetpos(stream: ptr, position: ptr) s32 @public @extern(&quot;fgetpos&quot;) @convention(&quot;C&quot;);
+fn fsetpos(stream: ptr, position: ptr) s32 @public @extern(&quot;fsetpos&quot;) @convention(&quot;C&quot;);
+fn feof(stream: ptr) s32 @public @extern(&quot;feof&quot;) @convention(&quot;C&quot;);
+fn ferror(stream: ptr) s32 @public @extern(&quot;ferror&quot;) @convention(&quot;C&quot;);
+fn clearerr(stream: ptr) void @public @extern(&quot;clearerr&quot;) @convention(&quot;C&quot;);
+fn fileno(stream: ptr) s32 @public @extern(&quot;fileno&quot;) @convention(&quot;C&quot;);
+fn fdopen(fd: s32, mode: CString) ptr @public @extern(&quot;fdopen&quot;) @convention(&quot;C&quot;);
+fn fgetc(stream: ptr) s32 @public @extern(&quot;fgetc&quot;) @convention(&quot;C&quot;);
+fn getc(stream: ptr) s32 @public @extern(&quot;getc&quot;) @convention(&quot;C&quot;);
+fn getchar() s32 @public @extern(&quot;getchar&quot;) @convention(&quot;C&quot;);
+fn fputc(character: s32, stream: ptr) s32 @public @extern(&quot;fputc&quot;) @convention(&quot;C&quot;);
+fn putc(character: s32, stream: ptr) s32 @public @extern(&quot;putc&quot;) @convention(&quot;C&quot;);
+fn putchar(character: s32) s32 @public @extern(&quot;putchar&quot;) @convention(&quot;C&quot;);
+fn ungetc(character: s32, stream: ptr) s32 @public @extern(&quot;ungetc&quot;) @convention(&quot;C&quot;);
+fn fgets(buffer: ptr, size: s32, stream: ptr) ptr @public @extern(&quot;fgets&quot;) @convention(&quot;C&quot;);
+fn fputs(text: CString, stream: ptr) s32 @public @extern(&quot;fputs&quot;) @convention(&quot;C&quot;);
+fn puts(text: CString) s32 @public @extern(&quot;puts&quot;) @convention(&quot;C&quot;);
+fn perror(text: CString) void @public @extern(&quot;perror&quot;) @convention(&quot;C&quot;);
+fn remove(filename: CString) s32 @public @extern(&quot;remove&quot;) @convention(&quot;C&quot;);
+fn rename(old: CString, newName: CString) s32 @public @extern(&quot;rename&quot;) @convention(&quot;C&quot;);
+fn setvbuf(stream: ptr, buffer: ptr, mode: s32, size: usize) s32 @public @extern(&quot;setvbuf&quot;) @convention(&quot;C&quot;);
+fn setbuf(stream: ptr, buffer: ptr) void @public @extern(&quot;setbuf&quot;) @convention(&quot;C&quot;);
+fn tmpfile() ptr @public @extern(&quot;tmpfile&quot;) @convention(&quot;C&quot;);
+fn fseeko(stream: ptr, offset: s64, whence: s32) s32 @public @extern(&quot;fseeko&quot;) @convention(&quot;C&quot;);
+fn ftello(stream: ptr) s64 @public @extern(&quot;ftello&quot;) @convention(&quot;C&quot;);
+fn getline(lineptr: ptr, n: ptr[usize], stream: ptr) s64 @public @extern(&quot;getline&quot;) @convention(&quot;C&quot;);
+fn getdelim(lineptr: ptr, n: ptr[usize], delim: s32, stream: ptr) s64 @public @extern(&quot;getdelim&quot;) @convention(&quot;C&quot;);
+fn popen(command: CString, mode: CString) ptr @public @extern(&quot;popen&quot;) @convention(&quot;C&quot;);
+fn pclose(stream: ptr) s32 @public @extern(&quot;pclose&quot;) @convention(&quot;C&quot;);
+fn vdprintf(fd: s32, fmt: CString, ap: ptr) s32 @public @extern(&quot;vdprintf&quot;) @convention(&quot;C&quot;);
+fn flockfile(stream: ptr) void @public @extern(&quot;flockfile&quot;) @convention(&quot;C&quot;);
+fn ftrylockfile(stream: ptr) s32 @public @extern(&quot;ftrylockfile&quot;) @convention(&quot;C&quot;);
+fn funlockfile(stream: ptr) void @public @extern(&quot;funlockfile&quot;) @convention(&quot;C&quot;);
+fn renameat(old_dir_fd: s32, old_path: CString, new_dir_fd: s32, new_path: CString) s32 @public @extern(&quot;renameat&quot;) @convention(&quot;C&quot;);
+fn renameat2(old_dir_fd: s32, old_path: CString, new_dir_fd: s32, new_path: CString, flags: u32) s32 @public @extern(&quot;renameat2&quot;) @convention(&quot;C&quot;);
+fn fcloseall() s32 @public @extern(&quot;fcloseall&quot;) @convention(&quot;C&quot;);
+fn setbuffer(stream: ptr, buffer: ptr, size: usize) void @public @extern(&quot;setbuffer&quot;) @convention(&quot;C&quot;);
+fn setlinebuf(stream: ptr) void @public @extern(&quot;setlinebuf&quot;) @convention(&quot;C&quot;);
+fn sin(x: f64) f64 @public @extern(&quot;sin&quot;) @convention(&quot;C&quot;);
+fn cos(x: f64) f64 @public @extern(&quot;cos&quot;) @convention(&quot;C&quot;);
+fn tan(x: f64) f64 @public @extern(&quot;tan&quot;) @convention(&quot;C&quot;);
+fn asin(x: f64) f64 @public @extern(&quot;asin&quot;) @convention(&quot;C&quot;);
+fn acos(x: f64) f64 @public @extern(&quot;acos&quot;) @convention(&quot;C&quot;);
+fn atan(x: f64) f64 @public @extern(&quot;atan&quot;) @convention(&quot;C&quot;);
+fn atan2(y: f64, x: f64) f64 @public @extern(&quot;atan2&quot;) @convention(&quot;C&quot;);
+fn sinh(x: f64) f64 @public @extern(&quot;sinh&quot;) @convention(&quot;C&quot;);
+fn cosh(x: f64) f64 @public @extern(&quot;cosh&quot;) @convention(&quot;C&quot;);
+fn tanh(x: f64) f64 @public @extern(&quot;tanh&quot;) @convention(&quot;C&quot;);
+fn asinh(x: f64) f64 @public @extern(&quot;asinh&quot;) @convention(&quot;C&quot;);
+fn acosh(x: f64) f64 @public @extern(&quot;acosh&quot;) @convention(&quot;C&quot;);
+fn atanh(x: f64) f64 @public @extern(&quot;atanh&quot;) @convention(&quot;C&quot;);
+fn exp(x: f64) f64 @public @extern(&quot;exp&quot;) @convention(&quot;C&quot;);
+fn exp2(x: f64) f64 @public @extern(&quot;exp2&quot;) @convention(&quot;C&quot;);
+fn expm1(x: f64) f64 @public @extern(&quot;expm1&quot;) @convention(&quot;C&quot;);
+fn log(x: f64) f64 @public @extern(&quot;log&quot;) @convention(&quot;C&quot;);
+fn log2(x: f64) f64 @public @extern(&quot;log2&quot;) @convention(&quot;C&quot;);
+fn log10(x: f64) f64 @public @extern(&quot;log10&quot;) @convention(&quot;C&quot;);
+fn log1p(x: f64) f64 @public @extern(&quot;log1p&quot;) @convention(&quot;C&quot;);
+fn logb(x: f64) f64 @public @extern(&quot;logb&quot;) @convention(&quot;C&quot;);
+fn ldexp(x: f64, exponent: s32) f64 @public @extern(&quot;ldexp&quot;) @convention(&quot;C&quot;);
+fn frexp(x: f64, exponent: ptr[s32]) f64 @public @extern(&quot;frexp&quot;) @convention(&quot;C&quot;);
+fn modf(x: f64, integer_part: ptr[f64]) f64 @public @extern(&quot;modf&quot;) @convention(&quot;C&quot;);
+fn pow(x: f64, y: f64) f64 @public @extern(&quot;pow&quot;) @convention(&quot;C&quot;);
+fn sqrt(x: f64) f64 @public @extern(&quot;sqrt&quot;) @convention(&quot;C&quot;);
+fn cbrt(x: f64) f64 @public @extern(&quot;cbrt&quot;) @convention(&quot;C&quot;);
+fn hypot(x: f64, y: f64) f64 @public @extern(&quot;hypot&quot;) @convention(&quot;C&quot;);
+fn pown(x: f64, n: s64) f64 @public @extern(&quot;pown&quot;) @convention(&quot;C&quot;);
+fn powr(x: f64, y: f64) f64 @public @extern(&quot;powr&quot;) @convention(&quot;C&quot;);
+fn rootn(x: f64, n: s64) f64 @public @extern(&quot;rootn&quot;) @convention(&quot;C&quot;);
+fn rsqrt(x: f64) f64 @public @extern(&quot;rsqrt&quot;) @convention(&quot;C&quot;);
+fn compoundn(x: f64, n: s64) f64 @public @extern(&quot;compoundn&quot;) @convention(&quot;C&quot;);
+fn ceil(x: f64) f64 @public @extern(&quot;ceil&quot;) @convention(&quot;C&quot;);
+fn floor(x: f64) f64 @public @extern(&quot;floor&quot;) @convention(&quot;C&quot;);
+fn round(x: f64) f64 @public @extern(&quot;round&quot;) @convention(&quot;C&quot;);
+fn trunc(x: f64) f64 @public @extern(&quot;trunc&quot;) @convention(&quot;C&quot;);
+fn rint(x: f64) f64 @public @extern(&quot;rint&quot;) @convention(&quot;C&quot;);
+fn nearbyint(x: f64) f64 @public @extern(&quot;nearbyint&quot;) @convention(&quot;C&quot;);
+fn fmod(x: f64, y: f64) f64 @public @extern(&quot;fmod&quot;) @convention(&quot;C&quot;);
+fn remainder(x: f64, y: f64) f64 @public @extern(&quot;remainder&quot;) @convention(&quot;C&quot;);
+fn remquo(x: f64, y: f64, quotient: ptr[s32]) f64 @public @extern(&quot;remquo&quot;) @convention(&quot;C&quot;);
+fn fabs(x: f64) f64 @public @extern(&quot;fabs&quot;) @convention(&quot;C&quot;);
+fn fmin(x: f64, y: f64) f64 @public @extern(&quot;fmin&quot;) @convention(&quot;C&quot;);
+fn fmax(x: f64, y: f64) f64 @public @extern(&quot;fmax&quot;) @convention(&quot;C&quot;);
+fn fdim(x: f64, y: f64) f64 @public @extern(&quot;fdim&quot;) @convention(&quot;C&quot;);
+fn copysign(x: f64, y: f64) f64 @public @extern(&quot;copysign&quot;) @convention(&quot;C&quot;);
+fn fma(x: f64, y: f64, z: f64) f64 @public @extern(&quot;fma&quot;) @convention(&quot;C&quot;);
+fn nan(tag: CString) f64 @public @extern(&quot;nan&quot;) @convention(&quot;C&quot;);
+fn nextafter(x: f64, y: f64) f64 @public @extern(&quot;nextafter&quot;) @convention(&quot;C&quot;);
+fn scalbn(x: f64, n: s32) f64 @public @extern(&quot;scalbn&quot;) @convention(&quot;C&quot;);
+fn scalbln(x: f64, n: s64) f64 @public @extern(&quot;scalbln&quot;) @convention(&quot;C&quot;);
+fn ilogb(x: f64) s32 @public @extern(&quot;ilogb&quot;) @convention(&quot;C&quot;);
+fn llogb(x: f64) s64 @public @extern(&quot;llogb&quot;) @convention(&quot;C&quot;);
+fn lrint(x: f64) s64 @public @extern(&quot;lrint&quot;) @convention(&quot;C&quot;);
+fn llrint(x: f64) s64 @public @extern(&quot;llrint&quot;) @convention(&quot;C&quot;);
+fn lround(x: f64) s64 @public @extern(&quot;lround&quot;) @convention(&quot;C&quot;);
+fn llround(x: f64) s64 @public @extern(&quot;llround&quot;) @convention(&quot;C&quot;);
+fn erf(x: f64) f64 @public @extern(&quot;erf&quot;) @convention(&quot;C&quot;);
+fn erfc(x: f64) f64 @public @extern(&quot;erfc&quot;) @convention(&quot;C&quot;);
+fn tgamma(x: f64) f64 @public @extern(&quot;tgamma&quot;) @convention(&quot;C&quot;);
+fn lgamma(x: f64) f64 @public @extern(&quot;lgamma&quot;) @convention(&quot;C&quot;);
+fn logGammaR(x: f64, sign: ptr[s32]) f64 @public @extern(&quot;lgamma_r&quot;) @convention(&quot;C&quot;);
+fn j0(x: f64) f64 @public @extern(&quot;j0&quot;) @convention(&quot;C&quot;);
+fn j1(x: f64) f64 @public @extern(&quot;j1&quot;) @convention(&quot;C&quot;);
+fn jn(n: s32, x: f64) f64 @public @extern(&quot;jn&quot;) @convention(&quot;C&quot;);
+fn y0(x: f64) f64 @public @extern(&quot;y0&quot;) @convention(&quot;C&quot;);
+fn y1(x: f64) f64 @public @extern(&quot;y1&quot;) @convention(&quot;C&quot;);
+fn yn(n: s32, x: f64) f64 @public @extern(&quot;yn&quot;) @convention(&quot;C&quot;);
+fn sinpi(x: f64) f64 @public @extern(&quot;sinpi&quot;) @convention(&quot;C&quot;);
+fn cospi(x: f64) f64 @public @extern(&quot;cospi&quot;) @convention(&quot;C&quot;);
+fn tanpi(x: f64) f64 @public @extern(&quot;tanpi&quot;) @convention(&quot;C&quot;);
+fn asinpi(x: f64) f64 @public @extern(&quot;asinpi&quot;) @convention(&quot;C&quot;);
+fn acospi(x: f64) f64 @public @extern(&quot;acospi&quot;) @convention(&quot;C&quot;);
+fn atanpi(x: f64) f64 @public @extern(&quot;atanpi&quot;) @convention(&quot;C&quot;);
+fn atan2pi(y: f64, x: f64) f64 @public @extern(&quot;atan2pi&quot;) @convention(&quot;C&quot;);
+fn exp10(x: f64) f64 @public @extern(&quot;exp10&quot;) @convention(&quot;C&quot;);
+fn exp10m1(x: f64) f64 @public @extern(&quot;exp10m1&quot;) @convention(&quot;C&quot;);
+fn exp2m1(x: f64) f64 @public @extern(&quot;exp2m1&quot;) @convention(&quot;C&quot;);
+fn log2p1(x: f64) f64 @public @extern(&quot;log2p1&quot;) @convention(&quot;C&quot;);
+fn log10p1(x: f64) f64 @public @extern(&quot;log10p1&quot;) @convention(&quot;C&quot;);
+fn logp1(x: f64) f64 @public @extern(&quot;logp1&quot;) @convention(&quot;C&quot;);
+fn nextup(x: f64) f64 @public @extern(&quot;nextup&quot;) @convention(&quot;C&quot;);
+fn nextdown(x: f64) f64 @public @extern(&quot;nextdown&quot;) @convention(&quot;C&quot;);
+fn getpayload(x: ptr[f64]) f64 @public @extern(&quot;getpayload&quot;) @convention(&quot;C&quot;);
+fn fromfp(x: f64, round: s32, width: u32) f64 @public @extern(&quot;fromfp&quot;) @convention(&quot;C&quot;);
+fn fromfpx(x: f64, round: s32, width: u32) f64 @public @extern(&quot;fromfpx&quot;) @convention(&quot;C&quot;);
+fn ufromfp(x: f64, round: s32, width: u32) u32 @public @extern(&quot;ufromfp&quot;) @convention(&quot;C&quot;);
+fn ufromfpx(x: f64, round: s32, width: u32) u32 @public @extern(&quot;ufromfpx&quot;) @convention(&quot;C&quot;);
+fn drem(x: f64, y: f64) f64 @public @extern(&quot;drem&quot;) @convention(&quot;C&quot;);
+fn gamma(x: f64) f64 @public @extern(&quot;gamma&quot;) @convention(&quot;C&quot;);
+fn scalb(x: f64, n: f64) f64 @public @extern(&quot;scalb&quot;) @convention(&quot;C&quot;);
+fn significand(x: f64) f64 @public @extern(&quot;significand&quot;) @convention(&quot;C&quot;);
+fn sinf(x: f32) f32 @public @extern(&quot;sinf&quot;) @convention(&quot;C&quot;);
+fn cosf(x: f32) f32 @public @extern(&quot;cosf&quot;) @convention(&quot;C&quot;);
+fn tanf(x: f32) f32 @public @extern(&quot;tanf&quot;) @convention(&quot;C&quot;);
+fn asinf(x: f32) f32 @public @extern(&quot;asinf&quot;) @convention(&quot;C&quot;);
+fn acosf(x: f32) f32 @public @extern(&quot;acosf&quot;) @convention(&quot;C&quot;);
+fn atanf(x: f32) f32 @public @extern(&quot;atanf&quot;) @convention(&quot;C&quot;);
+fn atan2f(y: f32, x: f32) f32 @public @extern(&quot;atan2f&quot;) @convention(&quot;C&quot;);
+fn sinhf(x: f32) f32 @public @extern(&quot;sinhf&quot;) @convention(&quot;C&quot;);
+fn coshf(x: f32) f32 @public @extern(&quot;coshf&quot;) @convention(&quot;C&quot;);
+fn tanhf(x: f32) f32 @public @extern(&quot;tanhf&quot;) @convention(&quot;C&quot;);
+fn asinhf(x: f32) f32 @public @extern(&quot;asinhf&quot;) @convention(&quot;C&quot;);
+fn acoshf(x: f32) f32 @public @extern(&quot;acoshf&quot;) @convention(&quot;C&quot;);
+fn atanhf(x: f32) f32 @public @extern(&quot;atanhf&quot;) @convention(&quot;C&quot;);
+fn expf(x: f32) f32 @public @extern(&quot;expf&quot;) @convention(&quot;C&quot;);
+fn exp2f(x: f32) f32 @public @extern(&quot;exp2f&quot;) @convention(&quot;C&quot;);
+fn expm1f(x: f32) f32 @public @extern(&quot;expm1f&quot;) @convention(&quot;C&quot;);
+fn logf(x: f32) f32 @public @extern(&quot;logf&quot;) @convention(&quot;C&quot;);
+fn log2f(x: f32) f32 @public @extern(&quot;log2f&quot;) @convention(&quot;C&quot;);
+fn log10f(x: f32) f32 @public @extern(&quot;log10f&quot;) @convention(&quot;C&quot;);
+fn log1pf(x: f32) f32 @public @extern(&quot;log1pf&quot;) @convention(&quot;C&quot;);
+fn logbf(x: f32) f32 @public @extern(&quot;logbf&quot;) @convention(&quot;C&quot;);
+fn ldexpf(x: f32, exponent: s32) f32 @public @extern(&quot;ldexpf&quot;) @convention(&quot;C&quot;);
+fn frexpf(x: f32, exponent: ptr[s32]) f32 @public @extern(&quot;frexpf&quot;) @convention(&quot;C&quot;);
+fn modff(x: f32, integer_part: ptr[f32]) f32 @public @extern(&quot;modff&quot;) @convention(&quot;C&quot;);
+fn powf(x: f32, y: f32) f32 @public @extern(&quot;powf&quot;) @convention(&quot;C&quot;);
+fn sqrtf(x: f32) f32 @public @extern(&quot;sqrtf&quot;) @convention(&quot;C&quot;);
+fn cbrtf(x: f32) f32 @public @extern(&quot;cbrtf&quot;) @convention(&quot;C&quot;);
+fn hypotf(x: f32, y: f32) f32 @public @extern(&quot;hypotf&quot;) @convention(&quot;C&quot;);
+fn ceilf(x: f32) f32 @public @extern(&quot;ceilf&quot;) @convention(&quot;C&quot;);
+fn floorf(x: f32) f32 @public @extern(&quot;floorf&quot;) @convention(&quot;C&quot;);
+fn roundf(x: f32) f32 @public @extern(&quot;roundf&quot;) @convention(&quot;C&quot;);
+fn truncf(x: f32) f32 @public @extern(&quot;truncf&quot;) @convention(&quot;C&quot;);
+fn rintf(x: f32) f32 @public @extern(&quot;rintf&quot;) @convention(&quot;C&quot;);
+fn nearbyintf(x: f32) f32 @public @extern(&quot;nearbyintf&quot;) @convention(&quot;C&quot;);
+fn fmodf(x: f32, y: f32) f32 @public @extern(&quot;fmodf&quot;) @convention(&quot;C&quot;);
+fn remainderf(x: f32, y: f32) f32 @public @extern(&quot;remainderf&quot;) @convention(&quot;C&quot;);
+fn remquof(x: f32, y: f32, quotient: ptr[s32]) f32 @public @extern(&quot;remquof&quot;) @convention(&quot;C&quot;);
+fn fabsf(x: f32) f32 @public @extern(&quot;fabsf&quot;) @convention(&quot;C&quot;);
+fn fminf(x: f32, y: f32) f32 @public @extern(&quot;fminf&quot;) @convention(&quot;C&quot;);
+fn fmaxf(x: f32, y: f32) f32 @public @extern(&quot;fmaxf&quot;) @convention(&quot;C&quot;);
+fn fdimf(x: f32, y: f32) f32 @public @extern(&quot;fdimf&quot;) @convention(&quot;C&quot;);
+fn copysignf(x: f32, y: f32) f32 @public @extern(&quot;copysignf&quot;) @convention(&quot;C&quot;);
+fn fmaf(x: f32, y: f32, z: f32) f32 @public @extern(&quot;fmaf&quot;) @convention(&quot;C&quot;);
+fn nanf(tag: CString) f32 @public @extern(&quot;nanf&quot;) @convention(&quot;C&quot;);
+fn erff(x: f32) f32 @public @extern(&quot;erff&quot;) @convention(&quot;C&quot;);
+fn erfcf(x: f32) f32 @public @extern(&quot;erfcf&quot;) @convention(&quot;C&quot;);
+fn tgammaf(x: f32) f32 @public @extern(&quot;tgammaf&quot;) @convention(&quot;C&quot;);
+fn lgammaf(x: f32) f32 @public @extern(&quot;lgammaf&quot;) @convention(&quot;C&quot;);
+const c_PROT_READ: s32 @public = 0x1;
+const c_PROT_WRITE: s32 @public = 0x2;
+const c_PROT_EXEC: s32 @public = 0x4;
+const c_PROT_NONE: s32 @public = 0x0;
+const c_PROT_GROWSDOWN: s32 @public = 0x01000000;
+const c_PROT_GROWSUP: s32 @public = 0x02000000;
+const c_MAP_SHARED: s32 @public = 0x01;
+const c_MAP_PRIVATE: s32 @public = 0x02;
+const c_MAP_SHARED_VALIDATE: s32 @public = 0x03;
+const c_MAP_TYPE: s32 @public = 0x0f;
+const c_MAP_FIXED: s32 @public = 0x10;
+const c_MAP_ANONYMOUS: s32 @public = 0x20;
+const c_MAP_ANON: s32 @public = 0x20;
+const c_MAP_GROWSDOWN: s32 @public = 0x00100;
+const c_MAP_DENYWRITE: s32 @public = 0x00800;
+const c_MAP_EXECUTABLE: s32 @public = 0x01000;
+const c_MAP_LOCKED: s32 @public = 0x02000;
+const c_MAP_NORESERVE: s32 @public = 0x04000;
+const c_MAP_POPULATE: s32 @public = 0x08000;
+const c_MAP_NONBLOCK: s32 @public = 0x10000;
+const c_MAP_STACK: s32 @public = 0x20000;
+const c_MAP_HUGETLB: s32 @public = 0x40000;
+const c_MAP_SYNC: s32 @public = 0x80000;
+const c_MAP_FIXED_NOREPLACE: s32 @public = 0x100000;
+const c_MS_ASYNC: s32 @public = 1;
+const c_MS_INVALIDATE: s32 @public = 2;
+const c_MS_SYNC: s32 @public = 4;
+const c_MADV_NORMAL: s32 @public = 0;
+const c_MADV_RANDOM: s32 @public = 1;
+const c_MADV_SEQUENTIAL: s32 @public = 2;
+const c_MADV_WILLNEED: s32 @public = 3;
+const c_MADV_DONTNEED: s32 @public = 4;
+const c_MADV_FREE: s32 @public = 8;
+const c_MADV_REMOVE: s32 @public = 9;
+const c_MADV_DONTFORK: s32 @public = 10;
+const c_MADV_DOFORK: s32 @public = 11;
+const c_MADV_MERGEABLE: s32 @public = 12;
+const c_MADV_UNMERGEABLE: s32 @public = 13;
+const c_MADV_HUGEPAGE: s32 @public = 14;
+const c_MADV_NOHUGEPAGE: s32 @public = 15;
+const c_MADV_DONTDUMP: s32 @public = 16;
+const c_MADV_DODUMP: s32 @public = 17;
+const c_MADV_WIPEONFORK: s32 @public = 18;
+const c_MADV_KEEPONFORK: s32 @public = 19;
+const c_MADV_COLD: s32 @public = 20;
+const c_MADV_PAGEOUT: s32 @public = 21;
+const c_MADV_POPULATE_READ: s32 @public = 22;
+const c_MADV_POPULATE_WRITE: s32 @public = 23;
+const c_MADV_DONTNEED_LOCKED: s32 @public = 24;
+const c_MADV_HWPOISON: s32 @public = 100;
+const c_MCL_CURRENT: s32 @public = 1;
+const c_MCL_FUTURE: s32 @public = 2;
+const c_MCL_ONFAULT: s32 @public = 4;
+const c_M_MXFAST: s32 @public = 1;
+const c_M_TRIM_THRESHOLD: s32 @public = -1;
+const c_M_TOP_PAD: s32 @public = -2;
+const c_M_MMAP_THRESHOLD: s32 @public = -3;
+const c_M_MMAP_MAX: s32 @public = -4;
+const c_M_CHECK_ACTION: s32 @public = -5;
+const c_M_PERTURB: s32 @public = -6;
+const c_M_ARENA_TEST: s32 @public = -7;
+const c_M_ARENA_MAX: s32 @public = -8;
+fn malloc(size: usize) ptr @public @extern(&quot;malloc&quot;) @convention(&quot;C&quot;);
+fn calloc(count: usize, size: usize) ptr @public @extern(&quot;calloc&quot;) @convention(&quot;C&quot;);
+fn realloc(block: ptr, size: usize) ptr @public @extern(&quot;realloc&quot;) @convention(&quot;C&quot;);
+fn free(block: ptr) void @public @extern(&quot;free&quot;) @convention(&quot;C&quot;);
+fn alignedAlloc(alignment: usize, size: usize) ptr @public @extern(&quot;aligned_alloc&quot;) @convention(&quot;C&quot;);
+fn posixMemalign(result: ptr[ptr], alignment: usize, size: usize) s32 @public @extern(&quot;posix_memalign&quot;) @convention(&quot;C&quot;);
+fn valloc(size: usize) ptr @public @extern(&quot;valloc&quot;) @convention(&quot;C&quot;);
+fn memalign(alignment: usize, size: usize) ptr @public @extern(&quot;memalign&quot;) @convention(&quot;C&quot;);
+fn reallocarray(block: ptr, count: usize, size: usize) ptr @public @extern(&quot;reallocarray&quot;) @convention(&quot;C&quot;);
+fn mallocUsableSize(block: ptr) usize @public @extern(&quot;malloc_usable_size&quot;) @convention(&quot;C&quot;);
+fn mallopt(parameter: s32, value: s32) s32 @public @extern(&quot;mallopt&quot;) @convention(&quot;C&quot;);
+fn mmap(base_addr: ptr, length: usize, prot: s32, flags: s32, fd: s32, offset: s64) ptr @public @extern(&quot;mmap&quot;) @convention(&quot;C&quot;);
+fn munmap(base_addr: ptr, length: usize) s32 @public @extern(&quot;munmap&quot;) @convention(&quot;C&quot;);
+fn mprotect(base_addr: ptr, length: usize, prot: s32) s32 @public @extern(&quot;mprotect&quot;) @convention(&quot;C&quot;);
+fn msync(base_addr: ptr, length: usize, flags: s32) s32 @public @extern(&quot;msync&quot;) @convention(&quot;C&quot;);
+fn madvise(base_addr: ptr, length: usize, advice: s32) s32 @public @extern(&quot;madvise&quot;) @convention(&quot;C&quot;);
+fn posixMadvise(base_addr: ptr, length: usize, advice: s32) s32 @public @extern(&quot;posix_madvise&quot;) @convention(&quot;C&quot;);
+fn mlock(base_addr: ptr, length: usize) s32 @public @extern(&quot;mlock&quot;) @convention(&quot;C&quot;);
+fn munlock(base_addr: ptr, length: usize) s32 @public @extern(&quot;munlock&quot;) @convention(&quot;C&quot;);
+fn mlockall(flags: s32) s32 @public @extern(&quot;mlockall&quot;) @convention(&quot;C&quot;);
+fn munlockall() s32 @public @extern(&quot;munlockall&quot;) @convention(&quot;C&quot;);
+fn mincore(base_addr: ptr, length: usize, vec: ptr[u8]) s32 @public @extern(&quot;mincore&quot;) @convention(&quot;C&quot;);
+fn mremap(old_addr: ptr, old_size: usize, new_size: usize, flags: s32) ptr @public @extern(&quot;mremap&quot;) @convention(&quot;C&quot;);
+fn brk(base_addr: ptr) s32 @public @extern(&quot;brk&quot;) @convention(&quot;C&quot;);
+fn sbrk(delta: ssize) ptr @public @extern(&quot;sbrk&quot;) @convention(&quot;C&quot;);
+fn getpagesize() s32 @public @extern(&quot;getpagesize&quot;) @convention(&quot;C&quot;);
+fn sysconf(name: s32) s64 @public @extern(&quot;sysconf&quot;) @convention(&quot;C&quot;);
+fn cMemcpy(dest: ptr, src: ptr, size: usize) ptr @public @extern(&quot;memcpy&quot;) @convention(&quot;C&quot;);
+fn cMemmove(dest: ptr, src: ptr, size: usize) ptr @public @extern(&quot;memmove&quot;) @convention(&quot;C&quot;);
+fn cMemccpy(dest: ptr, src: ptr, value: s32, size: usize) ptr @public @extern(&quot;memccpy&quot;) @convention(&quot;C&quot;);
+fn cMemset(dest: ptr, value: s32, size: usize) ptr @public @extern(&quot;memset&quot;) @convention(&quot;C&quot;);
+fn cMemsetExplicit(dest: ptr, value: s32, size: usize) ptr @public @extern(&quot;memset_explicit&quot;) @convention(&quot;C&quot;);
+fn cMemcmp(left: ptr, right: ptr, size: usize) s32 @public @extern(&quot;memcmp&quot;) @convention(&quot;C&quot;);
+fn cMemchr(buffer: ptr, value: s32, size: usize) ptr @public @extern(&quot;memchr&quot;) @convention(&quot;C&quot;);
+fn cMemrchr(buffer: ptr, value: s32, size: usize) ptr @public @extern(&quot;memrchr&quot;) @convention(&quot;C&quot;);
+fn cMemmem(haystack: ptr, haystack_len: usize, needle: ptr, needle_len: usize) ptr @public @extern(&quot;memmem&quot;) @convention(&quot;C&quot;);
+fn cMempcpy(dest: ptr, src: ptr, size: usize) ptr @public @extern(&quot;mempcpy&quot;) @convention(&quot;C&quot;);
+fn cMemfrob(buffer: ptr, size: usize) ptr @public @extern(&quot;memfrob&quot;) @convention(&quot;C&quot;);
+const AF_INET: s32 @public = 2;
+const SOCK_STREAM: s32 @public = 1;
+const SOCK_DGRAM: s32 @public = 2;
+const IPPROTO_TCP: s32 @public = 6;
+const IPPROTO_UDP: s32 @public = 17;
+const SHUT_RDWR: s32 @public = 2;
+const TCP_NODELAY: s32 @public = 1;
+const SOL_SOCKET: s32 @public = 1;
+const SO_RCVTIMEO: s32 @public = 20;
+const WIN_SO_RCVTIMEO: s32 @public = 0x1006;
+const WIN_SO_SNDTIMEO: s32 @public = 0x1005;
+struct UnixTimeval @public;
+struct WinTimeval @public;
+fn unixSocket(domain: s32, kind: s32, protocol: s32) s32 @public @extern(&quot;socket&quot;) @convention(&quot;C&quot;);
+const hasUnixSocket: bool @public = false;
+fn unixBind(socket: s32, socksocketAddress: ptr, length: u32) s32 @public @extern(&quot;bind&quot;) @convention(&quot;C&quot;);
+const hasUnixBind: bool @public = false;
+fn unixListen(socket: s32, backlog: s32) s32 @public @extern(&quot;listen&quot;) @convention(&quot;C&quot;);
+const hasUnixListen: bool @public = false;
+fn unixAccept(socket: s32, socksocketAddress: ptr, length: ptr[u32]) s32 @public @extern(&quot;accept&quot;) @convention(&quot;C&quot;);
+const hasUnixAccept: bool @public = false;
+fn unixConnect(socket: s32, socksocketAddress: ptr, length: u32) s32 @public @extern(&quot;connect&quot;) @convention(&quot;C&quot;);
+const hasUnixConnect: bool @public = false;
+fn unixSend(socket: s32, buffer: ptr, length: usize, flags: s32) ssize @public @extern(&quot;send&quot;) @convention(&quot;C&quot;);
+const hasUnixSend: bool @public = false;
+fn unixRecv(socket: s32, buffer: ptr, length: usize, flags: s32) ssize @public @extern(&quot;recv&quot;) @convention(&quot;C&quot;);
+const hasUnixRecv: bool @public = false;
+fn unixSendTo(socket: s32, buffer: ptr, length: usize, flags: s32, socksocketAddress: ptr, sockaddrLength: u32) ssize @public @extern(&quot;sendto&quot;) @convention(&quot;C&quot;);
+const hasUnixSendTo: bool @public = false;
+fn unixRecvFrom(socket: s32, buffer: ptr, length: usize, flags: s32, socksocketAddress: ptr, sockaddrLength: ptr[u32]) ssize @public @extern(&quot;recvfrom&quot;) @convention(&quot;C&quot;);
+const hasUnixRecvFrom: bool @public = false;
+fn unixShutdown(socket: s32, how: s32) s32 @public @extern(&quot;shutdown&quot;) @convention(&quot;C&quot;);
+const hasUnixShutdown: bool @public = false;
+fn unixClose(socket: s32) s32 @public @extern(&quot;close&quot;) @convention(&quot;C&quot;);
+const hasUnixClose: bool @public = false;
+fn unixGetSockName(socket: s32, socksocketAddress: ptr, length: ptr[u32]) s32 @public @extern(&quot;getsockname&quot;) @convention(&quot;C&quot;);
+const hasUnixGetSockName: bool @public = false;
+fn unixSetSockOpt(socket: s32, level: s32, name: s32, value: ptr, length: u32) s32 @public @extern(&quot;setsockopt&quot;) @convention(&quot;C&quot;);
+const hasUnixSetSockOpt: bool @public = false;
+fn unixInetPton(family: s32, source: CString, destination: ptr) s32 @public @extern(&quot;inet_pton&quot;) @convention(&quot;C&quot;);
+const hasUnixInetPton: bool @public = false;
+fn winWsaStartup(version: u16, data: ptr) s32 @public @extern(&quot;WSAStartup&quot;) @convention(&quot;C&quot;);
+const hasWinWsaStartup: bool @public = false;
+fn winWsaCleanup() s32 @public @extern(&quot;WSACleanup&quot;) @convention(&quot;C&quot;);
+const hasWinWsaCleanup: bool @public = false;
+fn winGetLastError() s32 @public @extern(&quot;WSAGetLastError&quot;) @convention(&quot;C&quot;);
+const hasWinGetLastError: bool @public = false;
+fn winSocket(domain: s32, kind: s32, protocol: s32) usize @public @extern(&quot;socket&quot;) @convention(&quot;C&quot;);
+const hasWinSocket: bool @public = false;
+fn winBind(socket: usize, socksocketAddress: ptr, length: s32) s32 @public @extern(&quot;bind&quot;) @convention(&quot;C&quot;);
+const hasWinBind: bool @public = false;
+fn winListen(socket: usize, backlog: s32) s32 @public @extern(&quot;listen&quot;) @convention(&quot;C&quot;);
+const hasWinListen: bool @public = false;
+fn winAccept(socket: usize, socksocketAddress: ptr, length: ptr[s32]) usize @public @extern(&quot;accept&quot;) @convention(&quot;C&quot;);
+const hasWinAccept: bool @public = false;
+fn winConnect(socket: usize, socksocketAddress: ptr, length: s32) s32 @public @extern(&quot;connect&quot;) @convention(&quot;C&quot;);
+const hasWinConnect: bool @public = false;
+fn winSend(socket: usize, buffer: ptr, length: s32, flags: s32) s32 @public @extern(&quot;send&quot;) @convention(&quot;C&quot;);
+const hasWinSend: bool @public = false;
+fn winRecv(socket: usize, buffer: ptr, length: s32, flags: s32) s32 @public @extern(&quot;recv&quot;) @convention(&quot;C&quot;);
+const hasWinRecv: bool @public = false;
+fn winSendTo(socket: usize, buffer: ptr, length: s32, flags: s32, socksocketAddress: ptr, sockaddrLength: s32) s32 @public @extern(&quot;sendto&quot;) @convention(&quot;C&quot;);
+const hasWinSendTo: bool @public = false;
+fn winRecvFrom(socket: usize, buffer: ptr, length: s32, flags: s32, socksocketAddress: ptr, sockaddrLength: ptr[s32]) s32 @public @extern(&quot;recvfrom&quot;) @convention(&quot;C&quot;);
+const hasWinRecvFrom: bool @public = false;
+fn winShutdown(socket: usize, how: s32) s32 @public @extern(&quot;shutdown&quot;) @convention(&quot;C&quot;);
+const hasWinShutdown: bool @public = false;
+fn winCloseSocket(socket: usize) s32 @public @extern(&quot;closesocket&quot;) @convention(&quot;C&quot;);
+const hasWinCloseSocket: bool @public = false;
+fn winGetSockName(socket: usize, socksocketAddress: ptr, length: ptr[s32]) s32 @public @extern(&quot;getsockname&quot;) @convention(&quot;C&quot;);
+const hasWinGetSockName: bool @public = false;
+fn winSetSockOpt(socket: usize, level: s32, name: s32, value: ptr, length: s32) s32 @public @extern(&quot;setsockopt&quot;) @convention(&quot;C&quot;);
+const hasWinSetSockOpt: bool @public = false;
+fn winInetPton(family: s32, source: CString, destination: ptr) s32 @public @extern(&quot;InetPtonA&quot;) @convention(&quot;C&quot;);
+const hasWinInetPton: bool @public = false;
+const SO_SNDTIMEO: s32 @public = 21;
+const WIN_SO_ERROR: s32 @public = 0x1007;
+const UNIX_SO_ERROR: s32 @public = 4;
+const UNIX_SO_ERROR: s32 @public = 0x1007;
+const UNIX_O_NONBLOCK: s32 @public = 0x800;
+const UNIX_O_NONBLOCK: s32 @public = 0x4;
+const UNIX_EINPROGRESS: s32 @public = 115;
+const UNIX_EINPROGRESS: s32 @public = 36;
+const F_GETFL: s32 @public = 3;
+const F_SETFL: s32 @public = 4;
+const FIONBIO: s32 @public = 0x8004667E;
+const WSAEWOULDBLOCK: s32 @public = 10035;
+struct UnixAddrInfo @public;
+struct WinAddrInfo @public;
+struct PollFd @public;
+struct WinPollFd @public;
+fn unixGetAddrInfo(node: CString, service: CString, hints: ptr, result: ptr[ptr]) s32 @public @extern(&quot;getaddrinfo&quot;) @convention(&quot;C&quot;);
+const hasUnixGetAddrInfo: bool @public = false;
+fn unixFreeAddrInfo(info: ptr) void @public @extern(&quot;freeaddrinfo&quot;) @convention(&quot;C&quot;);
+const hasUnixFreeAddrInfo: bool @public = false;
+fn unixPoll(fds: ptr, count: usize, timeout: s32) s32 @public @extern(&quot;poll&quot;) @convention(&quot;C&quot;);
+const hasUnixPoll: bool @public = false;
+fn unixFcntl(fd: s32, command: s32, argument: s32) s32 @public @extern(&quot;fcntl&quot;) @convention(&quot;C&quot;);
+const hasUnixFcntl: bool @public = false;
+fn unixGetSockOpt(socket: s32, level: s32, name: s32, value: ptr, length: ptr[u32]) s32 @public @extern(&quot;getsockopt&quot;) @convention(&quot;C&quot;);
+const hasUnixGetSockOpt: bool @public = false;
+fn winGetAddrInfo(node: CString, service: CString, hints: ptr, result: ptr[ptr]) s32 @public @extern(&quot;getaddrinfo&quot;) @convention(&quot;C&quot;);
+const hasWinGetAddrInfo: bool @public = false;
+fn winFreeAddrInfo(info: ptr) void @public @extern(&quot;freeaddrinfo&quot;) @convention(&quot;C&quot;);
+const hasWinFreeAddrInfo: bool @public = false;
+fn winPoll(fds: ptr, count: u32, timeout: s32) s32 @public @extern(&quot;WSAPoll&quot;) @convention(&quot;C&quot;);
+const hasWinPoll: bool @public = false;
+fn winIoctlSocket(socket: usize, command: s32, argument: ptr[u32]) s32 @public @extern(&quot;ioctlsocket&quot;) @convention(&quot;C&quot;);
+const hasWinIoctlSocket: bool @public = false;
+fn winGetSockOpt(socket: usize, level: s32, name: s32, value: ptr, length: ptr[s32]) s32 @public @extern(&quot;getsockopt&quot;) @convention(&quot;C&quot;);
+const hasWinGetSockOpt: bool @public = false;
+const SSL_FILETYPE_PEM: s32 @public = 1;
+const SSL_VERIFY_NONE: s32 @public = 0;
+const SSL_VERIFY_PEER: s32 @public = 1;
+const X509_V_OK: s64 @public = 0;
+const SSL_ERROR_ZERO_RETURN: s32 @public = 6;
+const SSL_ERROR_WANT_READ: s32 @public = 2;
+const SSL_ERROR_WANT_WRITE: s32 @public = 3;
+const SSL_CTRL_SET_TLSEXT_HOSTNAME: s32 @public = 55;
+const TLS_EXT_NAMETYPE_HOST_NAME: s64 @public = 0;
+const SSL_CTRL_SET_MIN_PROTO_VERSION: s32 @public = 123;
+const TLS1_2_VERSION: s64 @public = 0x0303;
+fn openSslInit(options: u64, settings: ptr) s32 @public @extern(&quot;OPENSSL_init_ssl&quot;) @convention(&quot;C&quot;);
+fn tlsClientMethod() ptr @public @extern(&quot;TLS_client_method&quot;) @convention(&quot;C&quot;);
+fn tlsServerMethod() ptr @public @extern(&quot;TLS_server_method&quot;) @convention(&quot;C&quot;);
+fn sslCtxNew(method: ptr) ptr @public @extern(&quot;SSL_CTX_new&quot;) @convention(&quot;C&quot;);
+fn sslCtxFree(context: ptr) void @public @extern(&quot;SSL_CTX_free&quot;) @convention(&quot;C&quot;);
+fn sslNew(context: ptr) ptr @public @extern(&quot;SSL_new&quot;) @convention(&quot;C&quot;);
+fn sslFree(ssl: ptr) void @public @extern(&quot;SSL_free&quot;) @convention(&quot;C&quot;);
+fn sslSetFd(ssl: ptr, descriptor: s32) s32 @public @extern(&quot;SSL_set_fd&quot;) @convention(&quot;C&quot;);
+fn sslConnect(ssl: ptr) s32 @public @extern(&quot;SSL_connect&quot;) @convention(&quot;C&quot;);
+fn sslAccept(ssl: ptr) s32 @public @extern(&quot;SSL_accept&quot;) @convention(&quot;C&quot;);
+fn sslRead(ssl: ptr, buffer: ptr, length: s32) s32 @public @extern(&quot;SSL_read&quot;) @convention(&quot;C&quot;);
+fn sslWrite(ssl: ptr, buffer: ptr, length: s32) s32 @public @extern(&quot;SSL_write&quot;) @convention(&quot;C&quot;);
+fn sslShutdown(ssl: ptr) s32 @public @extern(&quot;SSL_shutdown&quot;) @convention(&quot;C&quot;);
+fn sslSetQuietShutdown(ssl: ptr, mode: s32) void @public @extern(&quot;SSL_set_quiet_shutdown&quot;) @convention(&quot;C&quot;);
+fn sslGetError(ssl: ptr, result: s32) s32 @public @extern(&quot;SSL_get_error&quot;) @convention(&quot;C&quot;);
+fn sslGetVerifyResult(ssl: ptr) s64 @public @extern(&quot;SSL_get_verify_result&quot;) @convention(&quot;C&quot;);
+fn sslCtxUseCertificateFile(context: ptr, file: CString, kind: s32) s32 @public @extern(&quot;SSL_CTX_use_certificate_file&quot;) @convention(&quot;C&quot;);
+fn sslCtxUsePrivateKeyFile(context: ptr, file: CString, kind: s32) s32 @public @extern(&quot;SSL_CTX_use_PrivateKey_file&quot;) @convention(&quot;C&quot;);
+fn sslCtxCheckPrivateKey(context: ptr) s32 @public @extern(&quot;SSL_CTX_check_private_key&quot;) @convention(&quot;C&quot;);
+fn sslCtxLoadVerifyLocations(context: ptr, caFile: CString, caPath: CString) s32 @public @extern(&quot;SSL_CTX_load_verify_locations&quot;) @convention(&quot;C&quot;);
+fn sslCtxSetVerify(context: ptr, mode: s32, callback: ptr) void @public @extern(&quot;SSL_CTX_set_verify&quot;) @convention(&quot;C&quot;);
+fn sslCtrl(ssl: ptr, command: s32, larg: s64, argument: ptr) s64 @public @extern(&quot;SSL_ctrl&quot;) @convention(&quot;C&quot;);
+fn sslCtxCtrl(context: ptr, command: s32, larg: s64, argument: ptr) s64 @public @extern(&quot;SSL_CTX_ctrl&quot;) @convention(&quot;C&quot;);
+fn sslSet1Host(ssl: ptr, host: CString) s32 @public @extern(&quot;SSL_set1_host&quot;) @convention(&quot;C&quot;);
+fn sslGet0Param(ssl: ptr) ptr @public @extern(&quot;SSL_get0_param&quot;) @convention(&quot;C&quot;);
+fn x509VerifyParamSet1IpAsc(param: ptr, addressValue: CString) s32 @public @extern(&quot;X509_VERIFY_PARAM_set1_ip_asc&quot;) @convention(&quot;C&quot;);
+fn sslCtxSetDefaultVerifyPaths(context: ptr) s32 @public @extern(&quot;SSL_CTX_set_default_verify_paths&quot;) @convention(&quot;C&quot;);
+fn errGetError() u64 @public @extern(&quot;ERR_get_error&quot;) @convention(&quot;C&quot;);
+fn errErrorStringN(code: u64, buffer: ptr[char], length: usize) void @public @extern(&quot;ERR_error_string_n&quot;) @convention(&quot;C&quot;);
+type c_Char @public = s8;
+type c_SignedChar @public = s8;
+type c_UnsignedChar @public = u8;
+type c_Short @public = s16;
+type c_UnsignedShort @public = u16;
+type c_Int @public = s32;
+type c_UnsignedInt @public = u32;
+type c_Long @public = s64;
+type c_UnsignedLong @public = u64;
+type c_LongLong @public = s64;
+type c_UnsignedLongLong @public = u64;
+type c_Int8 @public = s8;
+type c_Uint8 @public = u8;
+type c_Int16 @public = s16;
+type c_Uint16 @public = u16;
+type c_Int32 @public = s32;
+type c_Uint32 @public = u32;
+type c_Int64 @public = s64;
+type c_Uint64 @public = u64;
+type c_Float @public = f32;
+type c_Double @public = f64;
+type c_LongDouble @public = f80;
+type c_Bool @public = bool;
+type c_SizeT @public = usize;
+type c_SsizeT @public = ssize;
+type c_PtrdiffT @public = ssize;
+type c_WcharT @public = s32;
+type c_IntPtrT @public = ssize;
+type c_UintPtrT @public = usize;
+type Pid @public = s32;
+type FileDescriptor @public = s32;
+const POSIX_STDIN_FILENO: s32 @public = 0;
+const POSIX_STDOUT_FILENO: s32 @public = 1;
+const POSIX_STDERR_FILENO: s32 @public = 2;
+const POSIX_WNOHANG: s32 @public = 1;
+const POSIX_F_GETFD: s32 @public = 1;
+const POSIX_F_SETFD: s32 @public = 2;
+const POSIX_FD_CLOEXEC: s32 @public = 1;
+const POSIX_POLLIN: s16 @public = 0x0001;
+const POSIX_POLLERR: s16 @public = 0x0008;
+const POSIX_POLLHUP: s16 @public = 0x0010;
+const POSIX_SIGHUP: s32 @public = 1;
+const POSIX_SIGINT: s32 @public = 2;
+const POSIX_SIGQUIT: s32 @public = 3;
+const POSIX_SIGABRT: s32 @public = 6;
+const POSIX_SIGKILL: s32 @public = 9;
+const POSIX_SIGTERM: s32 @public = 15;
+const POSIX_EPERM: s32 @public = 1;
+const POSIX_ENOENT: s32 @public = 2;
+const POSIX_EINTR: s32 @public = 4;
+const POSIX_ECHILD: s32 @public = 10;
+const POSIX_EACCES: s32 @public = 13;
+const POSIX_EINVAL: s32 @public = 22;
+const POSIX_EPIPE: s32 @public = 32;
+const POSIX_EXEC_FAILURE_STATUS: s32 @public = 127;
+const WIN_STARTF_USESTDHANDLES: u32 @public = 0x00000100;
+const WIN_HANDLE_FLAG_INHERIT: u32 @public = 0x00000001;
+const WIN_INFINITE: u32 @public = 0xFFFFFFFF;
+const WIN_WAIT_OBJECT_0: u32 @public = 0;
+const WIN_WAIT_TIMEOUT: u32 @public = 0x00000102;
+const WIN_WAIT_FAILED: u32 @public = 0xFFFFFFFF;
+const WIN_STILL_ACTIVE: u32 @public = 259;
+const WIN_CREATE_UNICODE_ENVIRONMENT: u32 @public = 0x00000400;
+const WIN_DUPLICATE_SAME_ACCESS: u32 @public = 0x00000002;
+const WIN_STD_INPUT_HANDLE: u32 @public = 0xFFFFFFF6;
+const WIN_STD_OUTPUT_HANDLE: u32 @public = 0xFFFFFFF5;
+const WIN_STD_ERROR_HANDLE: u32 @public = 0xFFFFFFF4;
+const WIN_ERROR_FILE_NOT_FOUND: s32 @public = 2;
+const WIN_ERROR_ACCESS_DENIED: s32 @public = 5;
+const WIN_ERROR_NOT_ENOUGH_MEMORY: s32 @public = 8;
+const WIN_ERROR_BROKEN_PIPE: s32 @public = 109;
+const WIN_ERROR_HANDLE_EOF: s32 @public = 38;
+const WIN_ERROR_INVALID_PARAMETER: s32 @public = 87;
+const WIN_ERROR_BAD_EXE_FORMAT: s32 @public = 193;
+struct PollFd @public;
+struct StartupInfoW @public;
+struct ProcessInformation @public;
+fn unixFork() s32 @public @extern(&quot;fork&quot;) @convention(&quot;C&quot;);
+const hasUnixFork: bool @public = false;
+fn unixExecvp(file: CString, argv: ptr[ptr[char]]) s32 @public @extern(&quot;execvp&quot;) @convention(&quot;C&quot;);
+const hasUnixExecvp: bool @public = false;
+fn unixExecve(path: CString, argv: ptr[ptr[char]], envp: ptr[ptr[char]]) s32 @public @extern(&quot;execve&quot;) @convention(&quot;C&quot;);
+const hasUnixExecve: bool @public = false;
+fn unixWaitpid(pid: s32, status: ptr[s32], options: s32) s32 @public @extern(&quot;waitpid&quot;) @convention(&quot;C&quot;);
+const hasUnixWaitpid: bool @public = false;
+fn unixPipe(descriptors: ptr[s32]) s32 @public @extern(&quot;pipe&quot;) @convention(&quot;C&quot;);
+const hasUnixPipe: bool @public = false;
+fn unixFcntl(descriptor: s32, command: s32, argument: s32) s32 @public @extern(&quot;fcntl&quot;) @convention(&quot;C&quot;);
+const hasUnixFcntl: bool @public = false;
+fn unixDup2(oldDescriptor: s32, newDescriptor: s32) s32 @public @extern(&quot;dup2&quot;) @convention(&quot;C&quot;);
+const hasUnixDup2: bool @public = false;
+fn unixKill(pid: s32, signal: s32) s32 @public @extern(&quot;kill&quot;) @convention(&quot;C&quot;);
+const hasUnixKill: bool @public = false;
+fn unixAbort() void @public @extern(&quot;abort&quot;) @convention(&quot;C&quot;);
+const hasUnixAbort: bool @public = false;
+fn unixExit(status: s32) void @public @extern(&quot;_exit&quot;) @convention(&quot;C&quot;);
+const hasUnixExit: bool @public = false;
+fn unixGetpid() s32 @public @extern(&quot;getpid&quot;) @convention(&quot;C&quot;);
+const hasUnixGetpid: bool @public = false;
+fn unixPoll(descriptors: ptr[PollFd], count: usize, timeout: s32) s32 @public @extern(&quot;poll&quot;) @convention(&quot;C&quot;);
+const hasUnixPoll: bool @public = false;
+fn winCreateProcess( applicationName: ptr[u16], commandLine: ptr[u16], processAttributes: ptr, threadAttributes: ptr, inheritHandles: s32, creationFlags: u32, environment: ptr, currentDirectory: ptr[u16], startupInfo: ptr[StartupInfoW], processInformation: ptr[ProcessInformation] ) s32 @public @extern(&quot;CreateProcessW&quot;) @convention(&quot;C&quot;);
+const hasWinCreateProcess: bool @public = false;
+fn winCreatePipe(readPipe: ptr[ptr], writePipe: ptr[ptr], attributes: ptr, size: u32) s32 @public @extern(&quot;CreatePipe&quot;) @convention(&quot;C&quot;);
+const hasWinCreatePipe: bool @public = false;
+fn winSetHandleInformation(handle: ptr, mask: u32, flags: u32) s32 @public @extern(&quot;SetHandleInformation&quot;) @convention(&quot;C&quot;);
+const hasWinSetHandleInformation: bool @public = false;
+fn winDuplicateHandle( sourceProcess: ptr, sourceHandle: ptr, targetProcess: ptr, targetHandle: ptr[ptr], access: u32, inheritHandle: s32, options: u32 ) s32 @public @extern(&quot;DuplicateHandle&quot;) @convention(&quot;C&quot;);
+const hasWinDuplicateHandle: bool @public = false;
+fn winGetCurrentProcess() ptr @public @extern(&quot;GetCurrentProcess&quot;) @convention(&quot;C&quot;);
+const hasWinGetCurrentProcess: bool @public = false;
+fn winGetCurrentProcessId() u32 @public @extern(&quot;GetCurrentProcessId&quot;) @convention(&quot;C&quot;);
+const hasWinGetCurrentProcessId: bool @public = false;
+fn winGetExitCodeProcess(handle: ptr, exitCode: ptr[u32]) s32 @public @extern(&quot;GetExitCodeProcess&quot;) @convention(&quot;C&quot;);
+const hasWinGetExitCodeProcess: bool @public = false;
+fn winTerminateProcess(handle: ptr, exitCode: u32) s32 @public @extern(&quot;TerminateProcess&quot;) @convention(&quot;C&quot;);
+const hasWinTerminateProcess: bool @public = false;
+fn winReadFile(handle: ptr, buffer: ptr, length: u32, read: ptr[u32], overlapped: ptr) s32 @public @extern(&quot;ReadFile&quot;) @convention(&quot;C&quot;);
+const hasWinReadFile: bool @public = false;
+fn winWriteFile(handle: ptr, buffer: ptr, length: u32, written: ptr[u32], overlapped: ptr) s32 @public @extern(&quot;WriteFile&quot;) @convention(&quot;C&quot;);
+const hasWinWriteFile: bool @public = false;
+fn winPeekNamedPipe(handle: ptr, buffer: ptr, length: u32, available: ptr[u32], left: ptr[u32], reserved: ptr) s32 @public @extern(&quot;PeekNamedPipe&quot;) @convention(&quot;C&quot;);
+const hasWinPeekNamedPipe: bool @public = false;
+fn winGetStdHandle(kind: u32) ptr @public @extern(&quot;GetStdHandle&quot;) @convention(&quot;C&quot;);
+const hasWinGetStdHandle: bool @public = false;
+fn winGetOsFileHandle(descriptor: s32) s64 @public @extern(&quot;_get_osfhandle&quot;) @convention(&quot;C&quot;);
+const hasWinGetOsFileHandle: bool @public = false;
+fn winGetEnvironmentStringsW() ptr[u16] @public @extern(&quot;GetEnvironmentStringsW&quot;) @convention(&quot;C&quot;);
+const hasWinGetEnvironmentStringsW: bool @public = false;
+fn winFreeEnvironmentStringsW(block: ptr[u16]) s32 @public @extern(&quot;FreeEnvironmentStringsW&quot;) @convention(&quot;C&quot;);
+const hasWinFreeEnvironmentStringsW: bool @public = false;
+fn winExitProcess(code: u32) void @public @extern(&quot;ExitProcess&quot;) @convention(&quot;C&quot;);
+const hasWinExitProcess: bool @public = false;
+fn winAbort() void @public @extern(&quot;abort&quot;) @convention(&quot;C&quot;);
+const hasWinAbort: bool @public = false;
+fn getentropy(buffer: ptr, length: usize) s32 @public @extern(&quot;getentropy&quot;) @convention(&quot;C&quot;);
+const hasGetEntropy: bool @public = false;
+fn randS(value: ptr[u32]) s32 @public @extern(&quot;rand_s&quot;) @convention(&quot;C&quot;);
+const hasRandS: bool @public = false;
+fn time(timer: ptr[s64]) s64 @public @extern(&quot;time&quot;) @convention(&quot;C&quot;);
+fn clock() s64 @public @extern(&quot;clock&quot;) @convention(&quot;C&quot;);
+fn rand() s32 @public @extern(&quot;rand&quot;) @convention(&quot;C&quot;);
+fn srand(seed: u32) void @public @extern(&quot;srand&quot;) @convention(&quot;C&quot;);
+struct PthreadAttr @public;
+fn pthreadCreate32(thread: ptr[u32], attr: ptr[PthreadAttr], start: Fn[ptr] -&gt; ptr, arg: ptr) s32 @public @extern(&quot;pthread_create&quot;) @convention(&quot;C&quot;);
+fn pthreadCreatePtr(thread: ptr[ptr], attr: ptr[PthreadAttr], start: Fn[ptr] -&gt; ptr, arg: ptr) s32 @public @extern(&quot;pthread_create&quot;) @convention(&quot;C&quot;);
+const hasPthreadCreate: bool @public = false;
+fn pthreadJoin32(thread: u32, result: ptr[ptr]) s32 @public @extern(&quot;pthread_join&quot;) @convention(&quot;C&quot;);
+fn pthreadJoinPtr(thread: ptr, result: ptr[ptr]) s32 @public @extern(&quot;pthread_join&quot;) @convention(&quot;C&quot;);
+const hasPthreadJoin: bool @public = false;
+fn pthreadForget32(thread: u32) s32 @public @extern(&quot;pthread_detach&quot;) @convention(&quot;C&quot;);
+fn pthreadForgetPtr(thread: ptr) s32 @public @extern(&quot;pthread_detach&quot;) @convention(&quot;C&quot;);
+const hasPthreadForget: bool @public = false;
+fn pthreadSelf32() u32 @public @extern(&quot;pthread_self&quot;) @convention(&quot;C&quot;);
+fn pthreadSelfPtr() ptr @public @extern(&quot;pthread_self&quot;) @convention(&quot;C&quot;);
+const hasPthreadSelf: bool @public = false;
+fn pthreadEqual32(left: u32, right: u32) s32 @public @extern(&quot;pthread_equal&quot;) @convention(&quot;C&quot;);
+fn pthreadEqualPtr(left: ptr, right: ptr) s32 @public @extern(&quot;pthread_equal&quot;) @convention(&quot;C&quot;);
+const hasPthreadEqual: bool @public = false;
+fn pthreadAttrInit(attr: ptr[PthreadAttr]) s32 @public @extern(&quot;pthread_attr_init&quot;) @convention(&quot;C&quot;);
+const hasPthreadAttrInit: bool @public = false;
+fn pthreadAttrDestroy(attr: ptr[PthreadAttr]) s32 @public @extern(&quot;pthread_attr_destroy&quot;) @convention(&quot;C&quot;);
+const hasPthreadAttrDestroy: bool @public = false;
+fn pthreadAttrSetStackSize(attr: ptr[PthreadAttr], size: usize) s32 @public @extern(&quot;pthread_attr_setstacksize&quot;) @convention(&quot;C&quot;);
+const hasPthreadAttrSetStackSize: bool @public = false;
+fn schedYieldNetBSD() s32 @public @extern(&quot;__libc_thr_yield&quot;) @convention(&quot;C&quot;);
+fn schedYield() s32 @public @extern(&quot;sched_yield&quot;) @convention(&quot;C&quot;);
+const hasSchedYield: bool @public = false;
+fn pthreadSetNameThread(thread: ptr, name: CString) s32 @public @extern(&quot;pthread_setname_np&quot;) @convention(&quot;C&quot;);
+fn pthreadSetNameCurrent(name: CString) s32 @public @extern(&quot;pthread_setname_np&quot;) @convention(&quot;C&quot;);
+const hasPthreadSetName: bool @public = false;
+fn winCreateThread(attributes: ptr, stackSize: usize, start: Fn[ptr] -&gt; u32, parameter: ptr, flags: u32, threadId: ptr[u32]) ptr @public @extern(&quot;CreateThread&quot;) @convention(&quot;C&quot;);
+const hasWinCreateThread: bool @public = false;
+fn winWaitForSingleObject(handle: ptr, milliseconds: u32) u32 @public @extern(&quot;WaitForSingleObject&quot;) @convention(&quot;C&quot;);
+const hasWinWaitForSingleObject: bool @public = false;
+fn winCloseHandle(handle: ptr) s32 @public @extern(&quot;CloseHandle&quot;) @convention(&quot;C&quot;);
+const hasWinCloseHandle: bool @public = false;
+fn winGetExitCodeThread(handle: ptr, exitCode: ptr[u32]) s32 @public @extern(&quot;GetExitCodeThread&quot;) @convention(&quot;C&quot;);
+const hasWinGetExitCodeThread: bool @public = false;
+fn winGetCurrentThreadId() u32 @public @extern(&quot;GetCurrentThreadId&quot;) @convention(&quot;C&quot;);
+const hasWinGetCurrentThreadId: bool @public = false;
+fn winSwitchToThread() s32 @public @extern(&quot;SwitchToThread&quot;) @convention(&quot;C&quot;);
+const hasWinSwitchToThread: bool @public = false;
+fn winSleep(milliseconds: u32) void @public @extern(&quot;Sleep&quot;) @convention(&quot;C&quot;);
+const hasWinSleep: bool @public = false;
+fn winGetLastError() u32 @public @extern(&quot;GetLastError&quot;) @convention(&quot;C&quot;);
+const hasWinGetLastError: bool @public = false;
+struct UnixTimespec @public;
+struct WinFileTime @public;
+fn clockGetTime(clockId: s32, value: ptr[UnixTimespec]) s32 @public @extern(&quot;clock_gettime&quot;) @convention(&quot;C&quot;);
+const hasClockGetTime: bool @public = false;
+fn nanosleep(request: ptr[UnixTimespec], remaining: ptr[UnixTimespec]) s32 @public @extern(&quot;nanosleep&quot;) @convention(&quot;C&quot;);
+const hasNanosleep: bool @public = false;
+fn getSystemTimeAsFileTime(value: ptr[WinFileTime]) void @public @extern(&quot;GetSystemTimeAsFileTime&quot;) @convention(&quot;C&quot;);
+const hasGetSystemTimeAsFileTime: bool @public = false;
+fn queryPerformanceCounter(value: ptr[s64]) s32 @public @extern(&quot;QueryPerformanceCounter&quot;) @convention(&quot;C&quot;);
+const hasQueryPerformanceCounter: bool @public = false;
+fn queryPerformanceFrequency(value: ptr[s64]) s32 @public @extern(&quot;QueryPerformanceFrequency&quot;) @convention(&quot;C&quot;);
+const hasQueryPerformanceFrequency: bool @public = false;
+fn sleep(milliseconds: u32) void @public @extern(&quot;Sleep&quot;) @convention(&quot;C&quot;);
+const hasWindowsSleep: bool @public = false;
+fn time(timer: ptr[s64]) s64 @public @extern(&quot;time&quot;) @convention(&quot;C&quot;);</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::io as c;
+
+fn printLine(msg: CString) void @public {
+    c::puts(msg);
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::math as c;
+
+fn absValue(v: f64) f64 @public {
+    return c::fabs(v);
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::mem as c;
+
+// Wrap raw allocation so callers have one place to check for nullptr.
+fn allocateScratch(size: usize) ptr @public {
+    var block: ptr = c::calloc(1, size);
+
+    if block == nullptr {
+        return nullptr;
+    }
+
+    return block;
+}
+
+fn releaseScratch(block: ptr) void @public {
+    if block != nullptr {
+        c::free(block);
+    }
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::io as c;
+
+// Keep direct FILE* handling small and explicit at the C boundary.
+fn closeIfOpen(file: ptr) s32 @public {
+    if file == nullptr {
+        return 0;
+    }
+
+    return c::fclose(file);
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Raw bindings follow the behavior of the C library on the target platform.</li>
+        <li>Prefer wrapper modules for normal application code.</li>
+        <li>See the ffi/c/primitives, ffi/c/io, ffi/c/mem, and ffi/c/math pages for per-module signatures and guidance.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

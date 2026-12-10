@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::ffi::c::process v0.3.0 | Thrust</title>
+  <meta name="description" content="Raw C process symbols with platform constants.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/ffi/c/process/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::ffi::c::process | Thrust">
+  <meta property="og:description" content="Raw C process symbols with platform constants.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/ffi-c-process.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/ffi/c/process/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::ffi::c::process | Thrust">
+  <meta name="twitter:description" content="Raw C process symbols with platform constants.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/ffi-c-process.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::ffi::c::process (v0.3.0)</h1>
+      <p>Raw C process symbols with platform constants.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::ffi::c::process module exposes the raw C process layer. It mirrors platform structs, constants, and extern functions without wrapping them.</p>
+      <p>Use it when a C symbol is needed directly. Most application code should prefer the safe wrapper module.</p>
+      <p>Availability flags such as has* report whether the symbol exists on the target.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/ffi/c/process.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">type Pid @public = s32;
+type FileDescriptor @public = s32;
+const POSIX_STDIN_FILENO: s32 @public = 0;
+const POSIX_STDOUT_FILENO: s32 @public = 1;
+const POSIX_STDERR_FILENO: s32 @public = 2;
+const POSIX_WNOHANG: s32 @public = 1;
+const POSIX_F_GETFD: s32 @public = 1;
+const POSIX_F_SETFD: s32 @public = 2;
+const POSIX_FD_CLOEXEC: s32 @public = 1;
+const POSIX_POLLIN: s16 @public = 0x0001;
+const POSIX_POLLERR: s16 @public = 0x0008;
+const POSIX_POLLHUP: s16 @public = 0x0010;
+const POSIX_SIGHUP: s32 @public = 1;
+const POSIX_SIGINT: s32 @public = 2;
+const POSIX_SIGQUIT: s32 @public = 3;
+const POSIX_SIGABRT: s32 @public = 6;
+const POSIX_SIGKILL: s32 @public = 9;
+const POSIX_SIGTERM: s32 @public = 15;
+const POSIX_EPERM: s32 @public = 1;
+const POSIX_ENOENT: s32 @public = 2;
+const POSIX_EINTR: s32 @public = 4;
+const POSIX_ECHILD: s32 @public = 10;
+const POSIX_EACCES: s32 @public = 13;
+const POSIX_EINVAL: s32 @public = 22;
+const POSIX_EPIPE: s32 @public = 32;
+const POSIX_EXEC_FAILURE_STATUS: s32 @public = 127;
+const WIN_STARTF_USESTDHANDLES: u32 @public = 0x00000100;
+const WIN_HANDLE_FLAG_INHERIT: u32 @public = 0x00000001;
+const WIN_INFINITE: u32 @public = 0xFFFFFFFF;
+const WIN_WAIT_OBJECT_0: u32 @public = 0;
+const WIN_WAIT_TIMEOUT: u32 @public = 0x00000102;
+const WIN_WAIT_FAILED: u32 @public = 0xFFFFFFFF;
+const WIN_STILL_ACTIVE: u32 @public = 259;
+const WIN_CREATE_UNICODE_ENVIRONMENT: u32 @public = 0x00000400;
+const WIN_DUPLICATE_SAME_ACCESS: u32 @public = 0x00000002;
+const WIN_STD_INPUT_HANDLE: u32 @public = 0xFFFFFFF6;
+const WIN_STD_OUTPUT_HANDLE: u32 @public = 0xFFFFFFF5;
+const WIN_STD_ERROR_HANDLE: u32 @public = 0xFFFFFFF4;
+const WIN_ERROR_FILE_NOT_FOUND: s32 @public = 2;
+const WIN_ERROR_ACCESS_DENIED: s32 @public = 5;
+const WIN_ERROR_NOT_ENOUGH_MEMORY: s32 @public = 8;
+const WIN_ERROR_BROKEN_PIPE: s32 @public = 109;
+const WIN_ERROR_HANDLE_EOF: s32 @public = 38;
+const WIN_ERROR_INVALID_PARAMETER: s32 @public = 87;
+const WIN_ERROR_BAD_EXE_FORMAT: s32 @public = 193;
+struct PollFd @public;
+struct StartupInfoW @public;
+struct ProcessInformation @public;
+fn unixFork() s32 @public @extern(&quot;fork&quot;) @convention(&quot;C&quot;);
+const hasUnixFork: bool @public = false;
+fn unixExecvp(file: CString, argv: ptr[ptr[char]]) s32 @public @extern(&quot;execvp&quot;) @convention(&quot;C&quot;);
+const hasUnixExecvp: bool @public = false;
+fn unixExecve(path: CString, argv: ptr[ptr[char]], envp: ptr[ptr[char]]) s32 @public @extern(&quot;execve&quot;) @convention(&quot;C&quot;);
+const hasUnixExecve: bool @public = false;
+fn unixWaitpid(pid: s32, status: ptr[s32], options: s32) s32 @public @extern(&quot;waitpid&quot;) @convention(&quot;C&quot;);
+const hasUnixWaitpid: bool @public = false;
+fn unixPipe(descriptors: ptr[s32]) s32 @public @extern(&quot;pipe&quot;) @convention(&quot;C&quot;);
+const hasUnixPipe: bool @public = false;
+fn unixFcntl(descriptor: s32, command: s32, argument: s32) s32 @public @extern(&quot;fcntl&quot;) @convention(&quot;C&quot;);
+const hasUnixFcntl: bool @public = false;
+fn unixDup2(oldDescriptor: s32, newDescriptor: s32) s32 @public @extern(&quot;dup2&quot;) @convention(&quot;C&quot;);
+const hasUnixDup2: bool @public = false;
+fn unixKill(pid: s32, signal: s32) s32 @public @extern(&quot;kill&quot;) @convention(&quot;C&quot;);
+const hasUnixKill: bool @public = false;
+fn unixAbort() void @public @extern(&quot;abort&quot;) @convention(&quot;C&quot;);
+const hasUnixAbort: bool @public = false;
+fn unixExit(status: s32) void @public @extern(&quot;_exit&quot;) @convention(&quot;C&quot;);
+const hasUnixExit: bool @public = false;
+fn unixGetpid() s32 @public @extern(&quot;getpid&quot;) @convention(&quot;C&quot;);
+const hasUnixGetpid: bool @public = false;
+fn unixPoll(descriptors: ptr[PollFd], count: usize, timeout: s32) s32 @public @extern(&quot;poll&quot;) @convention(&quot;C&quot;);
+const hasUnixPoll: bool @public = false;
+fn winCreateProcess( applicationName: ptr[u16], commandLine: ptr[u16], processAttributes: ptr, threadAttributes: ptr, inheritHandles: s32, creationFlags: u32, environment: ptr, currentDirectory: ptr[u16], startupInfo: ptr[StartupInfoW], processInformation: ptr[ProcessInformation] ) s32 @public @extern(&quot;CreateProcessW&quot;) @convention(&quot;C&quot;);
+const hasWinCreateProcess: bool @public = false;
+fn winCreatePipe(readPipe: ptr[ptr], writePipe: ptr[ptr], attributes: ptr, size: u32) s32 @public @extern(&quot;CreatePipe&quot;) @convention(&quot;C&quot;);
+const hasWinCreatePipe: bool @public = false;
+fn winSetHandleInformation(handle: ptr, mask: u32, flags: u32) s32 @public @extern(&quot;SetHandleInformation&quot;) @convention(&quot;C&quot;);
+const hasWinSetHandleInformation: bool @public = false;
+fn winDuplicateHandle( sourceProcess: ptr, sourceHandle: ptr, targetProcess: ptr, targetHandle: ptr[ptr], access: u32, inheritHandle: s32, options: u32 ) s32 @public @extern(&quot;DuplicateHandle&quot;) @convention(&quot;C&quot;);
+const hasWinDuplicateHandle: bool @public = false;
+fn winGetCurrentProcess() ptr @public @extern(&quot;GetCurrentProcess&quot;) @convention(&quot;C&quot;);
+const hasWinGetCurrentProcess: bool @public = false;
+fn winGetCurrentProcessId() u32 @public @extern(&quot;GetCurrentProcessId&quot;) @convention(&quot;C&quot;);
+const hasWinGetCurrentProcessId: bool @public = false;
+fn winGetExitCodeProcess(handle: ptr, exitCode: ptr[u32]) s32 @public @extern(&quot;GetExitCodeProcess&quot;) @convention(&quot;C&quot;);
+const hasWinGetExitCodeProcess: bool @public = false;
+fn winTerminateProcess(handle: ptr, exitCode: u32) s32 @public @extern(&quot;TerminateProcess&quot;) @convention(&quot;C&quot;);
+const hasWinTerminateProcess: bool @public = false;
+fn winReadFile(handle: ptr, buffer: ptr, length: u32, read: ptr[u32], overlapped: ptr) s32 @public @extern(&quot;ReadFile&quot;) @convention(&quot;C&quot;);
+const hasWinReadFile: bool @public = false;
+fn winWriteFile(handle: ptr, buffer: ptr, length: u32, written: ptr[u32], overlapped: ptr) s32 @public @extern(&quot;WriteFile&quot;) @convention(&quot;C&quot;);
+const hasWinWriteFile: bool @public = false;
+fn winPeekNamedPipe(handle: ptr, buffer: ptr, length: u32, available: ptr[u32], left: ptr[u32], reserved: ptr) s32 @public @extern(&quot;PeekNamedPipe&quot;) @convention(&quot;C&quot;);
+const hasWinPeekNamedPipe: bool @public = false;
+fn winGetStdHandle(kind: u32) ptr @public @extern(&quot;GetStdHandle&quot;) @convention(&quot;C&quot;);
+const hasWinGetStdHandle: bool @public = false;
+fn winGetOsFileHandle(descriptor: s32) s64 @public @extern(&quot;_get_osfhandle&quot;) @convention(&quot;C&quot;);
+const hasWinGetOsFileHandle: bool @public = false;
+fn winGetEnvironmentStringsW() ptr[u16] @public @extern(&quot;GetEnvironmentStringsW&quot;) @convention(&quot;C&quot;);
+const hasWinGetEnvironmentStringsW: bool @public = false;
+fn winFreeEnvironmentStringsW(block: ptr[u16]) s32 @public @extern(&quot;FreeEnvironmentStringsW&quot;) @convention(&quot;C&quot;);
+const hasWinFreeEnvironmentStringsW: bool @public = false;
+fn winExitProcess(code: u32) void @public @extern(&quot;ExitProcess&quot;) @convention(&quot;C&quot;);
+const hasWinExitProcess: bool @public = false;
+fn winAbort() void @public @extern(&quot;abort&quot;) @convention(&quot;C&quot;);
+const hasWinAbort: bool @public = false;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::ffi::c::process as c;
+
+fn hasSymbol() bool @public {
+    return true;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>These declarations call directly into the platform C library.</p>
+      <p>Prefer the std wrapper unless the raw symbol is required.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Raw process C symbols; prefer std::process unless the C symbol is needed.</li>
+        <li>Raw bindings follow the C library; check return values.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

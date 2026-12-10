@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::error v0.3.0 | Thrust</title>
+  <meta name="description" content="Shared error kind, error value, and result constructors.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.3.0/std/error/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::error | Thrust">
+  <meta property="og:description" content="Shared error kind, error value, and result constructors.">
+  <meta property="og:image" content="/documentation/v0.3.0/social/std/error.png">
+  <meta property="og:url" content="/documentation/v0.3.0/std/error/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::error | Thrust">
+  <meta name="twitter:description" content="Shared error kind, error value, and result constructors.">
+  <meta name="twitter:image" content="/documentation/v0.3.0/social/std/error.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::error (v0.3.0)</h1>
+      <p>Shared error kind, error value, and result constructors.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.3.0">Version</label>
+        <select id="docs-version-v0.3.0" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::error module defines ErrorKind, the Error struct, and the ok and err constructors that build result::Result values.</p>
+      <p>Use withCode to attach a kind and platform code, fromStatus to lift a zero-means-ok status, and fromErrno to translate common errno values.</p>
+      <p>Errors in this module carry kind, code, and hasError. A fresh newError has no error set.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.3.0/error.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">enum ErrorKind @public;
+struct Error @public;
+fn fromStatus [T] (value: T, status: s32) result::Result[T, Error] @public;
+fn newError() Error @public;
+fn withCode(kind: u32, code: s32) Error @public;
+fn ok [T] (value: T) result::Result[T, Error] @public;
+fn err [T] (value: T, error: Error) result::Result[T, Error] @public;
+fn fromErrno(code: s32) Error @public;
+fn tryCatchFinally [T] ( onSuccess: Fn[ptr, usize] -&gt; result::Result[T, Error], onError: Fn[ptr, usize, ptr[Error]] -&gt; result::Result[T, Error], onFinally: Fn[ptr, usize] -&gt; void ) result::Result[T, Error] @public @arbitraryArgs;
+fn tryCatch [T] ( onSuccess: Fn[ptr, usize] -&gt; result::Result[T, Error], onError: Fn[ptr, usize, ptr[Error]] -&gt; result::Result[T, Error] ) result::Result[T, Error] @public @arbitraryArgs;
+fn lastOsError() Error @public;
+fn setError(error: ptr[Error], kind: u32, code: s32) void @public;
+fn clearError(error: ptr[Error]) void @public;
+fn isSet(error: ptr[Error]) bool @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::error;
+import std::result;
+
+fn main() s32 @public {
+    var okv := error::ok[s32](10);
+    if result::isOk[s32, error::Error](ref okv) {
+        result::dropResult[s32, error::Error](ref okv);
+        return 0;
+    }
+    result::dropResult[s32, error::Error](ref okv);
+    return 1;
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::error;
+import std::result;
+
+fn checkStatus(status: s32) bool @public {
+    var r := error::fromStatus[s32](0, status);
+    return result::isOk[s32, error::Error](ref r);
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>ok takes only the value; err takes the value and the Error. Both build a result::Result.</p>
+      <p>fromStatus treats status 0 as success and any other status as ErrorKind Other with that code.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Error values are plain data; callers decide how to report them.</li>
+        <li>Match errno translation only for the codes the module documents.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.3.0/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>
