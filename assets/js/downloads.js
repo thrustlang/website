@@ -27,7 +27,7 @@
       }
     },
     compiler: {
-      version: "0.3.0",
+      version: "0.3.1",
       base: "https://github.com/thrustlang/thrustc/releases/download/",
       platforms: {
         windows: {
@@ -43,7 +43,7 @@
           altFile: "thrustc-stripped"
         },
         macos_intel: {
-          version: "0.3.0",
+          version: "0.3.1",
           tag: "thrustc-x86_64-macos-v{version}",
           file: "thrustc",
           altFile: "thrustc-stripped"
