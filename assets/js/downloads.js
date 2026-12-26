@@ -43,7 +43,7 @@
           altFile: "thrustc-stripped"
         },
         macos_intel: {
-          version: "0.3.1",
+          version: "0.4.0",
           tag: "thrustc-x86_64-macos-v{version}",
           file: "thrustc",
           altFile: "thrustc-stripped"
