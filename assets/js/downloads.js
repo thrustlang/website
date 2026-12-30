@@ -27,7 +27,7 @@
       }
     },
     compiler: {
-      version: "0.4.0",
+      version: "0.4.1",
       base: "https://github.com/thrustlang/thrustc/releases/download/",
       platforms: {
         windows: {
@@ -37,7 +37,7 @@
           altFile: "thrustc-stripped.exe"
         },
         linux: {
-          version: "0.4.0",
+          version: "0.4.1",
           tag: "thrustc-x86_64-linux-ubuntu-v{version}",
           file: "thrustc",
           altFile: "thrustc-stripped"
