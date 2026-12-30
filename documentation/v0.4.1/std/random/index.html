@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::random v0.4.1 | Thrust</title>
+  <meta name="description" content="Local and global random generators, ranges, and secure byte filling.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/std/random/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::random | Thrust">
+  <meta property="og:description" content="Local and global random generators, ranges, and secure byte filling.">
+  <meta property="og:image" content="/documentation/v0.4.1/social/std/random.png">
+  <meta property="og:url" content="/documentation/v0.4.1/std/random/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::random | Thrust">
+  <meta name="twitter:description" content="Local and global random generators, ranges, and secure byte filling.">
+  <meta name="twitter:image" content="/documentation/v0.4.1/social/std/random.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::random (v0.4.1)</h1>
+      <p>Local and global random generators, ranges, and secure byte filling.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::random provides a Random generator you can create, seed, and keep next to the data it serves. Use newRandom for entropy-seeded state or newRandomWithSeed for a reproducible sequence.</p>
+      <p>The module also exposes global helpers such as randomU64, randomRange, and randomChoice. Secure helpers such as randomSecureU64 and fillSecureRandomBytes request system entropy when available.</p>
+      <p>Range helpers return Optional values so invalid bounds stay explicit. fillRandomBytes returns bool to report whether the request succeeded.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.4.1/random.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">struct Random @public;
+fn newRandomWithSeed(seed: u64) Random @public;
+fn newRandom() Random @public;
+fn reseedRandom(random: ptr[Random], seed: u64) void @public;
+fn reseedRandomFromEntropy(random: ptr[Random]) bool @public;
+fn nextU64(random: ptr[Random]) u64 @public;
+fn nextU32(random: ptr[Random]) u32 @public;
+fn nextU16(random: ptr[Random]) u16 @public;
+fn nextU8(random: ptr[Random]) u8 @public;
+fn nextUsize(random: ptr[Random]) usize @public;
+fn nextBool(random: ptr[Random]) bool @public;
+fn nextFloat(random: ptr[Random]) f64 @public;
+fn nextRange(random: ptr[Random], minimum: u64, maximum: u64) optional::Optional[u64] @public;
+fn nextRangeInclusive(random: ptr[Random], minimum: u64, maximum: u64) optional::Optional[u64] @public;
+fn nextSignedRange(random: ptr[Random], minimum: s64, maximum: s64) optional::Optional[s64] @public;
+fn nextFloatRange(random: ptr[Random], minimum: f64, maximum: f64) optional::Optional[f64] @public;
+fn nextIndex(random: ptr[Random], len: usize) optional::Optional[usize] @public;
+fn nextNormal(random: ptr[Random], mean: f64, standardDeviation: f64) optional::Optional[f64] @public;
+fn fillBytes(random: ptr[Random], buffer: ptr, length: usize) bool @public;
+fn shuffle [T] (random: ptr[Random], values: ptr[T], len: usize) bool @public;
+fn choice [T] (random: ptr[Random], values: ptr[T], len: usize) optional::Optional[T] @public;
+fn randomSecureU64() optional::Optional[u64] @public;
+fn randomSecureUsize() optional::Optional[usize] @public;
+fn fillSecureRandomBytes(buffer: ptr, length: usize) bool @public;
+fn randomU64() u64 @public;
+fn randomU32() u32 @public;
+fn randomU16() u16 @public;
+fn randomU8() u8 @public;
+fn randomUsize() usize @public;
+fn randomBool() bool @public;
+fn randomFloat() f64 @public;
+fn randomRange(minimum: u64, maximum: u64) optional::Optional[u64] @public;
+fn randomRangeInclusive(minimum: u64, maximum: u64) optional::Optional[u64] @public;
+fn randomSignedRange(minimum: s64, maximum: s64) optional::Optional[s64] @public;
+fn randomFloatRange(minimum: f64, maximum: f64) optional::Optional[f64] @public;
+fn randomIndex(len: usize) optional::Optional[usize] @public;
+fn randomNormal(mean: f64, standardDeviation: f64) optional::Optional[f64] @public;
+fn fillRandomBytes(buffer: ptr, length: usize) bool @public;
+fn shuffleRandom [T] (values: ptr[T], len: usize) bool @public;
+fn randomChoice [T] (values: ptr[T], len: usize) optional::Optional[T] @public;
+fn seedRandom(seed: u64) void @public;
+fn reseedGlobalRandomFromEntropy() bool @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::io;
+import std::optional;
+import std::random;
+
+fn main() s32 @public {
+    var rng: random::Random = random::newRandom();
+    var roll: optional::Optional[u64] = random::nextRangeInclusive(ref rng, 1, 6);
+
+    if optional::isSome(ref roll) {
+        io::print(&quot;die face: %d\n&quot;, optional::unwrap(ref roll) as s32);
+    }
+
+    return 0;
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::io;
+import std::random;
+
+fn main() s32 @public {
+    var token: array[u8; 16];
+
+    if random::fillSecureRandomBytes((ref token) as ptr, 16) {
+        io::print(&quot;secure token ready\n&quot;);
+    }
+
+    return 0;
+}</code></pre>
+      <pre class="code-thrust"><code class="language-thrust">import std::io;
+import std::optional;
+import std::random;
+
+fn main() s32 @public {
+    var pick: optional::Optional[u64] = random::randomRange(10, 20);
+
+    if optional::isSome(ref pick) {
+        io::print(&quot;pick: %d\n&quot;, optional::unwrap(ref pick) as s32);
+    }
+
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>nextRange excludes the upper bound, while nextRangeInclusive includes it. nextSignedRange works with s64 and nextFloatRange with f64.</p>
+      <p>shuffle reorders a pointer and length in place, and choice returns an Optional element.</p>
+      <p>Seed a generator when you need repeatable tests, simulations, or procedural content. Use secure helpers for tokens, keys, and other security-sensitive values.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Range helpers return an Optional value when the bounds are equal or reversed.</li>
+        <li>fillRandomBytes and fillSecureRandomBytes return bool.</li>
+        <li>Use secure helpers for tokens, keys, and cryptographic seeds.</li>
+        <li>A local Random object is not shared between threads. Give each thread its own generator or protect it with a mutex.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

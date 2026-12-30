@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::toml::toml_key v0.4.1 | Thrust</title>
+  <meta name="description" content="Validate and format TOML keys.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/std/toml/toml_key/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::toml::toml_key | Thrust">
+  <meta property="og:description" content="Validate and format TOML keys.">
+  <meta property="og:image" content="/documentation/v0.4.1/social/std/toml-toml_key.png">
+  <meta property="og:url" content="/documentation/v0.4.1/std/toml/toml_key/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::toml::toml_key | Thrust">
+  <meta name="twitter:description" content="Validate and format TOML keys.">
+  <meta name="twitter:image" content="/documentation/v0.4.1/social/std/toml-toml_key.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::toml::toml_key (v0.4.1)</h1>
+      <p>Validate and format TOML keys.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::toml::toml_key module checks whether text is a bare TOML key and formats keys for serialization.</p>
+      <p>Bare keys contain only letters, digits, underscores, and hyphens. Other keys need quoting.</p>
+      <p>appendKey and appendKeyCString write a key to an existing TString, adding quotes and escaping when needed.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.4.1/toml/toml_key.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">fn isBareKeyChar(value: char) bool @public;
+fn isBareKey(text: CString) bool @public;
+fn isBareKeyTString(text: ptr[tstring::TString]) bool @public;
+fn appendKey(output: ptr[tstring::TString], key: ptr[tstring::TString]) bool @public;
+fn appendKeyCString(output: ptr[tstring::TString], key: CString) bool @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::io;
+import std::toml::toml_key;
+import std::tstring;
+
+fn main() s32 @public {
+    var keyPath: tstring::TString = tstring::newTString();
+    toml_key::appendKeyCString(ref keyPath, &quot;server&quot;);
+    io::print(&quot;key: %s\n&quot;, tstring::toCString(ref keyPath));
+    tstring::dropTString(ref keyPath);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>isBareKey and isBareKeyTString return true when no quoting is required.</p>
+      <p>appendKey returns false when the key cannot be escaped.</p>
+      <p>Use appendKeyCString when the key already exists as a C string.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Use appendKeyCString before adding a key to a builder document when the key may contain spaces or punctuation.</li>
+        <li>Release the destination TString outside ARC mode.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

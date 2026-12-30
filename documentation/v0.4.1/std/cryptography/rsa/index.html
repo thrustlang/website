@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::cryptography::rsa v0.4.1 | Thrust</title>
+  <meta name="description" content="RSA key generation, encryption, and decryption through OpenSSL.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/std/cryptography/rsa/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::cryptography::rsa | Thrust">
+  <meta property="og:description" content="RSA key generation, encryption, and decryption through OpenSSL.">
+  <meta property="og:image" content="/documentation/v0.4.1/social/std/cryptography-rsa.png">
+  <meta property="og:url" content="/documentation/v0.4.1/std/cryptography/rsa/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::cryptography::rsa | Thrust">
+  <meta name="twitter:description" content="RSA key generation, encryption, and decryption through OpenSSL.">
+  <meta name="twitter:image" content="/documentation/v0.4.1/social/std/cryptography-rsa.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::cryptography::rsa (v0.4.1)</h1>
+      <p>RSA key generation, encryption, and decryption through OpenSSL.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::cryptography::rsa module wraps the OpenSSL RSA operations used for asymmetric encryption.</p>
+      <p>generateKey creates a key of the requested bit size, encrypt encrypts with the public key, and decrypt decrypts with the private key.</p>
+      <p>freeKey releases the key. Pair the module with -lssl -lcrypto in the link line.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.4.1/cryptography/rsa.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">fn generateKey(bits: s32) ptr @public;
+fn freeKey(key: ptr) void @public;
+fn size(key: ptr) s32 @public;
+fn encrypt(key: ptr, input: ptr[u8], inputLength: usize, output: ptr[u8]) s32 @public;
+fn decrypt(key: ptr, input: ptr[u8], inputLength: usize, output: ptr[u8]) s32 @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::cryptography::rsa;
+import std::io;
+
+fn main() s32 @public {
+    var key: ptr = rsa::generateKey(2048);
+    if key == nullptr {
+        io::print(&quot;key generation failed\n&quot;);
+        return 1;
+    }
+
+    var message: array[u8; 4] = fixed[1,2,3,4];
+    var encrypted: array[u8; 256];
+    var decrypted: array[u8; 256];
+
+    var encryptedLength: s32 = rsa::encrypt(key, (ref message) as ptr[u8], 4, (ref encrypted) as ptr[u8]);
+    if encryptedLength &gt; 0 {
+        var decryptedLength: s32 = rsa::decrypt(key, (ref encrypted) as ptr[u8], encryptedLength as usize, (ref decrypted) as ptr[u8]);
+        if decryptedLength &gt; 0 {
+            io::print(&quot;message recovered\n&quot;);
+        }
+    }
+
+    rsa::freeKey(key);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>encrypt and decrypt use PKCS#1 padding and return the number of bytes written, or -1 on error.</p>
+      <p>The output buffer must be at least size(key) bytes. Check the return value before reading the result.</p>
+      <p>RSA is suitable for small payloads such as keys or short messages. Use symmetric encryption for larger data.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Link with -lssl -lcrypto when using this module.</li>
+        <li>Always call freeKey when the key is no longer needed.</li>
+        <li>Use 2048 bits or more for new RSA keys.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

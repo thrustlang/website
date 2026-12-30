@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARC Safety v0.4.1 | Thrust</title>
+  <meta name="description" content="Automatic reference counting for managed values with the -safe compiler mode (experimental).">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/language-reference/arc-safety/">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>ARC Safety (v0.4.1)</h1>
+      <p>Automatic reference counting for managed values with the -safe compiler mode (experimental).</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>ARC safety is an experimental memory management mode. It tracks managed values and releases them automatically when they are no longer used.</p>
+      <p>Enable it with -safe and -mode unstable. Without -safe, values keep the manual lifecycle and the ARC attributes have no automatic effect.</p>
+      <p>Use ARC for ordinary application data such as strings, collections, and records. Keep raw pointers and external resources in small scopes with explicit cleanup.</p>
+      <p class="muted">Primary source: <code>syntax/attributes/attributes.md</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Syntax Signatures</h2>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust -mode unstable -safe
+
+struct Profile {
+    name: tstring::TString
+}
+
+fn copyProfile(source: ptr[Profile]) Profile @copyConstructor(Profile) {
+    return new Profile {
+        name: tstring::copy(source.name)
+    };
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Enabling ARC</h2>
+      <p>ARC is available as an experimental compiler mode.</p>
+      <ul>
+        <li>-safe enables ARC memory safety and requires -mode unstable.</li>
+        <li>isArcSafetyActive() returns true when ARC is enabled for the current compilation.</li>
+        <li>Without -safe, ARC adds no automatic retain, release, or copy checks.</li>
+      </ul>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Copy and Release Rules</h2>
+      <p>ARC decides when a managed value can move and when it needs a copy.</p>
+      <ul>
+        <li>A managed value can be moved when the original is no longer needed.</li>
+        <li>Use @copyConstructor on a function that returns a copy of its pointer argument.</li>
+        <li>hasCopyConstructor(Type) reports whether a type has a copy constructor.</li>
+        <li>copyConstructorOf(Type) returns a callable Fn[ptr[Type]] -&gt; Type.</li>
+        <li>Use @deallocator or @deallocator(Type) for cleanup functions that run outside ARC.</li>
+      </ul>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Manual Ownership with @unsafe</h2>
+      <p>Some values need ownership managed by hand.</p>
+      <ul>
+        <li>@unsafe applies to structs and keeps their normal memory layout.</li>
+        <li>ARC ignores the struct and its fields, so the author releases any owned resources.</li>
+        <li>Use it for raw handles and wrappers around external libraries.</li>
+      </ul>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Diagnostics</h2>
+      <p>ARC reports unsafe ownership patterns with these codes.</p>
+      <ul>
+        <li><code>E0063</code> - manual destruction is not allowed while ARC is active.</li>
+        <li><code>E0064</code> - a value was used after it was moved or released.</li>
+        <li><code>E0067</code> - a managed copy needs a copy constructor or a deep copy.</li>
+        <li><code>W0037</code> - memory escapes ARC tracking.</li>
+        <li><code>W0038</code> - memory is read before it is initialized.</li>
+        <li><code>W0039</code> - a standard type does not use ARC ownership.</li>
+        <li><code>W0041</code> - a raw pointer alias may outlive its managed value.</li>
+      </ul>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Example</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::io;
+import std::tstring;
+
+struct Profile {
+    name: tstring::TString
+}
+
+fn copyProfile(source: ptr[Profile]) Profile @copyConstructor(Profile) {
+    return new Profile {
+        name: tstring::copy(source.name)
+    };
+}
+
+fn main() s32 @public {
+    var original: Profile = new Profile {
+        name: tstring::fromCString(&quot;Ada&quot;)
+    };
+
+    var saved: Profile = copyProfile(ref original);
+    var savedName: tstring::TString = saved-&gt;name;
+
+    io::print(&quot;saved profile: %s\n&quot;, tstring::toCString(ref savedName));
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>ARC adds retain, release, and copy behavior around managed values. When a managed value leaves scope or is overwritten, the compiler inserts the cleanup it needs.</p>
+      <p>Assigning or returning a managed value may move it. A moved value cannot be used again. Define a copy constructor when both the original and the copy need to stay valid.</p>
+      <p>A type with managed fields needs a @copyConstructor function before it can be copied in ARC mode. The copy constructor should duplicate every managed field instead of copying the handle.</p>
+      <p>Mark a struct @unsafe when ARC should leave it alone, such as a wrapper around a C handle. You are responsible for releasing its resources.</p>
+      <p>Manual deallocation is rejected in ARC mode. Deallocator functions remain useful for standard types and for code that also runs without ARC.</p>
+      <h3>Best Practices</h3>
+      <ul>
+        <li>Start with ordinary values and let ARC release them at scope exit.</li>
+        <li>Use @copyConstructor for structs that own managed fields and need independent copies.</li>
+        <li>Use @unsafe only at boundaries with raw memory or external libraries.</li>
+        <li>Keep projects on -mode unstable -safe while the feature is experimental.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/language-reference/index.html">Back to language reference</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

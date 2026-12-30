@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::cryptography::x25519 v0.4.1 | Thrust</title>
+  <meta name="description" content="X25519 key exchange through OpenSSL.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/std/cryptography/x25519/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::cryptography::x25519 | Thrust">
+  <meta property="og:description" content="X25519 key exchange through OpenSSL.">
+  <meta property="og:image" content="/documentation/v0.4.1/social/std/cryptography-x25519.png">
+  <meta property="og:url" content="/documentation/v0.4.1/std/cryptography/x25519/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::cryptography::x25519 | Thrust">
+  <meta name="twitter:description" content="X25519 key exchange through OpenSSL.">
+  <meta name="twitter:image" content="/documentation/v0.4.1/social/std/cryptography-x25519.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::cryptography::x25519 (v0.4.1)</h1>
+      <p>X25519 key exchange through OpenSSL.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::cryptography::x25519 module generates X25519 private keys, derives public keys, and computes shared secrets.</p>
+      <p>Each key and shared secret is 32 bytes. The functions return true when the operation succeeds.</p>
+      <p>Pair the module with -lssl -lcrypto in the link line.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.4.1/cryptography/x25519.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">fn generatePrivateKey(output: ptr[u8]) bool @public;
+fn sharedSecret(privateKey: ptr[u8], peerPublicKey: ptr[u8], output: ptr[u8]) bool @public;
+fn publicKey(privateKey: ptr[u8], output: ptr[u8]) bool @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::cryptography::x25519;
+import std::io;
+
+fn main() s32 @public {
+    var privateKey: array[u8; 32];
+    var publicKey: array[u8; 32];
+    var peerPrivate: array[u8; 32];
+    var peerPublic: array[u8; 32];
+    var shared: array[u8; 32];
+
+    if !x25519::generatePrivateKey((ref privateKey) as ptr[u8]) { return 1; }
+    if !x25519::generatePrivateKey((ref peerPrivate) as ptr[u8]) { return 1; }
+    if !x25519::publicKey((ref privateKey) as ptr[u8], (ref publicKey) as ptr[u8]) { return 1; }
+    if !x25519::publicKey((ref peerPrivate) as ptr[u8], (ref peerPublic) as ptr[u8]) { return 1; }
+
+    if x25519::sharedSecret((ref privateKey) as ptr[u8], (ref peerPublic) as ptr[u8], (ref shared) as ptr[u8]) {
+        io::print(&quot;shared secret ready\n&quot;);
+    }
+
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>generatePrivateKey fills a 32-byte buffer with a new private key.</p>
+      <p>publicKey derives the matching public key, and sharedSecret combines a local private key with a peer public key.</p>
+      <p>Keep private keys and shared secrets out of logs and error messages.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Link with -lssl -lcrypto when using this module.</li>
+        <li>Each key and shared secret is 32 bytes.</li>
+        <li>X25519 provides key agreement. Authenticate peers separately before trusting the shared secret.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

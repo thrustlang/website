@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::async v0.4.1 | Thrust</title>
+  <meta name="description" content="Task executors, spawn and join handles, polling, and sleep helpers (unstable).">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/std/async/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::async | Thrust">
+  <meta property="og:description" content="Task executors, spawn and join handles, polling, and sleep helpers (unstable).">
+  <meta property="og:image" content="/documentation/v0.4.1/social/std/async.png">
+  <meta property="og:url" content="/documentation/v0.4.1/std/async/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::async | Thrust">
+  <meta name="twitter:description" content="Task executors, spawn and join handles, polling, and sleep helpers (unstable).">
+  <meta name="twitter:image" content="/documentation/v0.4.1/social/std/async.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::async (v0.4.1)</h1>
+      <p>Task executors, spawn and join handles, polling, and sleep helpers (unstable).</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::async runs work on a small pool of worker threads. Create an executor with newExecutor, start it, submit tasks through spawn, and collect results with join.</p>
+      <p>Tasks return an AsyncResult that carries an ok flag, a value, and an AsyncError. Poll values represent pending, ready, or cancelled states.</p>
+      <p>The module requires -mode unstable and works closely with ARC safety. Keep tasks and their results in the same ownership mode.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.4.1/async.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const POLL_PENDING: u32 @public = 0;
+const POLL_READY: u32 @public = 1;
+const POLL_CANCELLED: u32 @public = 2;
+enum TaskState @public;
+enum AsyncErrorKind @public;
+struct Poll [T] @public;
+struct TaskNotifier @public;
+struct AsyncError @public;
+struct AsyncResult [T] @public;
+struct Executor @public;
+struct Task @public;
+struct JoinHandle [T] @public;
+struct Sleep @public;
+fn copySleep(value: ptr[Sleep]) Sleep @public @copyConstructor(Sleep);
+fn newAsyncError(kind: u32, code: s32) AsyncError @public;
+fn newAsyncResult [T] (value: T, error: AsyncError, ok: bool) AsyncResult[T] @public;
+fn newTaskNotifier(context: ptr, notifyFn: Fn[ptr] -&gt; s32) TaskNotifier @public;
+fn pollReady [T] (value: T) Poll[T] @public;
+fn pollPending [T] () Poll[T] @public;
+fn dropPoll [T] (poll: ptr[Poll[T]]) void @public @deallocator(Poll);
+fn dropAsyncResult [T] (result: ptr[AsyncResult[T]]) void @public @deallocator(AsyncResult);
+fn copyPoll [T] (poll: ptr[Poll[T]]) Poll[T] @public @copyConstructor(Poll);
+fn copyAsyncResult [T] (result: ptr[AsyncResult[T]]) AsyncResult[T] @public @copyConstructor(AsyncResult);
+fn newExecutor(workerCount: u32, capacity: u32) AsyncResult[Executor] @public;
+fn newSleep(duration: time::Duration) Sleep @public;
+fn dropExecutor(executor: ptr[Executor]) void @public @deallocator;
+fn dropTask(task: ptr[Task]) void @public @deallocator;
+fn dropJoinHandle [T] (handle: ptr[JoinHandle[T]]) void @public @deallocator;
+fn spawn [T] (executor: ptr[Executor], entry: Fn[ptr[T], ptr, usize] -&gt; u32) AsyncResult[JoinHandle[T]] @public @arbitraryArgs;
+fn join [T] (handle: ptr[JoinHandle[T]]) AsyncResult[T] @public;
+fn start(executor: ptr[Executor]) AsyncResult[bool] @public;
+fn gather [T] (handles: ptr[JoinHandle[T]], count: usize) AsyncResult[vec::Vector[T]] @public;
+fn shutdown(executor: ptr[Executor]) void @public;
+fn cancel [T] (handle: ptr[JoinHandle[T]]) AsyncResult[bool] @public;
+fn waitIdle(executor: ptr[Executor]) void @public;
+fn notify(taskNotifier: TaskNotifier) void @public;
+fn detach [T] (handle: ptr[JoinHandle[T]]) void @public;
+fn pollSleep(value: ptr[Sleep]) bool @public;
+fn waitForJoinHandle [T] (handle: ptr[JoinHandle[T]]) AsyncResult[T] @public;
+fn yieldThread() void @public;
+fn isDone [T] (handle: ptr[JoinHandle[T]]) bool @public;
+fn isCancelled [T] (handle: ptr[JoinHandle[T]]) bool @public;
+fn getTaskState(task: ptr[Task]) u32 @public;
+fn getPendingCount(executor: ptr[Executor]) u32 @public;
+fn getActiveCount(executor: ptr[Executor]) u32 @public;
+fn pollTask(task: ptr[Task]) u32 @public;
+fn getTaskId(task: ptr[Task]) u64 @public;
+fn getTaskNotifier(task: ptr[Task]) TaskNotifier @public;
+fn getWorkerCount(executor: ptr[Executor]) u32 @public;
+fn isReady [T] (poll: ptr[Poll[T]]) bool @public;
+fn hasError [T] (result: ptr[AsyncResult[T]]) bool @public;
+fn getError [T] (result: ptr[AsyncResult[T]]) AsyncError @public;
+fn copyTaskNotifier(value: ptr[TaskNotifier]) TaskNotifier @public @copyConstructor(TaskNotifier);
+fn copyExecutor(value: ptr[Executor]) Executor @public @copyConstructor(Executor);
+fn copyTask(value: ptr[Task]) Task @public @copyConstructor(Task);
+fn copyJoinHandle [T] (value: ptr[JoinHandle[T]]) JoinHandle[T] @public @copyConstructor(JoinHandle);
+fn copyTaskBox [T] (value: ptr[TaskBox[T]]) TaskBox[T] @public @copyConstructor(TaskBox);
+fn copyAsyncError(value: ptr[AsyncError]) AsyncError @public @copyConstructor(AsyncError);</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::async;
+import std::io;
+
+fn task(result: ptr[s32], args: ptr, count: usize) u32 {
+    result-&gt;[0] = 42;
+    return async::POLL_READY;
+}
+
+fn main() s32 @public {
+    var created: async::AsyncResult[async::Executor] = async::newExecutor(2, 8);
+    if !created-&gt;ok {
+        io::print(&quot;could not create executor\n&quot;);
+        return 1;
+    }
+
+    var executor: async::Executor = created-&gt;value;
+    var started: async::AsyncResult[bool] = async::start(ref executor);
+    if !started-&gt;ok {
+        async::dropExecutor(ref executor);
+        return 1;
+    }
+
+    var spawned: async::AsyncResult[async::JoinHandle[s32]] = async::spawn[s32](ref executor, task);
+    if spawned-&gt;ok {
+        var handle: async::JoinHandle[s32] = spawned-&gt;value;
+        var result: async::AsyncResult[s32] = async::join[s32](ref handle);
+        if result-&gt;ok {
+            io::print(&quot;task result: %d\n&quot;, result-&gt;value);
+        }
+    }
+
+    async::shutdown(ref executor);
+    async::dropExecutor(ref executor);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>start begins the worker threads. shutdown stops the executor and waits for workers to finish.</p>
+      <p>spawn accepts a function that receives a result pointer and returns a poll state. join waits for a task and returns its result.</p>
+      <p>Use cancel to stop a queued task and detach when a handle will not be joined.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>std::async requires -mode unstable.</li>
+        <li>The executor owns its worker threads. Call shutdown before releasing it.</li>
+        <li>Check the ok field before reading a value or error.</li>
+        <li>A spawned task writes into the result pointer it receives. Do not keep that pointer after the task finishes.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

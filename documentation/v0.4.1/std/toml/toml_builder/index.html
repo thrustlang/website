@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::toml::toml_builder v0.4.1 | Thrust</title>
+  <meta name="description" content="Build TOML documents node by node.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/std/toml/toml_builder/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::toml::toml_builder | Thrust">
+  <meta property="og:description" content="Build TOML documents node by node.">
+  <meta property="og:image" content="/documentation/v0.4.1/social/std/toml-toml_builder.png">
+  <meta property="og:url" content="/documentation/v0.4.1/std/toml/toml_builder/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::toml::toml_builder | Thrust">
+  <meta name="twitter:description" content="Build TOML documents node by node.">
+  <meta name="twitter:image" content="/documentation/v0.4.1/social/std/toml-toml_builder.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::toml::toml_builder (v0.4.1)</h1>
+      <p>Build TOML documents node by node.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::toml::toml_builder module creates and edits TomlFile documents without parsing text.</p>
+      <p>Start with newTomlDocument, append tables, arrays, and scalar keys, then serialize the result with std::toml::toml_serialization.</p>
+      <p>Append functions return a node index, or TOML_NONE when the parent or value is invalid.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.4.1/toml/toml_builder.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">const TOML_BUILDER_MAX_DEPTH: usize @public = 512;
+fn newTomlDocument() toml_file::TomlFile @public;
+fn appendString(file: ptr[toml_file::TomlFile], parent: u32, key: CString, value: CString) u32 @public;
+fn appendTString(file: ptr[toml_file::TomlFile], parent: u32, key: CString, value: ptr[tstring::TString]) u32 @public;
+fn appendInteger(file: ptr[toml_file::TomlFile], parent: u32, key: CString, value: s64) u32 @public;
+fn appendFloat(file: ptr[toml_file::TomlFile], parent: u32, key: CString, value: f64) u32 @public;
+fn appendBool(file: ptr[toml_file::TomlFile], parent: u32, key: CString, value: bool) u32 @public;
+fn appendDateTime(file: ptr[toml_file::TomlFile], parent: u32, key: CString, value: CString) u32 @public;
+fn appendArray(file: ptr[toml_file::TomlFile], parent: u32, key: CString) u32 @public;
+fn appendTable(file: ptr[toml_file::TomlFile], parent: u32, key: CString) u32 @public;
+fn appendInlineTable(file: ptr[toml_file::TomlFile], parent: u32, key: CString) u32 @public;
+fn appendArrayOfTables(file: ptr[toml_file::TomlFile], parent: u32, key: CString) u32 @public;
+fn appendArrayOfTablesElement(file: ptr[toml_file::TomlFile], arrayNode: u32) u32 @public;
+fn arrayPush(file: ptr[toml_file::TomlFile], arrayNode: u32, child: u32) bool @public;
+fn arrayPushString(file: ptr[toml_file::TomlFile], arrayNode: u32, value: CString) u32 @public;
+fn arrayPushInteger(file: ptr[toml_file::TomlFile], arrayNode: u32, value: s64) u32 @public;
+fn arrayPushFloat(file: ptr[toml_file::TomlFile], arrayNode: u32, value: f64) u32 @public;
+fn arrayPushBool(file: ptr[toml_file::TomlFile], arrayNode: u32, value: bool) u32 @public;
+fn setString(file: ptr[toml_file::TomlFile], node: u32, value: CString) bool @public;
+fn setInteger(file: ptr[toml_file::TomlFile], node: u32, value: s64) bool @public;
+fn setFloat(file: ptr[toml_file::TomlFile], node: u32, value: f64) bool @public;
+fn setBool(file: ptr[toml_file::TomlFile], node: u32, value: bool) bool @public;
+fn removeKey(file: ptr[toml_file::TomlFile], parent: u32, key: CString) bool @public;
+fn cloneNode(file: ptr[toml_file::TomlFile], node: u32) u32 @public;
+fn cloneFile(file: ptr[toml_file::TomlFile]) toml_file::TomlFile @public @copyConstructor(TomlFile);
+fn compact(file: ptr[toml_file::TomlFile]) bool @public;
+fn setRoot(file: ptr[toml_file::TomlFile], node: u32) bool @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::io;
+import std::tstring;
+import std::toml::toml_builder;
+import std::toml::toml_file;
+import std::toml::toml_serialization;
+import std::toml::toml_value;
+
+fn main() s32 @public {
+    var doc: toml_file::TomlFile = toml_builder::newTomlDocument();
+    var root: u32 = toml_value::root(ref doc);
+    toml_builder::appendString(ref doc, root, &quot;title&quot;, &quot;Thrust&quot;);
+
+    var text: tstring::TString = toml_serialization::stringify(ref doc);
+    io::print(&quot;%s&quot;, tstring::toCString(ref text));
+
+    tstring::dropTString(ref text);
+    toml_file::dropTomlFile(ref doc);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The root node comes from toml_value::root. Pass it as the parent for top-level keys and tables.</p>
+      <p>Use appendTable for tables, appendArray for arrays, and appendString, appendInteger, appendFloat, or appendBool for scalar values.</p>
+      <p>removeKey, cloneNode, cloneFile, and compact cover edits after the document has been built.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Check returned node indices against TOML_NONE before using them.</li>
+        <li>The builder stores keys and strings inside the document. Keep the document alive while you use the returned indices.</li>
+        <li>Use toml_serialization to turn the finished document into text.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

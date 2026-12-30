@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::mutex v0.4.1 | Thrust</title>
+  <meta name="description" content="Synchronized value protection with Mutex[T] and static locks.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/std/mutex/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::mutex | Thrust">
+  <meta property="og:description" content="Synchronized value protection with Mutex[T] and static locks.">
+  <meta property="og:image" content="/documentation/v0.4.1/social/std/mutex.png">
+  <meta property="og:url" content="/documentation/v0.4.1/std/mutex/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::mutex | Thrust">
+  <meta name="twitter:description" content="Synchronized value protection with Mutex[T] and static locks.">
+  <meta name="twitter:image" content="/documentation/v0.4.1/social/std/mutex.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::mutex (v0.4.1)</h1>
+      <p>Synchronized value protection with Mutex[T] and static locks.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>std::mutex wraps a value in Mutex[T]. All access goes through the lock so multiple threads can update it safely.</p>
+      <p>Use newMutex to create a mutex, lock and unlock around direct access, or withLock to run a short callback while the lock is held.</p>
+      <p>StaticMutex and the static lock functions cover module-level locks that do not need heap allocation.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.4.1/mutex.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">type StaticMutex @public = array[u64; 8];
+struct Mutex [T] @public;
+fn newMutex [T] (value: T) ptr[Mutex[T]] @public;
+fn dropMutex [T] (mutex: ptr[Mutex[T]]) void @public @deallocator;
+fn lock [T] (mutex: ptr[Mutex[T]]) bool @public;
+fn tryLock [T] (mutex: ptr[Mutex[T]]) bool @public;
+fn unlock [T] (mutex: ptr[Mutex[T]]) bool @public;
+fn get [T] (mutex: ptr[Mutex[T]]) ptr[T] @public;
+fn withLock [T] (mutex: ptr[Mutex[T]], action: Fn[ptr[T]] -&gt; s32) bool @public;
+fn lockStatic(mutex: ptr[StaticMutex]) bool @public;
+fn tryLockStatic(mutex: ptr[StaticMutex]) bool @public;
+fn unlockStatic(mutex: ptr[StaticMutex]) void @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::io;
+import std::mutex;
+
+fn addTen(value: ptr[s32]) s32 {
+    value[0] = value-&gt;[0] + 10;
+    return 0;
+}
+
+fn main() s32 @public {
+    var counter: ptr[mutex::Mutex[s32]] = mutex::newMutex[s32](0);
+    if counter == nullptr {
+        return 1;
+    }
+
+    if mutex::withLock[s32](counter, addTen) {
+        io::print(&quot;counter updated\n&quot;);
+    }
+
+    mutex::dropMutex[s32](counter);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>lock returns false when the mutex is null or the platform lock call fails. withLock returns false when the callback cannot run.</p>
+      <p>get returns a pointer to the protected value. Read or write it only while holding the lock.</p>
+      <p>dropMutex releases the mutex and drops its protected value. Do not destroy a locked mutex.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Every newMutex needs one matching dropMutex.</li>
+        <li>Never call dropMutex while the lock is held.</li>
+        <li>withLock releases the lock when the callback returns. Keep callbacks short and avoid blocking inside them.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

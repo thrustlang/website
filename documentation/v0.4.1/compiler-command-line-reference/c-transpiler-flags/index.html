@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C Transpiler Flags v0.4.1 | Thrust</title>
+  <meta name="description" content="Flags for importing C headers and translating C source files.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/compiler-command-line-reference/c-transpiler-flags/">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>C Transpiler Flags (v0.4.1)</h1>
+      <p>Flags for importing C headers and translating C source files.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>These flags configure the C import and translation tools exposed by the compiler help.</p>
+      <p class="muted">Reference source: <code>thrustc/thrustc_cli/src/help.rs</code></p>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/compiler-command-line-reference/index.html">Back to command line reference</a></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2><code>--emit-c-bindings-thrust</code></h2>
+      <p>Emit C bindings as a .thrust file and exit.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>header.h</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --emit-c-bindings-thrust header.h</code></pre>
+      <h3>Notes</h3>
+      <p class="muted">No extra notes for this flag.</p>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--emit-c-bindings-out-dir</code></h2>
+      <p>Set the directory where generated bindings are written.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>out/</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --emit-c-bindings-thrust header.h --emit-c-bindings-out-dir out/</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--emit-c-bindings-output</code></h2>
+      <p>Set an explicit output file path for generated bindings.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>path/to/file.thrust</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --emit-c-bindings-thrust header.h --emit-c-bindings-output bindings.thrust</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--import-c-include</code></h2>
+      <p>Add an include directory (-I) for importC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>path/</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --import-c-include include/</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--import-c-system-include</code></h2>
+      <p>Add a system include directory (-isystem) for importC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>path/</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --import-c-system-include /usr/include</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--import-c-define</code></h2>
+      <p>Define a macro (-D) for importC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>NAME[=VALUE]</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --import-c-define DEBUG=1</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--import-c-undef</code></h2>
+      <p>Undefine a macro (-U) for importC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>NAME</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --import-c-undef DEBUG</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--import-c-scope</code></h2>
+      <p>Set the declaration import scope used by importC and emitted C bindings.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>main-only|transitive-no-system|transitive-all</code></p>
+      <p><strong>Allowed values:</strong> <code>main-only, transitive-no-system, transitive-all</code></p>
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --import-c-scope main-only</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--import-c-target</code></h2>
+      <p>Set the Clang target triple for importC (--target=...).</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>triple</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --import-c-target x86_64-pc-linux-gnu</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--import-c-sysroot</code></h2>
+      <p>Set the Clang sysroot for importC (--sysroot=...).</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>path/</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --import-c-sysroot /usr</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--import-c-std</code></h2>
+      <p>Set the C standard for importC (-std=...).</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>c11|gnu11|c99|...</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --import-c-std c11</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--import-c-arg</code></h2>
+      <p>Append a raw Clang argument for importC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>&lt;clang-arg&gt;</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc main.thrust --import-c-arg -fno-builtin</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-to-thrust</code></h2>
+      <p>Translate a C source file into a .thrust file and exit. Can be repeated.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>file.c</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-include</code></h2>
+      <p>Add an include directory (-I) for translateC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>path/</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-include include/</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-system-include</code></h2>
+      <p>Add a system include directory (-isystem) for translateC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>path/</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-system-include /usr/include</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-define</code></h2>
+      <p>Define a macro (-D) for translateC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>NAME[=VALUE]</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-define FAST=1</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-undef</code></h2>
+      <p>Undefine a macro (-U) for translateC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>NAME</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-undef FAST</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-target</code></h2>
+      <p>Set the Clang target triple for translateC (--target=...).</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>triple</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-target x86_64-pc-linux-gnu</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-sysroot</code></h2>
+      <p>Set the Clang sysroot for translateC (--sysroot=...).</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>path/</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-sysroot /usr</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-std</code></h2>
+      <p>Set the C standard for translateC (-std=...).</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>c11|gnu11|c99|...</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-std c11</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-arg</code></h2>
+      <p>Append a raw Clang argument for translateC.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>&lt;clang-arg&gt;</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-arg -fno-builtin</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-out-dir</code></h2>
+      <p>Set the directory where translated .thrust files are written.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>out/</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-out-dir out/</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+    <section class="container section panel docs-content">
+      <h2><code>--translate-c-output</code></h2>
+      <p>Set an explicit output file path for a single translated C input.</p>
+
+      <p><strong>Accepts value:</strong> <code>yes</code></p>
+      <p><strong>Value syntax:</strong> <code>path/to/file.thrust</code></p>
+
+      <h3>Examples</h3>
+      <pre class="code-thrust"><code class="language-thrust">thrustc --translate-c-to-thrust math.c --translate-c-output math.thrust</code></pre>
+      <h3>Notes</h3>
+      <ul>
+        <li>This flag accepts a value separated by a space, `=` or `:`.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::toml::toml_datetime v0.4.1 | Thrust</title>
+  <meta name="description" content="Parse, validate, and format TOML date and time values.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/std/toml/toml_datetime/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::toml::toml_datetime | Thrust">
+  <meta property="og:description" content="Parse, validate, and format TOML date and time values.">
+  <meta property="og:image" content="/documentation/v0.4.1/social/std/toml-toml_datetime.png">
+  <meta property="og:url" content="/documentation/v0.4.1/std/toml/toml_datetime/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::toml::toml_datetime | Thrust">
+  <meta name="twitter:description" content="Parse, validate, and format TOML date and time values.">
+  <meta name="twitter:image" content="/documentation/v0.4.1/social/std/toml-toml_datetime.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::toml::toml_datetime (v0.4.1)</h1>
+      <p>Parse, validate, and format TOML date and time values.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::toml::toml_datetime module handles TOML dates, times, and date-times.</p>
+      <p>parseDateTime converts text into a TomlDateTime value, and formatDateTime writes the value back to TOML text.</p>
+      <p>TomlDateTime stores date fields, time fields, nanoseconds, an optional offset, and a kind tag.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.4.1/toml/toml_datetime.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">enum TomlDateTimeKind @public;
+struct TomlDateTime @public;
+fn parseDateTime(text: CString) optional::Optional[TomlDateTime] @public;
+fn isValidDateTime(text: CString) bool @public;
+fn classifyDateTime(text: CString) u8 @public;
+fn isValidDate(year: u16, month: u8, day: u8) bool @public;
+fn isLeapYear(year: u16) bool @public;
+fn daysInMonth(year: u16, month: u8) u8 @public;
+fn copyTomlDateTime(value: ptr[TomlDateTime]) TomlDateTime @public @copyConstructor(TomlDateTime);
+fn formatDateTime(value: ptr[TomlDateTime]) tstring::TString @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::io;
+import std::optional;
+import std::toml::toml_datetime;
+import std::tstring;
+
+fn main() s32 @public {
+    var parsed: optional::Optional[toml_datetime::TomlDateTime] = toml_datetime::parseDateTime(&quot;1979-05-27T07:32:00Z&quot;);
+
+    if optional::isSome(ref parsed) {
+        var value: toml_datetime::TomlDateTime = optional::unwrap(ref parsed);
+        var text: tstring::TString = toml_datetime::formatDateTime(ref value);
+        io::print(&quot;date: %s\n&quot;, tstring::toCString(ref text));
+        tstring::dropTString(ref text);
+    }
+
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>parseDateTime returns an Optional value. Invalid dates and times return none.</p>
+      <p>isValidDateTime and classifyDateTime are convenience checks. isValidDate checks a calendar date directly.</p>
+      <p>formatDateTime returns an owned TString. Call dropTString when ARC is not active.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Check the Optional value before reading TomlDateTime fields.</li>
+        <li>formatDateTime supports offset date-times, local date-times, local dates, and local times.</li>
+        <li>Release formatted TString values outside ARC mode.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>

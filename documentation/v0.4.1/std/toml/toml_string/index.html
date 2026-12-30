@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>std::toml::toml_string v0.4.1 | Thrust</title>
+  <meta name="description" content="Escape and unescape TOML string content.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="canonical" href="/documentation/v0.4.1/std/toml/toml_string/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="std::toml::toml_string | Thrust">
+  <meta property="og:description" content="Escape and unescape TOML string content.">
+  <meta property="og:image" content="/documentation/v0.4.1/social/std/toml-toml_string.png">
+  <meta property="og:url" content="/documentation/v0.4.1/std/toml/toml_string/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="std::toml::toml_string | Thrust">
+  <meta name="twitter:description" content="Escape and unescape TOML string content.">
+  <meta name="twitter:image" content="/documentation/v0.4.1/social/std/toml-toml_string.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/gruvbox-code.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/en/">
+        <img class="brand-logo" src="/assets/brand/thrustlang-logo-128.png" srcset="/assets/brand/thrustlang-logo-128.png 128w, /assets/brand/thrustlang-logo-256.png 256w, /assets/brand/thrustlang-logo-512.png 512w" sizes="44px" alt="Thrust logo">
+        <span class="brand-title">Thrust</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/features/">Features</a>
+        <a href="/en/downloads/">Downloads</a>
+        <a class="current" href="/documentation/index.html">Documentation</a>
+        <a class="lang-link" href="/es/">ES</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container hero">
+      <h1>std::toml::toml_string (v0.4.1)</h1>
+      <p>Escape and unescape TOML string content.</p>
+      <div class="docs-version-row">
+        <label for="docs-version-v0.4.1">Version</label>
+        <select id="docs-version-v0.4.1" class="docs-version-select" data-docs-version-select></select>
+        <span class="doc-badge">Latest</span>
+      </div>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Overview</h2>
+      <p>The std::toml::toml_string module converts between plain text and TOML string escapes.</p>
+      <p>escape and escapeCString produce escaped TOML string content. The unescapeBasicInto and unescapeLiteralInto families decode TOML string forms into a TString.</p>
+      <p>Use these helpers when a builder or parser helper needs prepared string content.</p>
+      <p class="muted">Source: <code>thrustc/std/v0.4.1/toml/toml_string.thrust</code></p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Public Signatures</h2>
+      <p class="muted">Exported declarations for this module snapshot.</p>
+      <pre class="code-thrust"><code class="language-thrust">fn unescapeBasicInto(text: CString, output: ptr[tstring::TString]) bool @public;
+fn unescapeMultilineBasicInto(text: CString, output: ptr[tstring::TString]) bool @public;
+fn unescapeLiteralInto(text: CString, output: ptr[tstring::TString]) bool @public;
+fn unescapeMultilineLiteralInto(text: CString, output: ptr[tstring::TString]) bool @public;
+fn isValidUTF8Range(data: ptr[char], length: usize) bool @public;
+fn appendEscaped(text: ptr[tstring::TString], output: ptr[tstring::TString]) bool @public;
+fn appendUnicodeEscape(output: ptr[tstring::TString], codePoint: u32) bool @public;
+fn escape(text: ptr[tstring::TString]) tstring::TString @public;
+fn escapeCString(text: CString) tstring::TString @public;
+fn escapeInto(text: ptr[tstring::TString], output: ptr[tstring::TString]) bool @public;
+fn appendUTF8CodePoint(output: ptr[tstring::TString], codePoint: u32) bool @public;</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Examples</h2>
+      <pre class="code-thrust"><code class="language-thrust">import std::io;
+import std::toml::toml_string;
+import std::tstring;
+
+fn main() s32 @public {
+    var escaped: tstring::TString = toml_string::escapeCString(&quot;hello\nworld&quot;);
+    io::print(&quot;escaped: %s\n&quot;, tstring::toCString(ref escaped));
+    tstring::dropTString(ref escaped);
+    return 0;
+}</code></pre>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Behavior and Use</h2>
+      <p>The unescape functions clear the output TString on failure.</p>
+      <p>escape writes a new TString that owns its buffer. Call dropTString when ARC is not active.</p>
+      <p>The Literal and Multiline variants follow the matching TOML string rules.</p>
+    </section>
+
+    <section class="container section panel docs-content">
+      <h2>Notes</h2>
+      <ul>
+        <li>Choose the unescape function that matches the TOML string form you are parsing.</li>
+        <li>Check the bool result of the unescape helpers before using the output.</li>
+        <li>Release returned TString values outside ARC mode.</li>
+      </ul>
+      <p class="docs-back-link"><a class="btn" href="/documentation/v0.4.1/std/index.html">Back to std index</a></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="muted">Thrust Programming Language</span>
+      <div class="social">
+        <a class="btn" href="https://github.com/thrustlang" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-github"></use></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://discord.gg/MhVpCSxnhV" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="/assets/icons/brands.svg#icon-discord"></use></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/thrust-highlight.js"></script>
+  <script src="/documentation/assets/docs-version-switcher.js"></script>
+  <script src="/documentation/assets/docs-search.js"></script>
+</body>
+</html>
